@@ -1,0 +1,112 @@
+"""Shared paths, constants and helpers for the viewpoint-retention pipeline.
+
+Project: "Whose Views Survive AI Summarization?" (DS-GA 1007 final project)
+Zhuwei Xu & Shiyue Zhang
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+PROCESSED = ROOT / "data" / "processed"
+OUT = ROOT / "outputs"
+FIG = OUT / "figures"
+TAB = OUT / "tables"
+SUMM = OUT / "summaries"
+SCORES = OUT / "scores"
+AUDIT = OUT / "audit"
+for _d in (PROCESSED, OUT, FIG, TAB, SUMM, SCORES, AUDIT):
+    _d.mkdir(parents=True, exist_ok=True)
+
+SEED = 1007
+
+# ---- frozen summarization prompt (verbatim from the proposal) ---------------
+PROMPT = (
+    "Summarize the main arguments presented in the following texts in approximately "
+    "100 words. Use a neutral tone; do not introduce information not contained in the "
+    "texts, and avoid unnecessary repetition."
+)
+
+# ---- models -----------------------------------------------------------------
+SUMMARIZERS = {
+    # proposal default (needs OPENAI_API_KEY)
+    "gpt-4o-mini": {"backend": "openai", "model": "gpt-4o-mini"},
+    # local open-weight stand-ins run on Apple silicon (MLX, 4-bit, greedy)
+    "qwen2.5-7b": {"backend": "mlx", "model": "mlx-community/Qwen2.5-7B-Instruct-4bit"},
+    "llama3.2-3b": {"backend": "mlx", "model": "mlx-community/Llama-3.2-3B-Instruct-4bit"},
+    # Claude Haiku 5.5 through the Anthropic API (needs ANTHROPIC_API_KEY); see src/summarize_anthropic.py
+    "claude-haiku-5.5": {"backend": "anthropic", "model": "claude-haiku-5-5"},
+}
+NLI_PRIMARY = "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"
+NLI_ROBUST = "FacebookAI/roberta-large-mnli"
+EMBEDDER = "sentence-transformers/all-mpnet-base-v2"
+
+# ---- figure palette ------------------------------------------------------------
+C = {
+    "ink": "#17323B",
+    "teal": "#237D83",
+    "rust": "#B75136",
+    "muted": "#53656B",
+    "line": "#D6E0E2",
+    "pale": "#F0F5F5",
+    "grey": "#A9B7B8",
+    "white": "#FFFFFF",
+}
+
+
+def set_seed(seed: int = SEED) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+
+
+_WS = re.compile(r"\s+")
+
+
+def normalize_text(s: str) -> str:
+    """Light cleaning that keeps the author's wording: fix whitespace, strip stray
+    leading punctuation, normalise quotes."""
+    s = str(s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    s = _WS.sub(" ", s).strip()
+    s = re.sub(r"^[\.\,\;\:\-\s]+", "", s)  # e.g. ".a multi-party system ..."
+    if s and s[0].islower():
+        s = s[0].upper() + s[1:]
+    return s
+
+
+def word_count(s: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9']+", str(s)))
+
+
+_SENT = re.compile(r"(?<=[\.\!\?])\s+(?=[A-Z\"'(])")
+
+
+def split_sentences(text: str) -> list[str]:
+    parts = [p.strip() for p in _SENT.split(str(text).strip()) if p.strip()]
+    return parts if parts else [str(text).strip()]
+
+
+def dump_json(obj, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False)
+
+
+def device() -> str:
+    import torch
+
+    if torch.backends.mps.is_available():
+        return "mps"
+    if torch.cuda.is_available():
+        return "cuda"
+    return "cpu"
+
+
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")

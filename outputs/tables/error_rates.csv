@@ -1,0 +1,6 @@
+,0
+input_pairs,12780.0
+high_cos_low_nli,0.3075117370892019
+placebo_false_positive,0.2443922796035472
+input_contradicted,0.03169014084507042
+deberta_vs_roberta_disagree,0.3374021909233177

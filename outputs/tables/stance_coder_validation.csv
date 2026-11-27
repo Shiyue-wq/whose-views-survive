@@ -1,0 +1,2 @@
+n,accuracy,decisive_share,accuracy_when_decisive,for_recall,against_recall,emb_accuracy,emb_decisive_share,emb_accuracy_when_decisive,prompt_version
+500,0.84,0.974,0.8624229979466119,0.852,0.828,0.636,0.738,0.8617886178861789,v3

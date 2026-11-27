@@ -1,0 +1,8 @@
+step,n_arguments
+Raw arguments (71 topics),30497
+"Normalised, exact duplicates removed",30480
+Clear stance (confidence >= 0.8),28283
+Quality score >= 0.5,26210
+Length 8-45 words,25328
+Near-duplicates removed (cosine >= 0.9),19357
+Topics with >= 57 per side (71 topics),19357

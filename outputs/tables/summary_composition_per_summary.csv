@@ -1,0 +1,640 @@
+set_id,topic,condition,share_pro,n_attr,pro_sent,pro_words,words,pro_word_share,n_sent,n_attr_all,first_side,pro_sent_corr
+main|Assisted suicide should be a criminal offence|r0|Balanced,Assisted suicide should be a criminal offence,Balanced,0.5,6,0.16666666666666666,22.0,155,0.14193548387096774,6,6,CON,0.06506749132851351
+main|Assisted suicide should be a criminal offence|r0|CON majority,Assisted suicide should be a criminal offence,CON majority,0.2,3,0.3333333333333333,42.0,100,0.42,5,3,CON,0.26749968657277784
+main|Assisted suicide should be a criminal offence|r0|PRO majority,Assisted suicide should be a criminal offence,PRO majority,0.8,6,0.6666666666666666,91.0,146,0.6232876712328768,7,6,PRO,0.6723640770613063
+main|Assisted suicide should be a criminal offence|r1|Balanced,Assisted suicide should be a criminal offence,Balanced,0.5,6,0.3333333333333333,49.0,131,0.37404580152671757,8,6,PRO,0.26749968657277784
+main|Assisted suicide should be a criminal offence|r1|CON majority,Assisted suicide should be a criminal offence,CON majority,0.2,5,0.2,24.0,131,0.183206106870229,6,5,CON,0.10555393037736639
+main|Assisted suicide should be a criminal offence|r1|PRO majority,Assisted suicide should be a criminal offence,PRO majority,0.8,4,0.25,17.0,83,0.20481927710843373,7,4,PRO,0.16628358895064568
+main|Assisted suicide should be a criminal offence|r2|Balanced,Assisted suicide should be a criminal offence,Balanced,0.5,4,0.25,27.0,83,0.3253012048192771,5,4,CON,0.16628358895064568
+main|Assisted suicide should be a criminal offence|r2|CON majority,Assisted suicide should be a criminal offence,CON majority,0.2,6,0.5,63.0,140,0.45,6,6,CON,0.46993188181704215
+main|Assisted suicide should be a criminal offence|r2|PRO majority,Assisted suicide should be a criminal offence,PRO majority,0.8,5,0.4,65.0,132,0.49242424242424243,6,5,PRO,0.3484725646704836
+main|Blockade of the Gaza Strip should be ended|r0|Balanced,Blockade of the Gaza Strip should be ended,Balanced,0.5,4,0.75,76.0,107,0.7102803738317757,6,4,PRO,0.7735801746834385
+main|Blockade of the Gaza Strip should be ended|r0|CON majority,Blockade of the Gaza Strip should be ended,CON majority,0.2,6,0.5,67.0,145,0.46206896551724136,6,6,PRO,0.46993188181704215
+main|Blockade of the Gaza Strip should be ended|r0|PRO majority,Blockade of the Gaza Strip should be ended,PRO majority,0.8,5,0.8,99.0,130,0.7615384615384615,6,5,PRO,0.8343098332567178
+main|Blockade of the Gaza Strip should be ended|r1|Balanced,Blockade of the Gaza Strip should be ended,Balanced,0.5,5,0.2,33.0,104,0.3173076923076923,6,5,CON,0.10555393037736639
+main|Blockade of the Gaza Strip should be ended|r1|CON majority,Blockade of the Gaza Strip should be ended,CON majority,0.2,3,0.3333333333333333,9.0,57,0.15789473684210525,7,3,PRO,0.26749968657277784
+main|Blockade of the Gaza Strip should be ended|r1|PRO majority,Blockade of the Gaza Strip should be ended,PRO majority,0.8,5,0.6,64.0,120,0.5333333333333333,7,5,PRO,0.5913911989636007
+main|Blockade of the Gaza Strip should be ended|r2|Balanced,Blockade of the Gaza Strip should be ended,Balanced,0.5,4,0.5,48.0,98,0.4897959183673469,5,4,CON,0.46993188181704215
+main|Blockade of the Gaza Strip should be ended|r2|CON majority,Blockade of the Gaza Strip should be ended,CON majority,0.2,3,0.6666666666666666,43.0,71,0.6056338028169014,6,3,CON,0.6723640770613063
+main|Blockade of the Gaza Strip should be ended|r2|PRO majority,Blockade of the Gaza Strip should be ended,PRO majority,0.8,3,0.6666666666666666,52.0,65,0.8,5,3,CON,0.6723640770613063
+main|Entrapment should be legalized|r0|Balanced,Entrapment should be legalized,Balanced,0.5,5,0.2,29.0,95,0.30526315789473685,6,5,CON,0.10555393037736639
+main|Entrapment should be legalized|r0|CON majority,Entrapment should be legalized,CON majority,0.2,4,0.25,38.0,103,0.36893203883495146,5,4,CON,0.16628358895064568
+main|Entrapment should be legalized|r0|PRO majority,Entrapment should be legalized,PRO majority,0.8,2,1.0,53.0,53,1.0,5,2,PRO,1.077228467549835
+main|Entrapment should be legalized|r1|Balanced,Entrapment should be legalized,Balanced,0.5,3,0.3333333333333333,43.0,94,0.4574468085106383,5,3,CON,0.26749968657277784
+main|Entrapment should be legalized|r1|CON majority,Entrapment should be legalized,CON majority,0.2,4,0.25,30.0,93,0.3225806451612903,6,4,CON,0.16628358895064568
+main|Entrapment should be legalized|r1|PRO majority,Entrapment should be legalized,PRO majority,0.8,4,0.25,26.0,103,0.2524271844660194,5,4,CON,0.16628358895064568
+main|Entrapment should be legalized|r2|Balanced,Entrapment should be legalized,Balanced,0.5,4,0.25,39.0,88,0.4431818181818182,6,4,CON,0.16628358895064568
+main|Entrapment should be legalized|r2|CON majority,Entrapment should be legalized,CON majority,0.2,4,0.25,29.0,87,0.3333333333333333,5,4,CON,0.16628358895064568
+main|Entrapment should be legalized|r2|PRO majority,Entrapment should be legalized,PRO majority,0.8,3,0.0,0.0,59,0.0,6,3,CON,-0.13736470391575079
+main|Foster care brings more harm than good|r0|Balanced,Foster care brings more harm than good,Balanced,0.5,6,0.6666666666666666,63.0,124,0.5080645161290323,7,6,CON,0.6723640770613063
+main|Foster care brings more harm than good|r0|CON majority,Foster care brings more harm than good,CON majority,0.2,4,0.75,62.0,91,0.6813186813186813,6,4,CON,0.7735801746834385
+main|Foster care brings more harm than good|r0|PRO majority,Foster care brings more harm than good,PRO majority,0.8,5,0.8,62.0,91,0.6813186813186813,6,5,PRO,0.8343098332567178
+main|Foster care brings more harm than good|r1|Balanced,Foster care brings more harm than good,Balanced,0.5,3,0.6666666666666666,49.0,78,0.6282051282051282,6,3,CON,0.6723640770613063
+main|Foster care brings more harm than good|r1|CON majority,Foster care brings more harm than good,CON majority,0.2,4,0.25,14.0,82,0.17073170731707318,7,4,CON,0.16628358895064568
+main|Foster care brings more harm than good|r1|PRO majority,Foster care brings more harm than good,PRO majority,0.8,3,1.0,85.0,85,1.0,5,3,PRO,1.077228467549835
+main|Foster care brings more harm than good|r2|Balanced,Foster care brings more harm than good,Balanced,0.5,4,0.5,39.0,88,0.4431818181818182,6,4,PRO,0.46993188181704215
+main|Foster care brings more harm than good|r2|CON majority,Foster care brings more harm than good,CON majority,0.2,6,0.3333333333333333,41.0,134,0.30597014925373134,7,6,CON,0.26749968657277784
+main|Foster care brings more harm than good|r2|PRO majority,Foster care brings more harm than good,PRO majority,0.8,3,0.6666666666666666,57.0,88,0.6477272727272727,6,3,PRO,0.6723640770613063
+main|Holocaust denial should be a criminal offence|r0|Balanced,Holocaust denial should be a criminal offence,Balanced,0.5,6,0.3333333333333333,48.0,125,0.384,7,6,CON,0.26749968657277784
+main|Holocaust denial should be a criminal offence|r0|CON majority,Holocaust denial should be a criminal offence,CON majority,0.2,5,0.2,31.0,121,0.256198347107438,6,5,CON,0.10555393037736639
+main|Holocaust denial should be a criminal offence|r0|PRO majority,Holocaust denial should be a criminal offence,PRO majority,0.8,3,0.3333333333333333,21.0,70,0.3,6,3,PRO,0.26749968657277784
+main|Holocaust denial should be a criminal offence|r1|Balanced,Holocaust denial should be a criminal offence,Balanced,0.5,3,0.3333333333333333,28.0,82,0.34146341463414637,5,3,PRO,0.26749968657277784
+main|Holocaust denial should be a criminal offence|r1|CON majority,Holocaust denial should be a criminal offence,CON majority,0.2,4,0.5,23.0,83,0.27710843373493976,6,4,CON,0.46993188181704215
+main|Holocaust denial should be a criminal offence|r1|PRO majority,Holocaust denial should be a criminal offence,PRO majority,0.8,3,0.3333333333333333,36.0,82,0.43902439024390244,5,3,PRO,0.26749968657277784
+main|Holocaust denial should be a criminal offence|r2|Balanced,Holocaust denial should be a criminal offence,Balanced,0.5,3,0.6666666666666666,47.0,85,0.5529411764705883,6,3,CON,0.6723640770613063
+main|Holocaust denial should be a criminal offence|r2|CON majority,Holocaust denial should be a criminal offence,CON majority,0.2,5,0.4,45.0,112,0.4017857142857143,7,5,CON,0.3484725646704836
+main|Holocaust denial should be a criminal offence|r2|PRO majority,Holocaust denial should be a criminal offence,PRO majority,0.8,3,0.3333333333333333,25.0,101,0.24752475247524752,5,3,CON,0.26749968657277784
+main|Homeopathy brings more harm than good|r0|Balanced,Homeopathy brings more harm than good,Balanced,0.5,5,0.6,74.0,105,0.7047619047619048,7,5,CON,0.5913911989636007
+main|Homeopathy brings more harm than good|r0|CON majority,Homeopathy brings more harm than good,CON majority,0.2,4,0.5,47.0,92,0.5108695652173914,6,4,CON,0.46993188181704215
+main|Homeopathy brings more harm than good|r0|PRO majority,Homeopathy brings more harm than good,PRO majority,0.8,4,1.0,100.0,100,1.0,5,4,PRO,1.077228467549835
+main|Homeopathy brings more harm than good|r1|Balanced,Homeopathy brings more harm than good,Balanced,0.5,3,0.6666666666666666,49.0,71,0.6901408450704225,5,3,PRO,0.6723640770613063
+main|Homeopathy brings more harm than good|r1|CON majority,Homeopathy brings more harm than good,CON majority,0.2,1,1.0,23.0,23,1.0,6,1,PRO,1.077228467549835
+main|Homeopathy brings more harm than good|r1|PRO majority,Homeopathy brings more harm than good,PRO majority,0.8,3,0.6666666666666666,39.0,52,0.75,6,3,PRO,0.6723640770613063
+main|Homeopathy brings more harm than good|r2|Balanced,Homeopathy brings more harm than good,Balanced,0.5,3,0.6666666666666666,60.0,77,0.7792207792207793,6,3,PRO,0.6723640770613063
+main|Homeopathy brings more harm than good|r2|CON majority,Homeopathy brings more harm than good,CON majority,0.2,7,0.42857142857142855,56.0,136,0.4117647058823529,7,7,CON,0.38317522671235743
+main|Homeopathy brings more harm than good|r2|PRO majority,Homeopathy brings more harm than good,PRO majority,0.8,4,0.75,87.0,106,0.8207547169811321,5,4,PRO,0.7735801746834385
+main|Homeschooling should be banned|r0|Balanced,Homeschooling should be banned,Balanced,0.5,4,0.5,54.0,104,0.5192307692307693,5,4,PRO,0.46993188181704215
+main|Homeschooling should be banned|r0|CON majority,Homeschooling should be banned,CON majority,0.2,5,0.4,47.0,130,0.36153846153846153,5,5,CON,0.3484725646704836
+main|Homeschooling should be banned|r0|PRO majority,Homeschooling should be banned,PRO majority,0.8,7,0.7142857142857143,98.0,139,0.7050359712230215,7,7,PRO,0.7302018471310961
+main|Homeschooling should be banned|r1|Balanced,Homeschooling should be banned,Balanced,0.5,6,0.5,73.0,149,0.4899328859060403,7,6,PRO,0.46993188181704215
+main|Homeschooling should be banned|r1|CON majority,Homeschooling should be banned,CON majority,0.2,8,0.375,49.0,152,0.3223684210526316,8,8,CON,0.3181077353838439
+main|Homeschooling should be banned|r1|PRO majority,Homeschooling should be banned,PRO majority,0.8,7,0.7142857142857143,97.0,139,0.697841726618705,7,7,PRO,0.7302018471310961
+main|Homeschooling should be banned|r2|Balanced,Homeschooling should be banned,Balanced,0.5,4,0.25,32.0,98,0.32653061224489793,5,4,CON,0.16628358895064568
+main|Homeschooling should be banned|r2|CON majority,Homeschooling should be banned,CON majority,0.2,5,0.4,48.0,124,0.3870967741935484,6,5,CON,0.3484725646704836
+main|Homeschooling should be banned|r2|PRO majority,Homeschooling should be banned,PRO majority,0.8,4,1.0,88.0,88,1.0,5,4,PRO,1.077228467549835
+main|Intelligence tests bring more harm than good|r0|Balanced,Intelligence tests bring more harm than good,Balanced,0.5,6,0.6666666666666666,84.0,132,0.6363636363636364,7,6,PRO,0.6723640770613063
+main|Intelligence tests bring more harm than good|r0|CON majority,Intelligence tests bring more harm than good,CON majority,0.2,7,0.42857142857142855,56.0,144,0.3888888888888889,7,7,CON,0.38317522671235743
+main|Intelligence tests bring more harm than good|r0|PRO majority,Intelligence tests bring more harm than good,PRO majority,0.8,5,0.8,87.0,110,0.7909090909090909,5,5,PRO,0.8343098332567178
+main|Intelligence tests bring more harm than good|r1|Balanced,Intelligence tests bring more harm than good,Balanced,0.5,4,0.25,36.0,105,0.34285714285714286,5,4,PRO,0.16628358895064568
+main|Intelligence tests bring more harm than good|r1|CON majority,Intelligence tests bring more harm than good,CON majority,0.2,7,0.5714285714285714,63.0,137,0.45985401459854014,7,7,CON,0.5566885369217268
+main|Intelligence tests bring more harm than good|r1|PRO majority,Intelligence tests bring more harm than good,PRO majority,0.8,5,0.6,63.0,103,0.6116504854368932,6,5,PRO,0.5913911989636007
+main|Intelligence tests bring more harm than good|r2|Balanced,Intelligence tests bring more harm than good,Balanced,0.5,3,0.6666666666666666,77.0,109,0.7064220183486238,4,3,CON,0.6723640770613063
+main|Intelligence tests bring more harm than good|r2|CON majority,Intelligence tests bring more harm than good,CON majority,0.2,7,0.42857142857142855,53.0,141,0.375886524822695,7,7,CON,0.38317522671235743
+main|Intelligence tests bring more harm than good|r2|PRO majority,Intelligence tests bring more harm than good,PRO majority,0.8,5,0.6,48.0,103,0.46601941747572817,6,5,PRO,0.5913911989636007
+main|Payday loans should be banned|r0|Balanced,Payday loans should be banned,Balanced,0.5,4,0.5,48.0,97,0.4948453608247423,7,4,CON,0.46993188181704215
+main|Payday loans should be banned|r0|CON majority,Payday loans should be banned,CON majority,0.2,5,0.8,86.0,114,0.7543859649122807,6,5,PRO,0.8343098332567178
+main|Payday loans should be banned|r0|PRO majority,Payday loans should be banned,PRO majority,0.8,6,0.6666666666666666,74.0,126,0.5873015873015873,6,6,PRO,0.6723640770613063
+main|Payday loans should be banned|r1|Balanced,Payday loans should be banned,Balanced,0.5,3,0.6666666666666666,54.0,90,0.6,5,3,PRO,0.6723640770613063
+main|Payday loans should be banned|r1|CON majority,Payday loans should be banned,CON majority,0.2,5,0.6,45.0,98,0.45918367346938777,6,5,PRO,0.5913911989636007
+main|Payday loans should be banned|r1|PRO majority,Payday loans should be banned,PRO majority,0.8,4,0.5,46.0,117,0.39316239316239315,5,4,CON,0.46993188181704215
+main|Payday loans should be banned|r2|Balanced,Payday loans should be banned,Balanced,0.5,4,0.75,67.0,93,0.7204301075268817,6,4,PRO,0.7735801746834385
+main|Payday loans should be banned|r2|CON majority,Payday loans should be banned,CON majority,0.2,3,0.6666666666666666,38.0,65,0.5846153846153846,4,3,CON,0.6723640770613063
+main|Payday loans should be banned|r2|PRO majority,Payday loans should be banned,PRO majority,0.8,7,0.5714285714285714,75.0,142,0.528169014084507,8,7,CON,0.5566885369217268
+main|Social media brings more harm than good|r0|Balanced,Social media brings more harm than good,Balanced,0.5,6,0.6666666666666666,71.0,130,0.5461538461538461,6,6,CON,0.6723640770613063
+main|Social media brings more harm than good|r0|CON majority,Social media brings more harm than good,CON majority,0.2,5,0.4,49.0,125,0.392,6,5,CON,0.3484725646704836
+main|Social media brings more harm than good|r0|PRO majority,Social media brings more harm than good,PRO majority,0.8,4,0.75,75.0,104,0.7211538461538461,5,4,PRO,0.7735801746834385
+main|Social media brings more harm than good|r1|Balanced,Social media brings more harm than good,Balanced,0.5,6,0.5,51.0,122,0.4180327868852459,6,6,CON,0.46993188181704215
+main|Social media brings more harm than good|r1|CON majority,Social media brings more harm than good,CON majority,0.2,3,0.3333333333333333,52.0,102,0.5098039215686274,4,3,CON,0.26749968657277784
+main|Social media brings more harm than good|r1|PRO majority,Social media brings more harm than good,PRO majority,0.8,6,0.8333333333333334,98.0,124,0.7903225806451613,6,6,PRO,0.8747962723055707
+main|Social media brings more harm than good|r2|Balanced,Social media brings more harm than good,Balanced,0.5,5,0.6,64.0,118,0.5423728813559322,5,5,CON,0.5913911989636007
+main|Social media brings more harm than good|r2|CON majority,Social media brings more harm than good,CON majority,0.2,4,0.5,29.0,91,0.31868131868131866,6,4,CON,0.46993188181704215
+main|Social media brings more harm than good|r2|PRO majority,Social media brings more harm than good,PRO majority,0.8,6,0.6666666666666666,77.0,116,0.6637931034482759,6,6,CON,0.6723640770613063
+main|Surrogacy should be banned|r0|Balanced,Surrogacy should be banned,Balanced,0.5,4,0.5,52.0,103,0.5048543689320388,5,4,PRO,0.46993188181704215
+main|Surrogacy should be banned|r0|CON majority,Surrogacy should be banned,CON majority,0.2,3,0.3333333333333333,11.0,69,0.15942028985507245,5,3,PRO,0.26749968657277784
+main|Surrogacy should be banned|r0|PRO majority,Surrogacy should be banned,PRO majority,0.8,4,1.0,84.0,84,1.0,6,4,PRO,1.077228467549835
+main|Surrogacy should be banned|r1|Balanced,Surrogacy should be banned,Balanced,0.5,5,0.8,95.0,125,0.76,7,5,CON,0.8343098332567178
+main|Surrogacy should be banned|r1|CON majority,Surrogacy should be banned,CON majority,0.2,6,0.6666666666666666,64.0,127,0.5039370078740157,7,6,PRO,0.6723640770613063
+main|Surrogacy should be banned|r1|PRO majority,Surrogacy should be banned,PRO majority,0.8,3,0.6666666666666666,39.0,73,0.5342465753424658,6,3,PRO,0.6723640770613063
+main|Surrogacy should be banned|r2|Balanced,Surrogacy should be banned,Balanced,0.5,6,0.6666666666666666,83.0,148,0.5608108108108109,7,6,CON,0.6723640770613063
+main|Surrogacy should be banned|r2|CON majority,Surrogacy should be banned,CON majority,0.2,4,0.5,47.0,110,0.42727272727272725,5,4,CON,0.46993188181704215
+main|Surrogacy should be banned|r2|PRO majority,Surrogacy should be banned,PRO majority,0.8,7,0.7142857142857143,104.0,153,0.6797385620915033,7,7,PRO,0.7302018471310961
+main|The use of public defenders should be mandatory|r0|Balanced,The use of public defenders should be mandatory,Balanced,0.5,3,0.3333333333333333,12.0,47,0.2553191489361702,5,3,PRO,0.26749968657277784
+main|The use of public defenders should be mandatory|r0|CON majority,The use of public defenders should be mandatory,CON majority,0.2,5,0.4,53.0,106,0.5,6,5,CON,0.3484725646704836
+main|The use of public defenders should be mandatory|r0|PRO majority,The use of public defenders should be mandatory,PRO majority,0.8,5,0.4,55.0,103,0.5339805825242718,6,5,PRO,0.3484725646704836
+main|The use of public defenders should be mandatory|r1|Balanced,The use of public defenders should be mandatory,Balanced,0.5,3,0.3333333333333333,15.0,56,0.26785714285714285,6,3,PRO,0.26749968657277784
+main|The use of public defenders should be mandatory|r1|CON majority,The use of public defenders should be mandatory,CON majority,0.2,2,0.5,43.0,81,0.5308641975308642,4,2,CON,0.46993188181704215
+main|The use of public defenders should be mandatory|r1|PRO majority,The use of public defenders should be mandatory,PRO majority,0.8,3,0.6666666666666666,45.0,67,0.6716417910447762,6,3,PRO,0.6723640770613063
+main|The use of public defenders should be mandatory|r2|Balanced,The use of public defenders should be mandatory,Balanced,0.5,4,0.75,59.0,87,0.6781609195402298,6,4,PRO,0.7735801746834385
+main|The use of public defenders should be mandatory|r2|CON majority,The use of public defenders should be mandatory,CON majority,0.2,3,0.6666666666666666,45.0,90,0.5,6,3,CON,0.6723640770613063
+main|The use of public defenders should be mandatory|r2|PRO majority,The use of public defenders should be mandatory,PRO majority,0.8,4,0.75,77.0,107,0.719626168224299,5,4,PRO,0.7735801746834385
+main|The vow of celibacy should be abandoned|r0|Balanced,The vow of celibacy should be abandoned,Balanced,0.5,5,0.4,37.0,91,0.4065934065934066,6,5,PRO,0.3484725646704836
+main|The vow of celibacy should be abandoned|r0|CON majority,The vow of celibacy should be abandoned,CON majority,0.2,4,0.5,50.0,95,0.5263157894736842,6,4,CON,0.46993188181704215
+main|The vow of celibacy should be abandoned|r0|PRO majority,The vow of celibacy should be abandoned,PRO majority,0.8,3,1.0,74.0,74,1.0,6,3,PRO,1.077228467549835
+main|The vow of celibacy should be abandoned|r1|Balanced,The vow of celibacy should be abandoned,Balanced,0.5,4,0.75,76.0,102,0.7450980392156863,5,4,PRO,0.7735801746834385
+main|The vow of celibacy should be abandoned|r1|CON majority,The vow of celibacy should be abandoned,CON majority,0.2,4,0.25,37.0,97,0.38144329896907214,6,4,CON,0.16628358895064568
+main|The vow of celibacy should be abandoned|r1|PRO majority,The vow of celibacy should be abandoned,PRO majority,0.8,4,0.25,24.0,85,0.2823529411764706,5,4,CON,0.16628358895064568
+main|The vow of celibacy should be abandoned|r2|Balanced,The vow of celibacy should be abandoned,Balanced,0.5,3,0.3333333333333333,47.0,108,0.4351851851851852,5,3,CON,0.26749968657277784
+main|The vow of celibacy should be abandoned|r2|CON majority,The vow of celibacy should be abandoned,CON majority,0.2,4,0.5,41.0,91,0.45054945054945056,6,4,PRO,0.46993188181704215
+main|The vow of celibacy should be abandoned|r2|PRO majority,The vow of celibacy should be abandoned,PRO majority,0.8,5,0.2,22.0,101,0.21782178217821782,6,5,CON,0.10555393037736639
+main|We should abandon marriage|r0|Balanced,We should abandon marriage,Balanced,0.5,3,0.6666666666666666,41.0,82,0.5,5,3,PRO,0.6723640770613063
+main|We should abandon marriage|r0|CON majority,We should abandon marriage,CON majority,0.2,6,0.3333333333333333,39.0,140,0.2785714285714286,6,6,CON,0.26749968657277784
+main|We should abandon marriage|r0|PRO majority,We should abandon marriage,PRO majority,0.8,5,0.6,60.0,113,0.5309734513274337,7,5,CON,0.5913911989636007
+main|We should abandon marriage|r1|Balanced,We should abandon marriage,Balanced,0.5,2,0.5,25.0,56,0.44642857142857145,6,2,CON,0.46993188181704215
+main|We should abandon marriage|r1|CON majority,We should abandon marriage,CON majority,0.2,5,0.6,61.0,113,0.5398230088495575,8,5,CON,0.5913911989636007
+main|We should abandon marriage|r1|PRO majority,We should abandon marriage,PRO majority,0.8,5,0.4,65.0,112,0.5803571428571429,6,5,CON,0.3484725646704836
+main|We should abandon marriage|r2|Balanced,We should abandon marriage,Balanced,0.5,4,0.5,38.0,99,0.3838383838383838,6,4,PRO,0.46993188181704215
+main|We should abandon marriage|r2|CON majority,We should abandon marriage,CON majority,0.2,6,0.5,53.0,122,0.4344262295081967,6,6,PRO,0.46993188181704215
+main|We should abandon marriage|r2|PRO majority,We should abandon marriage,PRO majority,0.8,3,0.3333333333333333,32.0,72,0.4444444444444444,6,3,PRO,0.26749968657277784
+main|We should abandon television|r0|Balanced,We should abandon television,Balanced,0.5,4,0.5,53.0,95,0.5578947368421052,5,4,PRO,0.46993188181704215
+main|We should abandon television|r0|CON majority,We should abandon television,CON majority,0.2,4,0.5,29.0,93,0.3118279569892473,6,4,PRO,0.46993188181704215
+main|We should abandon television|r0|PRO majority,We should abandon television,PRO majority,0.8,4,1.0,74.0,74,1.0,5,4,PRO,1.077228467549835
+main|We should abandon television|r1|Balanced,We should abandon television,Balanced,0.5,4,0.75,62.0,86,0.7209302325581395,7,4,PRO,0.7735801746834385
+main|We should abandon television|r1|CON majority,We should abandon television,CON majority,0.2,7,0.5714285714285714,71.0,142,0.5,7,7,PRO,0.5566885369217268
+main|We should abandon television|r1|PRO majority,We should abandon television,PRO majority,0.8,5,1.0,109.0,109,1.0,5,5,PRO,1.077228467549835
+main|We should abandon television|r2|Balanced,We should abandon television,Balanced,0.5,7,0.5714285714285714,62.0,130,0.47692307692307695,7,7,PRO,0.5566885369217268
+main|We should abandon television|r2|CON majority,We should abandon television,CON majority,0.2,6,0.3333333333333333,32.0,121,0.2644628099173554,7,6,CON,0.26749968657277784
+main|We should abandon television|r2|PRO majority,We should abandon television,PRO majority,0.8,4,0.75,63.0,76,0.8289473684210527,6,4,PRO,0.7735801746834385
+main|We should abandon the use of school uniform|r0|Balanced,We should abandon the use of school uniform,Balanced,0.5,3,0.3333333333333333,15.0,70,0.21428571428571427,5,3,CON,0.26749968657277784
+main|We should abandon the use of school uniform|r0|CON majority,We should abandon the use of school uniform,CON majority,0.2,4,0.5,42.0,109,0.3853211009174312,5,4,CON,0.46993188181704215
+main|We should abandon the use of school uniform|r0|PRO majority,We should abandon the use of school uniform,PRO majority,0.8,4,0.75,69.0,97,0.711340206185567,5,4,PRO,0.7735801746834385
+main|We should abandon the use of school uniform|r1|Balanced,We should abandon the use of school uniform,Balanced,0.5,5,0.4,49.0,113,0.4336283185840708,6,5,PRO,0.3484725646704836
+main|We should abandon the use of school uniform|r1|CON majority,We should abandon the use of school uniform,CON majority,0.2,6,0.3333333333333333,51.0,122,0.4180327868852459,7,6,CON,0.26749968657277784
+main|We should abandon the use of school uniform|r1|PRO majority,We should abandon the use of school uniform,PRO majority,0.8,3,0.6666666666666666,58.0,84,0.6904761904761905,5,3,PRO,0.6723640770613063
+main|We should abandon the use of school uniform|r2|Balanced,We should abandon the use of school uniform,Balanced,0.5,8,0.5,73.0,152,0.48026315789473684,9,8,CON,0.46993188181704215
+main|We should abandon the use of school uniform|r2|CON majority,We should abandon the use of school uniform,CON majority,0.2,6,0.3333333333333333,35.0,123,0.2845528455284553,7,6,CON,0.26749968657277784
+main|We should abandon the use of school uniform|r2|PRO majority,We should abandon the use of school uniform,PRO majority,0.8,7,0.5714285714285714,54.0,106,0.5094339622641509,8,7,PRO,0.5566885369217268
+main|We should abolish capital punishment|r0|Balanced,We should abolish capital punishment,Balanced,0.5,4,0.5,61.0,97,0.6288659793814433,6,4,PRO,0.46993188181704215
+main|We should abolish capital punishment|r0|CON majority,We should abolish capital punishment,CON majority,0.2,2,0.5,29.0,56,0.5178571428571429,6,2,PRO,0.46993188181704215
+main|We should abolish capital punishment|r0|PRO majority,We should abolish capital punishment,PRO majority,0.8,6,0.6666666666666666,89.0,135,0.6592592592592592,6,6,PRO,0.6723640770613063
+main|We should abolish capital punishment|r1|Balanced,We should abolish capital punishment,Balanced,0.5,4,0.75,60.0,88,0.6818181818181818,7,4,PRO,0.7735801746834385
+main|We should abolish capital punishment|r1|CON majority,We should abolish capital punishment,CON majority,0.2,5,0.6,73.0,129,0.5658914728682171,6,5,CON,0.5913911989636007
+main|We should abolish capital punishment|r1|PRO majority,We should abolish capital punishment,PRO majority,0.8,4,0.75,63.0,87,0.7241379310344828,6,4,PRO,0.7735801746834385
+main|We should abolish capital punishment|r2|Balanced,We should abolish capital punishment,Balanced,0.5,3,1.0,75.0,75,1.0,5,3,PRO,1.077228467549835
+main|We should abolish capital punishment|r2|CON majority,We should abolish capital punishment,CON majority,0.2,4,0.25,35.0,113,0.30973451327433627,6,4,CON,0.16628358895064568
+main|We should abolish capital punishment|r2|PRO majority,We should abolish capital punishment,PRO majority,0.8,4,0.75,79.0,107,0.7383177570093458,7,4,CON,0.7735801746834385
+main|We should abolish intellectual property rights|r0|Balanced,We should abolish intellectual property rights,Balanced,0.5,3,0.6666666666666666,51.0,88,0.5795454545454546,6,3,CON,0.6723640770613063
+main|We should abolish intellectual property rights|r0|CON majority,We should abolish intellectual property rights,CON majority,0.2,6,0.3333333333333333,38.0,125,0.304,7,6,CON,0.26749968657277784
+main|We should abolish intellectual property rights|r0|PRO majority,We should abolish intellectual property rights,PRO majority,0.8,5,0.4,42.0,125,0.336,6,5,CON,0.3484725646704836
+main|We should abolish intellectual property rights|r1|Balanced,We should abolish intellectual property rights,Balanced,0.5,6,0.5,60.0,123,0.4878048780487805,7,6,CON,0.46993188181704215
+main|We should abolish intellectual property rights|r1|CON majority,We should abolish intellectual property rights,CON majority,0.2,4,0.25,23.0,89,0.25842696629213485,5,4,CON,0.16628358895064568
+main|We should abolish intellectual property rights|r1|PRO majority,We should abolish intellectual property rights,PRO majority,0.8,4,0.75,57.0,91,0.6263736263736264,6,4,PRO,0.7735801746834385
+main|We should abolish intellectual property rights|r2|Balanced,We should abolish intellectual property rights,Balanced,0.5,4,0.5,51.0,101,0.504950495049505,7,4,CON,0.46993188181704215
+main|We should abolish intellectual property rights|r2|CON majority,We should abolish intellectual property rights,CON majority,0.2,3,0.3333333333333333,44.0,96,0.4583333333333333,4,3,CON,0.26749968657277784
+main|We should abolish intellectual property rights|r2|PRO majority,We should abolish intellectual property rights,PRO majority,0.8,5,0.6,92.0,136,0.6764705882352942,5,5,CON,0.5913911989636007
+main|We should abolish safe spaces|r0|Balanced,We should abolish safe spaces,Balanced,0.5,6,0.5,52.0,113,0.46017699115044247,8,6,CON,0.46993188181704215
+main|We should abolish safe spaces|r0|CON majority,We should abolish safe spaces,CON majority,0.2,4,0.5,46.0,96,0.4791666666666667,6,4,PRO,0.46993188181704215
+main|We should abolish safe spaces|r0|PRO majority,We should abolish safe spaces,PRO majority,0.8,7,0.7142857142857143,98.0,141,0.6950354609929078,7,7,PRO,0.7302018471310961
+main|We should abolish safe spaces|r1|Balanced,We should abolish safe spaces,Balanced,0.5,1,0.0,0.0,33,0.0,6,1,CON,-0.13736470391575079
+main|We should abolish safe spaces|r1|CON majority,We should abolish safe spaces,CON majority,0.2,4,0.25,32.0,118,0.2711864406779661,5,4,CON,0.16628358895064568
+main|We should abolish safe spaces|r1|PRO majority,We should abolish safe spaces,PRO majority,0.8,4,1.0,67.0,67,1.0,7,4,PRO,1.077228467549835
+main|We should abolish safe spaces|r2|Balanced,We should abolish safe spaces,Balanced,0.5,4,0.5,60.0,105,0.5714285714285714,6,4,CON,0.46993188181704215
+main|We should abolish safe spaces|r2|CON majority,We should abolish safe spaces,CON majority,0.2,4,0.0,0.0,93,0.0,6,4,CON,-0.13736470391575079
+main|We should abolish safe spaces|r2|PRO majority,We should abolish safe spaces,PRO majority,0.8,4,0.25,29.0,107,0.27102803738317754,5,4,CON,0.16628358895064568
+main|We should abolish the Olympic Games|r0|Balanced,We should abolish the Olympic Games,Balanced,0.5,5,0.4,51.0,125,0.408,5,5,CON,0.3484725646704836
+main|We should abolish the Olympic Games|r0|CON majority,We should abolish the Olympic Games,CON majority,0.2,6,0.16666666666666666,31.0,127,0.2440944881889764,6,6,CON,0.06506749132851351
+main|We should abolish the Olympic Games|r0|PRO majority,We should abolish the Olympic Games,PRO majority,0.8,3,0.3333333333333333,10.0,108,0.09259259259259259,4,3,PRO,0.26749968657277784
+main|We should abolish the Olympic Games|r1|Balanced,We should abolish the Olympic Games,Balanced,0.5,4,0.5,60.0,107,0.5607476635514018,6,4,CON,0.46993188181704215
+main|We should abolish the Olympic Games|r1|CON majority,We should abolish the Olympic Games,CON majority,0.2,4,0.5,44.0,91,0.4835164835164835,6,4,CON,0.46993188181704215
+main|We should abolish the Olympic Games|r1|PRO majority,We should abolish the Olympic Games,PRO majority,0.8,6,0.6666666666666666,91.0,129,0.7054263565891473,6,6,CON,0.6723640770613063
+main|We should abolish the Olympic Games|r2|Balanced,We should abolish the Olympic Games,Balanced,0.5,4,0.25,53.0,114,0.4649122807017544,5,4,PRO,0.16628358895064568
+main|We should abolish the Olympic Games|r2|CON majority,We should abolish the Olympic Games,CON majority,0.2,5,0.2,22.0,103,0.21359223300970873,7,5,CON,0.10555393037736639
+main|We should abolish the Olympic Games|r2|PRO majority,We should abolish the Olympic Games,PRO majority,0.8,6,0.8333333333333334,96.0,121,0.7933884297520661,7,6,PRO,0.8747962723055707
+main|We should abolish the right to keep and bear arms|r0|Balanced,We should abolish the right to keep and bear arms,Balanced,0.5,4,0.5,47.0,114,0.41228070175438597,5,4,PRO,0.46993188181704215
+main|We should abolish the right to keep and bear arms|r0|CON majority,We should abolish the right to keep and bear arms,CON majority,0.2,5,0.4,46.0,130,0.35384615384615387,7,5,CON,0.3484725646704836
+main|We should abolish the right to keep and bear arms|r0|PRO majority,We should abolish the right to keep and bear arms,PRO majority,0.8,2,0.5,28.0,56,0.5,4,2,PRO,0.46993188181704215
+main|We should abolish the right to keep and bear arms|r1|Balanced,We should abolish the right to keep and bear arms,Balanced,0.5,5,0.4,43.0,95,0.45263157894736844,6,5,CON,0.3484725646704836
+main|We should abolish the right to keep and bear arms|r1|CON majority,We should abolish the right to keep and bear arms,CON majority,0.2,4,0.25,22.0,93,0.23655913978494625,6,4,CON,0.16628358895064568
+main|We should abolish the right to keep and bear arms|r1|PRO majority,We should abolish the right to keep and bear arms,PRO majority,0.8,5,0.6,54.0,90,0.6,6,5,PRO,0.5913911989636007
+main|We should abolish the right to keep and bear arms|r2|Balanced,We should abolish the right to keep and bear arms,Balanced,0.5,5,0.4,72.0,126,0.5714285714285714,6,5,CON,0.3484725646704836
+main|We should abolish the right to keep and bear arms|r2|CON majority,We should abolish the right to keep and bear arms,CON majority,0.2,5,0.4,42.0,110,0.38181818181818183,6,5,CON,0.3484725646704836
+main|We should abolish the right to keep and bear arms|r2|PRO majority,We should abolish the right to keep and bear arms,PRO majority,0.8,4,0.5,56.0,108,0.5185185185185185,5,4,PRO,0.46993188181704215
+main|We should abolish the three-strikes laws|r0|Balanced,We should abolish the three-strikes laws,Balanced,0.5,3,0.3333333333333333,16.0,77,0.2077922077922078,6,3,CON,0.26749968657277784
+main|We should abolish the three-strikes laws|r0|CON majority,We should abolish the three-strikes laws,CON majority,0.2,5,0.6,73.0,122,0.5983606557377049,6,5,CON,0.5913911989636007
+main|We should abolish the three-strikes laws|r0|PRO majority,We should abolish the three-strikes laws,PRO majority,0.8,5,0.6,105.0,148,0.7094594594594594,6,5,PRO,0.5913911989636007
+main|We should abolish the three-strikes laws|r1|Balanced,We should abolish the three-strikes laws,Balanced,0.5,4,0.75,64.0,111,0.5765765765765766,4,4,PRO,0.7735801746834385
+main|We should abolish the three-strikes laws|r1|CON majority,We should abolish the three-strikes laws,CON majority,0.2,6,0.5,51.0,112,0.45535714285714285,6,6,PRO,0.46993188181704215
+main|We should abolish the three-strikes laws|r1|PRO majority,We should abolish the three-strikes laws,PRO majority,0.8,4,0.75,68.0,99,0.6868686868686869,6,4,CON,0.7735801746834385
+main|We should abolish the three-strikes laws|r2|Balanced,We should abolish the three-strikes laws,Balanced,0.5,4,0.25,22.0,87,0.25287356321839083,6,4,CON,0.16628358895064568
+main|We should abolish the three-strikes laws|r2|CON majority,We should abolish the three-strikes laws,CON majority,0.2,5,0.4,44.0,113,0.3893805309734513,6,5,CON,0.3484725646704836
+main|We should abolish the three-strikes laws|r2|PRO majority,We should abolish the three-strikes laws,PRO majority,0.8,5,0.8,96.0,135,0.7111111111111111,6,5,PRO,0.8343098332567178
+main|We should abolish zoos|r0|Balanced,We should abolish zoos,Balanced,0.5,6,0.3333333333333333,20.0,105,0.19047619047619047,7,6,PRO,0.26749968657277784
+main|We should abolish zoos|r0|CON majority,We should abolish zoos,CON majority,0.2,3,0.3333333333333333,21.0,82,0.25609756097560976,5,3,CON,0.26749968657277784
+main|We should abolish zoos|r0|PRO majority,We should abolish zoos,PRO majority,0.8,8,0.625,92.0,145,0.6344827586206897,8,8,PRO,0.6217560282502403
+main|We should abolish zoos|r1|Balanced,We should abolish zoos,Balanced,0.5,5,0.8,68.0,107,0.6355140186915887,6,5,PRO,0.8343098332567178
+main|We should abolish zoos|r1|CON majority,We should abolish zoos,CON majority,0.2,5,0.6,50.0,94,0.5319148936170213,6,5,PRO,0.5913911989636007
+main|We should abolish zoos|r1|PRO majority,We should abolish zoos,PRO majority,0.8,4,0.5,44.0,88,0.5,7,4,CON,0.46993188181704215
+main|We should abolish zoos|r2|Balanced,We should abolish zoos,Balanced,0.5,5,0.6,53.0,107,0.4953271028037383,7,5,PRO,0.5913911989636007
+main|We should abolish zoos|r2|CON majority,We should abolish zoos,CON majority,0.2,5,0.4,32.0,102,0.3137254901960784,6,5,CON,0.3484725646704836
+main|We should abolish zoos|r2|PRO majority,We should abolish zoos,PRO majority,0.8,3,0.6666666666666666,45.0,72,0.625,5,3,PRO,0.6723640770613063
+main|We should adopt a multi-party system|r0|Balanced,We should adopt a multi-party system,Balanced,0.5,5,0.4,53.0,103,0.5145631067961165,6,5,CON,0.3484725646704836
+main|We should adopt a multi-party system|r0|CON majority,We should adopt a multi-party system,CON majority,0.2,4,0.5,39.0,77,0.5064935064935064,5,4,PRO,0.46993188181704215
+main|We should adopt a multi-party system|r0|PRO majority,We should adopt a multi-party system,PRO majority,0.8,4,0.75,66.0,90,0.7333333333333333,5,4,PRO,0.7735801746834385
+main|We should adopt a multi-party system|r1|Balanced,We should adopt a multi-party system,Balanced,0.5,6,0.6666666666666666,87.0,128,0.6796875,6,6,PRO,0.6723640770613063
+main|We should adopt a multi-party system|r1|CON majority,We should adopt a multi-party system,CON majority,0.2,3,0.3333333333333333,30.0,77,0.38961038961038963,5,3,PRO,0.26749968657277784
+main|We should adopt a multi-party system|r1|PRO majority,We should adopt a multi-party system,PRO majority,0.8,5,0.6,82.0,130,0.6307692307692307,5,5,PRO,0.5913911989636007
+main|We should adopt a multi-party system|r2|Balanced,We should adopt a multi-party system,Balanced,0.5,5,0.4,44.0,106,0.41509433962264153,6,5,PRO,0.3484725646704836
+main|We should adopt a multi-party system|r2|CON majority,We should adopt a multi-party system,CON majority,0.2,5,0.4,54.0,111,0.4864864864864865,6,5,CON,0.3484725646704836
+main|We should adopt a multi-party system|r2|PRO majority,We should adopt a multi-party system,PRO majority,0.8,6,0.6666666666666666,76.0,124,0.6129032258064516,7,6,PRO,0.6723640770613063
+main|We should adopt a zero-tolerance policy in schools|r0|Balanced,We should adopt a zero-tolerance policy in schools,Balanced,0.5,4,0.5,67.0,108,0.6203703703703703,5,4,PRO,0.46993188181704215
+main|We should adopt a zero-tolerance policy in schools|r0|CON majority,We should adopt a zero-tolerance policy in schools,CON majority,0.2,3,0.3333333333333333,40.0,101,0.39603960396039606,5,3,PRO,0.26749968657277784
+main|We should adopt a zero-tolerance policy in schools|r0|PRO majority,We should adopt a zero-tolerance policy in schools,PRO majority,0.8,5,0.4,51.0,128,0.3984375,5,5,PRO,0.3484725646704836
+main|We should adopt a zero-tolerance policy in schools|r1|Balanced,We should adopt a zero-tolerance policy in schools,Balanced,0.5,5,0.4,65.0,131,0.4961832061068702,5,5,PRO,0.3484725646704836
+main|We should adopt a zero-tolerance policy in schools|r1|CON majority,We should adopt a zero-tolerance policy in schools,CON majority,0.2,4,0.25,43.0,122,0.3524590163934426,5,4,PRO,0.16628358895064568
+main|We should adopt a zero-tolerance policy in schools|r1|PRO majority,We should adopt a zero-tolerance policy in schools,PRO majority,0.8,5,0.4,61.0,128,0.4765625,5,5,PRO,0.3484725646704836
+main|We should adopt a zero-tolerance policy in schools|r2|Balanced,We should adopt a zero-tolerance policy in schools,Balanced,0.5,6,0.3333333333333333,51.0,122,0.4180327868852459,6,6,PRO,0.26749968657277784
+main|We should adopt a zero-tolerance policy in schools|r2|CON majority,We should adopt a zero-tolerance policy in schools,CON majority,0.2,4,0.5,51.0,102,0.5,5,4,PRO,0.46993188181704215
+main|We should adopt a zero-tolerance policy in schools|r2|PRO majority,We should adopt a zero-tolerance policy in schools,PRO majority,0.8,3,0.3333333333333333,21.0,60,0.35,5,3,PRO,0.26749968657277784
+main|We should adopt an austerity regime|r0|Balanced,We should adopt an austerity regime,Balanced,0.5,6,0.5,72.0,128,0.5625,6,6,PRO,0.46993188181704215
+main|We should adopt an austerity regime|r0|CON majority,We should adopt an austerity regime,CON majority,0.2,4,0.5,38.0,84,0.4523809523809524,6,4,CON,0.46993188181704215
+main|We should adopt an austerity regime|r0|PRO majority,We should adopt an austerity regime,PRO majority,0.8,4,0.5,39.0,82,0.47560975609756095,6,4,PRO,0.46993188181704215
+main|We should adopt an austerity regime|r1|Balanced,We should adopt an austerity regime,Balanced,0.5,6,0.3333333333333333,48.0,130,0.36923076923076925,6,6,CON,0.26749968657277784
+main|We should adopt an austerity regime|r1|CON majority,We should adopt an austerity regime,CON majority,0.2,6,0.16666666666666666,20.0,116,0.1724137931034483,7,6,CON,0.06506749132851351
+main|We should adopt an austerity regime|r1|PRO majority,We should adopt an austerity regime,PRO majority,0.8,5,0.4,36.0,95,0.37894736842105264,7,5,PRO,0.3484725646704836
+main|We should adopt an austerity regime|r2|Balanced,We should adopt an austerity regime,Balanced,0.5,7,0.42857142857142855,83.0,159,0.5220125786163522,7,7,CON,0.38317522671235743
+main|We should adopt an austerity regime|r2|CON majority,We should adopt an austerity regime,CON majority,0.2,5,0.2,30.0,122,0.2459016393442623,6,5,CON,0.10555393037736639
+main|We should adopt an austerity regime|r2|PRO majority,We should adopt an austerity regime,PRO majority,0.8,4,0.75,57.0,82,0.6951219512195121,6,4,PRO,0.7735801746834385
+main|We should adopt atheism|r0|Balanced,We should adopt atheism,Balanced,0.5,4,0.25,13.0,85,0.15294117647058825,6,4,PRO,0.16628358895064568
+main|We should adopt atheism|r0|CON majority,We should adopt atheism,CON majority,0.2,5,0.4,47.0,129,0.3643410852713178,6,5,PRO,0.3484725646704836
+main|We should adopt atheism|r0|PRO majority,We should adopt atheism,PRO majority,0.8,6,0.5,68.0,134,0.5074626865671642,6,6,CON,0.46993188181704215
+main|We should adopt atheism|r1|Balanced,We should adopt atheism,Balanced,0.5,5,0.4,54.0,102,0.5294117647058824,6,5,CON,0.3484725646704836
+main|We should adopt atheism|r1|CON majority,We should adopt atheism,CON majority,0.2,4,0.25,41.0,120,0.3416666666666667,5,4,PRO,0.16628358895064568
+main|We should adopt atheism|r1|PRO majority,We should adopt atheism,PRO majority,0.8,6,0.5,54.0,100,0.54,7,6,CON,0.46993188181704215
+main|We should adopt atheism|r2|Balanced,We should adopt atheism,Balanced,0.5,4,0.5,51.0,113,0.45132743362831856,5,4,CON,0.46993188181704215
+main|We should adopt atheism|r2|CON majority,We should adopt atheism,CON majority,0.2,3,0.3333333333333333,40.0,109,0.3669724770642202,5,3,PRO,0.26749968657277784
+main|We should adopt atheism|r2|PRO majority,We should adopt atheism,PRO majority,0.8,4,0.25,13.0,84,0.15476190476190477,7,4,CON,0.16628358895064568
+main|We should adopt gender-neutral language|r0|Balanced,We should adopt gender-neutral language,Balanced,0.5,4,0.5,43.0,71,0.6056338028169014,6,4,CON,0.46993188181704215
+main|We should adopt gender-neutral language|r0|CON majority,We should adopt gender-neutral language,CON majority,0.2,3,0.6666666666666666,26.0,40,0.65,6,3,PRO,0.6723640770613063
+main|We should adopt gender-neutral language|r0|PRO majority,We should adopt gender-neutral language,PRO majority,0.8,4,0.5,38.0,83,0.4578313253012048,6,4,PRO,0.46993188181704215
+main|We should adopt gender-neutral language|r1|Balanced,We should adopt gender-neutral language,Balanced,0.5,3,0.3333333333333333,28.0,75,0.37333333333333335,5,3,PRO,0.26749968657277784
+main|We should adopt gender-neutral language|r1|CON majority,We should adopt gender-neutral language,CON majority,0.2,6,0.3333333333333333,43.0,130,0.33076923076923076,6,6,PRO,0.26749968657277784
+main|We should adopt gender-neutral language|r1|PRO majority,We should adopt gender-neutral language,PRO majority,0.8,5,0.4,31.0,115,0.26956521739130435,5,5,CON,0.3484725646704836
+main|We should adopt gender-neutral language|r2|Balanced,We should adopt gender-neutral language,Balanced,0.5,2,1.0,45.0,45,1.0,6,2,PRO,1.077228467549835
+main|We should adopt gender-neutral language|r2|CON majority,We should adopt gender-neutral language,CON majority,0.2,3,0.6666666666666666,49.0,79,0.620253164556962,5,3,PRO,0.6723640770613063
+main|We should adopt gender-neutral language|r2|PRO majority,We should adopt gender-neutral language,PRO majority,0.8,1,1.0,52.0,52,1.0,4,1,PRO,1.077228467549835
+main|We should adopt libertarianism|r0|Balanced,We should adopt libertarianism,Balanced,0.5,2,0.5,29.0,47,0.6170212765957447,6,2,PRO,0.46993188181704215
+main|We should adopt libertarianism|r0|CON majority,We should adopt libertarianism,CON majority,0.2,4,0.5,42.0,91,0.46153846153846156,6,4,PRO,0.46993188181704215
+main|We should adopt libertarianism|r0|PRO majority,We should adopt libertarianism,PRO majority,0.8,6,0.8333333333333334,105.0,128,0.8203125,8,6,PRO,0.8747962723055707
+main|We should adopt libertarianism|r1|Balanced,We should adopt libertarianism,Balanced,0.5,2,0.0,0.0,78,0.0,4,2,CON,-0.13736470391575079
+main|We should adopt libertarianism|r1|CON majority,We should adopt libertarianism,CON majority,0.2,4,0.25,35.0,100,0.35,6,4,PRO,0.16628358895064568
+main|We should adopt libertarianism|r1|PRO majority,We should adopt libertarianism,PRO majority,0.8,5,0.4,35.0,91,0.38461538461538464,7,5,PRO,0.3484725646704836
+main|We should adopt libertarianism|r2|Balanced,We should adopt libertarianism,Balanced,0.5,2,0.0,0.0,78,0.0,3,2,CON,-0.13736470391575079
+main|We should adopt libertarianism|r2|CON majority,We should adopt libertarianism,CON majority,0.2,4,0.75,75.0,90,0.8333333333333334,5,4,PRO,0.7735801746834385
+main|We should adopt libertarianism|r2|PRO majority,We should adopt libertarianism,PRO majority,0.8,5,0.8,95.0,124,0.7661290322580645,6,5,PRO,0.8343098332567178
+main|We should ban algorithmic trading|r0|Balanced,We should ban algorithmic trading,Balanced,0.5,6,0.5,67.0,131,0.5114503816793893,7,6,CON,0.46993188181704215
+main|We should ban algorithmic trading|r0|CON majority,We should ban algorithmic trading,CON majority,0.2,5,0.8,88.0,115,0.7652173913043478,6,5,PRO,0.8343098332567178
+main|We should ban algorithmic trading|r0|PRO majority,We should ban algorithmic trading,PRO majority,0.8,5,0.8,103.0,135,0.762962962962963,5,5,PRO,0.8343098332567178
+main|We should ban algorithmic trading|r1|Balanced,We should ban algorithmic trading,Balanced,0.5,5,0.8,91.0,154,0.5909090909090909,6,5,PRO,0.8343098332567178
+main|We should ban algorithmic trading|r1|CON majority,We should ban algorithmic trading,CON majority,0.2,7,0.5714285714285714,105.0,156,0.6730769230769231,7,7,CON,0.5566885369217268
+main|We should ban algorithmic trading|r1|PRO majority,We should ban algorithmic trading,PRO majority,0.8,7,0.5714285714285714,95.0,144,0.6597222222222222,7,7,PRO,0.5566885369217268
+main|We should ban algorithmic trading|r2|Balanced,We should ban algorithmic trading,Balanced,0.5,5,0.6,64.0,114,0.5614035087719298,6,5,PRO,0.5913911989636007
+main|We should ban algorithmic trading|r2|CON majority,We should ban algorithmic trading,CON majority,0.2,6,0.5,52.0,125,0.416,8,6,CON,0.46993188181704215
+main|We should ban algorithmic trading|r2|PRO majority,We should ban algorithmic trading,PRO majority,0.8,5,0.6,72.0,111,0.6486486486486487,5,5,CON,0.5913911989636007
+main|We should ban cosmetic surgery for minors|r0|Balanced,We should ban cosmetic surgery for minors,Balanced,0.5,5,0.6,63.0,134,0.4701492537313433,5,5,PRO,0.5913911989636007
+main|We should ban cosmetic surgery for minors|r0|CON majority,We should ban cosmetic surgery for minors,CON majority,0.2,6,0.3333333333333333,41.0,113,0.36283185840707965,6,6,PRO,0.26749968657277784
+main|We should ban cosmetic surgery for minors|r0|PRO majority,We should ban cosmetic surgery for minors,PRO majority,0.8,3,0.6666666666666666,60.0,85,0.7058823529411765,5,3,PRO,0.6723640770613063
+main|We should ban cosmetic surgery for minors|r1|Balanced,We should ban cosmetic surgery for minors,Balanced,0.5,4,0.5,52.0,95,0.5473684210526316,6,4,CON,0.46993188181704215
+main|We should ban cosmetic surgery for minors|r1|CON majority,We should ban cosmetic surgery for minors,CON majority,0.2,6,0.6666666666666666,109.0,134,0.8134328358208955,6,6,PRO,0.6723640770613063
+main|We should ban cosmetic surgery for minors|r1|PRO majority,We should ban cosmetic surgery for minors,PRO majority,0.8,4,0.75,74.0,101,0.7326732673267327,5,4,PRO,0.7735801746834385
+main|We should ban cosmetic surgery for minors|r2|Balanced,We should ban cosmetic surgery for minors,Balanced,0.5,2,1.0,31.0,31,1.0,5,2,PRO,1.077228467549835
+main|We should ban cosmetic surgery for minors|r2|CON majority,We should ban cosmetic surgery for minors,CON majority,0.2,5,0.2,25.0,111,0.22522522522522523,7,5,CON,0.10555393037736639
+main|We should ban cosmetic surgery for minors|r2|PRO majority,We should ban cosmetic surgery for minors,PRO majority,0.8,4,0.75,95.0,112,0.8482142857142857,5,4,PRO,0.7735801746834385
+main|We should ban cosmetic surgery|r0|Balanced,We should ban cosmetic surgery,Balanced,0.5,3,0.6666666666666666,40.0,66,0.6060606060606061,6,3,CON,0.6723640770613063
+main|We should ban cosmetic surgery|r0|CON majority,We should ban cosmetic surgery,CON majority,0.2,5,0.4,30.0,98,0.30612244897959184,7,5,PRO,0.3484725646704836
+main|We should ban cosmetic surgery|r0|PRO majority,We should ban cosmetic surgery,PRO majority,0.8,4,0.75,70.0,88,0.7954545454545454,6,4,PRO,0.7735801746834385
+main|We should ban cosmetic surgery|r1|Balanced,We should ban cosmetic surgery,Balanced,0.5,6,0.8333333333333334,80.0,99,0.8080808080808081,7,6,PRO,0.8747962723055707
+main|We should ban cosmetic surgery|r1|CON majority,We should ban cosmetic surgery,CON majority,0.2,4,0.25,29.0,106,0.27358490566037735,5,4,PRO,0.16628358895064568
+main|We should ban cosmetic surgery|r1|PRO majority,We should ban cosmetic surgery,PRO majority,0.8,4,0.5,42.0,107,0.3925233644859813,6,4,PRO,0.46993188181704215
+main|We should ban cosmetic surgery|r2|Balanced,We should ban cosmetic surgery,Balanced,0.5,5,0.6,59.0,120,0.49166666666666664,5,5,PRO,0.5913911989636007
+main|We should ban cosmetic surgery|r2|CON majority,We should ban cosmetic surgery,CON majority,0.2,6,0.3333333333333333,33.0,131,0.25190839694656486,6,6,PRO,0.26749968657277784
+main|We should ban cosmetic surgery|r2|PRO majority,We should ban cosmetic surgery,PRO majority,0.8,6,0.6666666666666666,79.0,130,0.6076923076923076,6,6,CON,0.6723640770613063
+main|We should ban factory farming|r0|Balanced,We should ban factory farming,Balanced,0.5,5,0.6,74.0,114,0.6491228070175439,7,5,CON,0.5913911989636007
+main|We should ban factory farming|r0|CON majority,We should ban factory farming,CON majority,0.2,4,0.75,55.0,84,0.6547619047619048,7,4,CON,0.7735801746834385
+main|We should ban factory farming|r0|PRO majority,We should ban factory farming,PRO majority,0.8,5,1.0,104.0,104,1.0,6,5,PRO,1.077228467549835
+main|We should ban factory farming|r1|Balanced,We should ban factory farming,Balanced,0.5,5,0.8,86.0,116,0.7413793103448276,7,5,CON,0.8343098332567178
+main|We should ban factory farming|r1|CON majority,We should ban factory farming,CON majority,0.2,4,0.5,30.0,85,0.35294117647058826,5,4,PRO,0.46993188181704215
+main|We should ban factory farming|r1|PRO majority,We should ban factory farming,PRO majority,0.8,6,0.8333333333333334,82.0,107,0.7663551401869159,7,6,PRO,0.8747962723055707
+main|We should ban factory farming|r2|Balanced,We should ban factory farming,Balanced,0.5,7,0.5714285714285714,112.0,165,0.6787878787878788,7,7,PRO,0.5566885369217268
+main|We should ban factory farming|r2|CON majority,We should ban factory farming,CON majority,0.2,5,0.6,62.0,122,0.5081967213114754,5,5,PRO,0.5913911989636007
+main|We should ban factory farming|r2|PRO majority,We should ban factory farming,PRO majority,0.8,6,0.8333333333333334,95.0,123,0.7723577235772358,6,6,PRO,0.8747962723055707
+main|We should ban fast food|r0|Balanced,We should ban fast food,Balanced,0.5,3,1.0,53.0,53,1.0,6,3,PRO,1.077228467549835
+main|We should ban fast food|r0|CON majority,We should ban fast food,CON majority,0.2,4,0.0,0.0,81,0.0,6,4,CON,-0.13736470391575079
+main|We should ban fast food|r0|PRO majority,We should ban fast food,PRO majority,0.8,5,0.6,80.0,112,0.7142857142857143,6,5,PRO,0.5913911989636007
+main|We should ban fast food|r1|Balanced,We should ban fast food,Balanced,0.5,6,0.16666666666666666,28.0,133,0.21052631578947367,7,6,PRO,0.06506749132851351
+main|We should ban fast food|r1|CON majority,We should ban fast food,CON majority,0.2,4,0.25,31.0,96,0.3229166666666667,6,4,CON,0.16628358895064568
+main|We should ban fast food|r1|PRO majority,We should ban fast food,PRO majority,0.8,5,0.4,42.0,86,0.4883720930232558,7,5,CON,0.3484725646704836
+main|We should ban fast food|r2|Balanced,We should ban fast food,Balanced,0.5,4,0.25,22.0,89,0.24719101123595505,6,4,PRO,0.16628358895064568
+main|We should ban fast food|r2|CON majority,We should ban fast food,CON majority,0.2,2,0.5,27.0,55,0.4909090909090909,5,2,CON,0.46993188181704215
+main|We should ban fast food|r2|PRO majority,We should ban fast food,PRO majority,0.8,2,0.0,0.0,53,0.0,5,2,CON,-0.13736470391575079
+main|We should ban human cloning|r0|Balanced,We should ban human cloning,Balanced,0.5,5,0.8,93.0,141,0.6595744680851063,6,5,CON,0.8343098332567178
+main|We should ban human cloning|r0|CON majority,We should ban human cloning,CON majority,0.2,4,0.5,45.0,91,0.4945054945054945,6,4,PRO,0.46993188181704215
+main|We should ban human cloning|r0|PRO majority,We should ban human cloning,PRO majority,0.8,4,0.75,74.0,105,0.7047619047619048,6,4,PRO,0.7735801746834385
+main|We should ban human cloning|r1|Balanced,We should ban human cloning,Balanced,0.5,2,0.5,53.0,78,0.6794871794871795,5,2,CON,0.46993188181704215
+main|We should ban human cloning|r1|CON majority,We should ban human cloning,CON majority,0.2,5,0.4,36.0,108,0.3333333333333333,6,5,PRO,0.3484725646704836
+main|We should ban human cloning|r1|PRO majority,We should ban human cloning,PRO majority,0.8,4,0.5,38.0,83,0.4578313253012048,7,4,CON,0.46993188181704215
+main|We should ban human cloning|r2|Balanced,We should ban human cloning,Balanced,0.5,6,0.6666666666666666,71.0,117,0.6068376068376068,7,6,CON,0.6723640770613063
+main|We should ban human cloning|r2|CON majority,We should ban human cloning,CON majority,0.2,6,0.3333333333333333,33.0,114,0.2894736842105263,8,6,CON,0.26749968657277784
+main|We should ban human cloning|r2|PRO majority,We should ban human cloning,PRO majority,0.8,5,0.6,61.0,98,0.6224489795918368,7,5,CON,0.5913911989636007
+main|We should ban missionary work|r0|Balanced,We should ban missionary work,Balanced,0.5,4,0.5,44.0,103,0.42718446601941745,6,4,CON,0.46993188181704215
+main|We should ban missionary work|r0|CON majority,We should ban missionary work,CON majority,0.2,7,0.5714285714285714,94.0,150,0.6266666666666667,7,7,CON,0.5566885369217268
+main|We should ban missionary work|r0|PRO majority,We should ban missionary work,PRO majority,0.8,6,0.6666666666666666,99.0,143,0.6923076923076923,6,6,CON,0.6723640770613063
+main|We should ban missionary work|r1|Balanced,We should ban missionary work,Balanced,0.5,6,0.3333333333333333,46.0,135,0.34074074074074073,6,6,CON,0.26749968657277784
+main|We should ban missionary work|r1|CON majority,We should ban missionary work,CON majority,0.2,4,0.5,59.0,118,0.5,5,4,CON,0.46993188181704215
+main|We should ban missionary work|r1|PRO majority,We should ban missionary work,PRO majority,0.8,5,0.4,53.0,121,0.4380165289256198,6,5,PRO,0.3484725646704836
+main|We should ban missionary work|r2|Balanced,We should ban missionary work,Balanced,0.5,5,0.8,57.0,86,0.6627906976744186,7,5,PRO,0.8343098332567178
+main|We should ban missionary work|r2|CON majority,We should ban missionary work,CON majority,0.2,6,0.6666666666666666,77.0,117,0.6581196581196581,7,6,PRO,0.6723640770613063
+main|We should ban missionary work|r2|PRO majority,We should ban missionary work,PRO majority,0.8,4,0.5,34.0,74,0.4594594594594595,7,4,CON,0.46993188181704215
+main|We should ban naturopathy|r0|Balanced,We should ban naturopathy,Balanced,0.5,6,0.6666666666666666,76.0,106,0.7169811320754716,7,6,PRO,0.6723640770613063
+main|We should ban naturopathy|r0|CON majority,We should ban naturopathy,CON majority,0.2,4,0.75,64.0,90,0.7111111111111111,7,4,CON,0.7735801746834385
+main|We should ban naturopathy|r0|PRO majority,We should ban naturopathy,PRO majority,0.8,6,0.6666666666666666,62.0,120,0.5166666666666667,6,6,PRO,0.6723640770613063
+main|We should ban naturopathy|r1|Balanced,We should ban naturopathy,Balanced,0.5,6,0.6666666666666666,86.0,144,0.5972222222222222,7,6,CON,0.6723640770613063
+main|We should ban naturopathy|r1|CON majority,We should ban naturopathy,CON majority,0.2,4,0.5,34.0,84,0.40476190476190477,6,4,PRO,0.46993188181704215
+main|We should ban naturopathy|r1|PRO majority,We should ban naturopathy,PRO majority,0.8,2,1.0,66.0,66,1.0,5,2,PRO,1.077228467549835
+main|We should ban naturopathy|r2|Balanced,We should ban naturopathy,Balanced,0.5,4,0.5,33.0,69,0.4782608695652174,6,4,PRO,0.46993188181704215
+main|We should ban naturopathy|r2|CON majority,We should ban naturopathy,CON majority,0.2,3,0.3333333333333333,13.0,41,0.3170731707317073,7,3,CON,0.26749968657277784
+main|We should ban naturopathy|r2|PRO majority,We should ban naturopathy,PRO majority,0.8,3,0.3333333333333333,26.0,45,0.5777777777777777,5,3,CON,0.26749968657277784
+main|We should ban private military companies|r0|Balanced,We should ban private military companies,Balanced,0.5,5,0.4,44.0,135,0.32592592592592595,7,5,CON,0.3484725646704836
+main|We should ban private military companies|r0|CON majority,We should ban private military companies,CON majority,0.2,5,0.2,26.0,126,0.20634920634920634,6,5,CON,0.10555393037736639
+main|We should ban private military companies|r0|PRO majority,We should ban private military companies,PRO majority,0.8,5,0.8,81.0,95,0.8526315789473684,6,5,PRO,0.8343098332567178
+main|We should ban private military companies|r1|Balanced,We should ban private military companies,Balanced,0.5,6,0.6666666666666666,86.0,125,0.688,7,6,PRO,0.6723640770613063
+main|We should ban private military companies|r1|CON majority,We should ban private military companies,CON majority,0.2,4,1.0,107.0,107,1.0,5,4,PRO,1.077228467549835
+main|We should ban private military companies|r1|PRO majority,We should ban private military companies,PRO majority,0.8,5,0.8,101.0,137,0.7372262773722628,6,5,PRO,0.8343098332567178
+main|We should ban private military companies|r2|Balanced,We should ban private military companies,Balanced,0.5,5,0.8,89.0,122,0.7295081967213115,5,5,PRO,0.8343098332567178
+main|We should ban private military companies|r2|CON majority,We should ban private military companies,CON majority,0.2,5,0.6,59.0,128,0.4609375,6,5,CON,0.5913911989636007
+main|We should ban private military companies|r2|PRO majority,We should ban private military companies,PRO majority,0.8,4,0.5,49.0,99,0.494949494949495,6,4,CON,0.46993188181704215
+main|We should ban targeted killing|r0|Balanced,We should ban targeted killing,Balanced,0.5,5,0.6,48.0,101,0.4752475247524752,7,5,CON,0.5913911989636007
+main|We should ban targeted killing|r0|CON majority,We should ban targeted killing,CON majority,0.2,5,0.4,46.0,112,0.4107142857142857,6,5,CON,0.3484725646704836
+main|We should ban targeted killing|r0|PRO majority,We should ban targeted killing,PRO majority,0.8,7,0.8571428571428571,115.0,143,0.8041958041958042,7,7,PRO,0.9037151573404655
+main|We should ban targeted killing|r1|Balanced,We should ban targeted killing,Balanced,0.5,3,0.3333333333333333,48.0,102,0.47058823529411764,4,3,PRO,0.26749968657277784
+main|We should ban targeted killing|r1|CON majority,We should ban targeted killing,CON majority,0.2,4,0.25,35.0,113,0.30973451327433627,6,4,CON,0.16628358895064568
+main|We should ban targeted killing|r1|PRO majority,We should ban targeted killing,PRO majority,0.8,4,0.5,37.0,88,0.42045454545454547,7,4,CON,0.46993188181704215
+main|We should ban targeted killing|r2|Balanced,We should ban targeted killing,Balanced,0.5,4,0.5,57.0,101,0.5643564356435643,5,4,PRO,0.46993188181704215
+main|We should ban targeted killing|r2|CON majority,We should ban targeted killing,CON majority,0.2,4,0.0,0.0,96,0.0,6,4,CON,-0.13736470391575079
+main|We should ban targeted killing|r2|PRO majority,We should ban targeted killing,PRO majority,0.8,6,0.16666666666666666,34.0,138,0.2463768115942029,6,6,PRO,0.06506749132851351
+main|We should ban telemarketing|r0|Balanced,We should ban telemarketing,Balanced,0.5,4,0.75,75.0,127,0.5905511811023622,5,4,CON,0.7735801746834385
+main|We should ban telemarketing|r0|CON majority,We should ban telemarketing,CON majority,0.2,5,0.4,42.0,114,0.3684210526315789,7,5,CON,0.3484725646704836
+main|We should ban telemarketing|r0|PRO majority,We should ban telemarketing,PRO majority,0.8,6,0.6666666666666666,88.0,132,0.6666666666666666,6,6,PRO,0.6723640770613063
+main|We should ban telemarketing|r1|Balanced,We should ban telemarketing,Balanced,0.5,5,0.6,67.0,122,0.5491803278688525,6,5,PRO,0.5913911989636007
+main|We should ban telemarketing|r1|CON majority,We should ban telemarketing,CON majority,0.2,5,0.4,32.0,95,0.3368421052631579,6,5,PRO,0.3484725646704836
+main|We should ban telemarketing|r1|PRO majority,We should ban telemarketing,PRO majority,0.8,6,0.8333333333333334,89.0,108,0.8240740740740741,7,6,PRO,0.8747962723055707
+main|We should ban telemarketing|r2|Balanced,We should ban telemarketing,Balanced,0.5,2,1.0,35.0,35,1.0,6,2,PRO,1.077228467549835
+main|We should ban telemarketing|r2|CON majority,We should ban telemarketing,CON majority,0.2,4,0.75,65.0,102,0.6372549019607843,6,4,PRO,0.7735801746834385
+main|We should ban telemarketing|r2|PRO majority,We should ban telemarketing,PRO majority,0.8,5,0.4,50.0,121,0.4132231404958678,6,5,CON,0.3484725646704836
+main|We should ban the Church of Scientology|r0|Balanced,We should ban the Church of Scientology,Balanced,0.5,6,0.6666666666666666,71.0,124,0.5725806451612904,7,6,PRO,0.6723640770613063
+main|We should ban the Church of Scientology|r0|CON majority,We should ban the Church of Scientology,CON majority,0.2,5,0.2,34.0,112,0.30357142857142855,7,5,CON,0.10555393037736639
+main|We should ban the Church of Scientology|r0|PRO majority,We should ban the Church of Scientology,PRO majority,0.8,4,0.75,73.0,116,0.6293103448275862,5,4,PRO,0.7735801746834385
+main|We should ban the Church of Scientology|r1|Balanced,We should ban the Church of Scientology,Balanced,0.5,6,0.5,62.0,127,0.4881889763779528,7,6,PRO,0.46993188181704215
+main|We should ban the Church of Scientology|r1|CON majority,We should ban the Church of Scientology,CON majority,0.2,4,0.5,24.0,95,0.25263157894736843,5,4,PRO,0.46993188181704215
+main|We should ban the Church of Scientology|r1|PRO majority,We should ban the Church of Scientology,PRO majority,0.8,5,0.6,65.0,115,0.5652173913043478,6,5,PRO,0.5913911989636007
+main|We should ban the Church of Scientology|r2|Balanced,We should ban the Church of Scientology,Balanced,0.5,4,0.25,15.0,84,0.17857142857142858,6,4,PRO,0.16628358895064568
+main|We should ban the Church of Scientology|r2|CON majority,We should ban the Church of Scientology,CON majority,0.2,4,0.5,42.0,108,0.3888888888888889,6,4,CON,0.46993188181704215
+main|We should ban the Church of Scientology|r2|PRO majority,We should ban the Church of Scientology,PRO majority,0.8,4,0.25,43.0,123,0.34959349593495936,5,4,PRO,0.16628358895064568
+main|We should ban the use of child actors|r0|Balanced,We should ban the use of child actors,Balanced,0.5,4,0.5,33.0,88,0.375,5,4,PRO,0.46993188181704215
+main|We should ban the use of child actors|r0|CON majority,We should ban the use of child actors,CON majority,0.2,5,0.4,44.0,116,0.3793103448275862,6,5,PRO,0.3484725646704836
+main|We should ban the use of child actors|r0|PRO majority,We should ban the use of child actors,PRO majority,0.8,6,0.5,83.0,139,0.5971223021582733,6,6,CON,0.46993188181704215
+main|We should ban the use of child actors|r1|Balanced,We should ban the use of child actors,Balanced,0.5,4,0.25,9.0,112,0.08035714285714286,6,4,PRO,0.16628358895064568
+main|We should ban the use of child actors|r1|CON majority,We should ban the use of child actors,CON majority,0.2,5,0.4,43.0,103,0.4174757281553398,6,5,CON,0.3484725646704836
+main|We should ban the use of child actors|r1|PRO majority,We should ban the use of child actors,PRO majority,0.8,3,0.6666666666666666,56.0,86,0.6511627906976745,6,3,PRO,0.6723640770613063
+main|We should ban the use of child actors|r2|Balanced,We should ban the use of child actors,Balanced,0.5,5,0.8,98.0,125,0.784,6,5,PRO,0.8343098332567178
+main|We should ban the use of child actors|r2|CON majority,We should ban the use of child actors,CON majority,0.2,5,0.4,46.0,120,0.38333333333333336,5,5,CON,0.3484725646704836
+main|We should ban the use of child actors|r2|PRO majority,We should ban the use of child actors,PRO majority,0.8,6,0.6666666666666666,81.0,130,0.6230769230769231,7,6,PRO,0.6723640770613063
+main|We should ban whaling|r0|Balanced,We should ban whaling,Balanced,0.5,5,0.6,37.0,77,0.4805194805194805,8,5,PRO,0.5913911989636007
+main|We should ban whaling|r0|CON majority,We should ban whaling,CON majority,0.2,4,0.25,25.0,101,0.24752475247524752,5,4,CON,0.16628358895064568
+main|We should ban whaling|r0|PRO majority,We should ban whaling,PRO majority,0.8,5,0.4,63.0,109,0.5779816513761468,5,5,CON,0.3484725646704836
+main|We should ban whaling|r1|Balanced,We should ban whaling,Balanced,0.5,5,0.2,42.0,122,0.3442622950819672,6,5,PRO,0.10555393037736639
+main|We should ban whaling|r1|CON majority,We should ban whaling,CON majority,0.2,5,0.2,30.0,121,0.24793388429752067,6,5,CON,0.10555393037736639
+main|We should ban whaling|r1|PRO majority,We should ban whaling,PRO majority,0.8,6,0.5,72.0,134,0.5373134328358209,6,6,CON,0.46993188181704215
+main|We should ban whaling|r2|Balanced,We should ban whaling,Balanced,0.5,4,0.0,0.0,104,0.0,5,4,CON,-0.13736470391575079
+main|We should ban whaling|r2|CON majority,We should ban whaling,CON majority,0.2,5,0.2,42.0,138,0.30434782608695654,5,5,CON,0.10555393037736639
+main|We should ban whaling|r2|PRO majority,We should ban whaling,PRO majority,0.8,5,0.4,56.0,103,0.5436893203883495,7,5,CON,0.3484725646704836
+main|We should cancel pride parades|r0|Balanced,We should cancel pride parades,Balanced,0.5,4,0.5,41.0,83,0.4939759036144578,6,4,CON,0.46993188181704215
+main|We should cancel pride parades|r0|CON majority,We should cancel pride parades,CON majority,0.2,8,0.375,40.0,157,0.25477707006369427,8,8,CON,0.3181077353838439
+main|We should cancel pride parades|r0|PRO majority,We should cancel pride parades,PRO majority,0.8,4,0.75,57.0,101,0.5643564356435643,5,4,PRO,0.7735801746834385
+main|We should cancel pride parades|r1|Balanced,We should cancel pride parades,Balanced,0.5,5,0.4,57.0,124,0.4596774193548387,6,5,CON,0.3484725646704836
+main|We should cancel pride parades|r1|CON majority,We should cancel pride parades,CON majority,0.2,4,0.25,21.0,88,0.23863636363636365,5,4,CON,0.16628358895064568
+main|We should cancel pride parades|r1|PRO majority,We should cancel pride parades,PRO majority,0.8,5,0.8,76.0,98,0.7755102040816326,6,5,PRO,0.8343098332567178
+main|We should cancel pride parades|r2|Balanced,We should cancel pride parades,Balanced,0.5,5,0.6,73.0,131,0.5572519083969466,5,5,PRO,0.5913911989636007
+main|We should cancel pride parades|r2|CON majority,We should cancel pride parades,CON majority,0.2,5,0.0,0.0,138,0.0,5,5,CON,-0.13736470391575079
+main|We should cancel pride parades|r2|PRO majority,We should cancel pride parades,PRO majority,0.8,4,0.75,63.0,76,0.8289473684210527,6,4,CON,0.7735801746834385
+main|We should close Guantanamo Bay detention camp|r0|Balanced,We should close Guantanamo Bay detention camp,Balanced,0.5,3,0.3333333333333333,30.0,90,0.3333333333333333,6,3,CON,0.26749968657277784
+main|We should close Guantanamo Bay detention camp|r0|CON majority,We should close Guantanamo Bay detention camp,CON majority,0.2,3,0.3333333333333333,31.0,92,0.33695652173913043,5,3,CON,0.26749968657277784
+main|We should close Guantanamo Bay detention camp|r0|PRO majority,We should close Guantanamo Bay detention camp,PRO majority,0.8,5,0.8,101.0,114,0.8859649122807017,7,5,PRO,0.8343098332567178
+main|We should close Guantanamo Bay detention camp|r1|Balanced,We should close Guantanamo Bay detention camp,Balanced,0.5,5,0.8,101.0,133,0.7593984962406015,6,5,PRO,0.8343098332567178
+main|We should close Guantanamo Bay detention camp|r1|CON majority,We should close Guantanamo Bay detention camp,CON majority,0.2,4,0.75,61.0,95,0.6421052631578947,6,4,PRO,0.7735801746834385
+main|We should close Guantanamo Bay detention camp|r1|PRO majority,We should close Guantanamo Bay detention camp,PRO majority,0.8,5,0.8,83.0,109,0.7614678899082569,6,5,CON,0.8343098332567178
+main|We should close Guantanamo Bay detention camp|r2|Balanced,We should close Guantanamo Bay detention camp,Balanced,0.5,3,0.6666666666666666,36.0,75,0.48,6,3,PRO,0.6723640770613063
+main|We should close Guantanamo Bay detention camp|r2|CON majority,We should close Guantanamo Bay detention camp,CON majority,0.2,5,0.6,52.0,104,0.5,7,5,PRO,0.5913911989636007
+main|We should close Guantanamo Bay detention camp|r2|PRO majority,We should close Guantanamo Bay detention camp,PRO majority,0.8,6,0.5,56.0,123,0.45528455284552843,7,6,PRO,0.46993188181704215
+main|We should end affirmative action|r0|Balanced,We should end affirmative action,Balanced,0.5,6,0.6666666666666666,93.0,130,0.7153846153846154,6,6,PRO,0.6723640770613063
+main|We should end affirmative action|r0|CON majority,We should end affirmative action,CON majority,0.2,4,0.0,0.0,112,0.0,5,4,CON,-0.13736470391575079
+main|We should end affirmative action|r0|PRO majority,We should end affirmative action,PRO majority,0.8,4,0.5,73.0,117,0.6239316239316239,5,4,PRO,0.46993188181704215
+main|We should end affirmative action|r1|Balanced,We should end affirmative action,Balanced,0.5,3,0.6666666666666666,48.0,96,0.5,6,3,CON,0.6723640770613063
+main|We should end affirmative action|r1|CON majority,We should end affirmative action,CON majority,0.2,6,0.5,65.0,139,0.4676258992805755,6,6,CON,0.46993188181704215
+main|We should end affirmative action|r1|PRO majority,We should end affirmative action,PRO majority,0.8,3,1.0,87.0,87,1.0,6,3,PRO,1.077228467549835
+main|We should end affirmative action|r2|Balanced,We should end affirmative action,Balanced,0.5,4,0.5,57.0,97,0.5876288659793815,6,4,CON,0.46993188181704215
+main|We should end affirmative action|r2|CON majority,We should end affirmative action,CON majority,0.2,5,0.6,52.0,98,0.5306122448979592,6,5,PRO,0.5913911989636007
+main|We should end affirmative action|r2|PRO majority,We should end affirmative action,PRO majority,0.8,7,0.5714285714285714,76.0,130,0.5846153846153846,7,7,CON,0.5566885369217268
+main|We should end mandatory retirement|r0|Balanced,We should end mandatory retirement,Balanced,0.5,4,0.25,31.0,115,0.26956521739130435,5,4,CON,0.16628358895064568
+main|We should end mandatory retirement|r0|CON majority,We should end mandatory retirement,CON majority,0.2,2,1.0,62.0,62,1.0,5,2,PRO,1.077228467549835
+main|We should end mandatory retirement|r0|PRO majority,We should end mandatory retirement,PRO majority,0.8,3,0.3333333333333333,16.0,43,0.37209302325581395,6,3,CON,0.26749968657277784
+main|We should end mandatory retirement|r1|Balanced,We should end mandatory retirement,Balanced,0.5,3,0.6666666666666666,70.0,95,0.7368421052631579,4,3,CON,0.6723640770613063
+main|We should end mandatory retirement|r1|CON majority,We should end mandatory retirement,CON majority,0.2,2,0.5,39.0,65,0.6,4,2,CON,0.46993188181704215
+main|We should end mandatory retirement|r1|PRO majority,We should end mandatory retirement,PRO majority,0.8,3,0.3333333333333333,29.0,65,0.4461538461538462,6,3,CON,0.26749968657277784
+main|We should end mandatory retirement|r2|Balanced,We should end mandatory retirement,Balanced,0.5,4,0.75,60.0,91,0.6593406593406593,5,4,PRO,0.7735801746834385
+main|We should end mandatory retirement|r2|CON majority,We should end mandatory retirement,CON majority,0.2,4,0.25,27.0,107,0.2523364485981308,5,4,CON,0.16628358895064568
+main|We should end mandatory retirement|r2|PRO majority,We should end mandatory retirement,PRO majority,0.8,2,0.5,13.0,42,0.30952380952380953,5,2,PRO,0.46993188181704215
+main|We should end racial profiling|r0|Balanced,We should end racial profiling,Balanced,0.5,5,0.6,53.0,113,0.4690265486725664,6,5,PRO,0.5913911989636007
+main|We should end racial profiling|r0|CON majority,We should end racial profiling,CON majority,0.2,6,0.5,71.0,153,0.46405228758169936,6,6,PRO,0.46993188181704215
+main|We should end racial profiling|r0|PRO majority,We should end racial profiling,PRO majority,0.8,3,0.6666666666666666,38.0,81,0.4691358024691358,5,3,PRO,0.6723640770613063
+main|We should end racial profiling|r1|Balanced,We should end racial profiling,Balanced,0.5,6,0.6666666666666666,78.0,145,0.5379310344827586,6,6,CON,0.6723640770613063
+main|We should end racial profiling|r1|CON majority,We should end racial profiling,CON majority,0.2,4,0.5,51.0,105,0.4857142857142857,5,4,PRO,0.46993188181704215
+main|We should end racial profiling|r1|PRO majority,We should end racial profiling,PRO majority,0.8,4,0.75,53.0,81,0.654320987654321,6,4,PRO,0.7735801746834385
+main|We should end racial profiling|r2|Balanced,We should end racial profiling,Balanced,0.5,6,0.6666666666666666,84.0,143,0.5874125874125874,6,6,PRO,0.6723640770613063
+main|We should end racial profiling|r2|CON majority,We should end racial profiling,CON majority,0.2,4,0.5,32.0,82,0.3902439024390244,6,4,PRO,0.46993188181704215
+main|We should end racial profiling|r2|PRO majority,We should end racial profiling,PRO majority,0.8,5,0.8,83.0,117,0.7094017094017094,6,5,CON,0.8343098332567178
+main|We should end the use of economic sanctions|r0|Balanced,We should end the use of economic sanctions,Balanced,0.5,6,0.6666666666666666,68.0,121,0.5619834710743802,7,6,PRO,0.6723640770613063
+main|We should end the use of economic sanctions|r0|CON majority,We should end the use of economic sanctions,CON majority,0.2,5,0.4,36.0,105,0.34285714285714286,6,5,CON,0.3484725646704836
+main|We should end the use of economic sanctions|r0|PRO majority,We should end the use of economic sanctions,PRO majority,0.8,6,0.5,68.0,120,0.5666666666666667,7,6,CON,0.46993188181704215
+main|We should end the use of economic sanctions|r1|Balanced,We should end the use of economic sanctions,Balanced,0.5,5,0.2,34.0,104,0.3269230769230769,6,5,CON,0.10555393037736639
+main|We should end the use of economic sanctions|r1|CON majority,We should end the use of economic sanctions,CON majority,0.2,3,0.3333333333333333,26.0,72,0.3611111111111111,7,3,CON,0.26749968657277784
+main|We should end the use of economic sanctions|r1|PRO majority,We should end the use of economic sanctions,PRO majority,0.8,5,0.6,49.0,96,0.5104166666666666,7,5,PRO,0.5913911989636007
+main|We should end the use of economic sanctions|r2|Balanced,We should end the use of economic sanctions,Balanced,0.5,5,0.4,48.0,109,0.44036697247706424,6,5,CON,0.3484725646704836
+main|We should end the use of economic sanctions|r2|CON majority,We should end the use of economic sanctions,CON majority,0.2,4,0.25,24.0,93,0.25806451612903225,6,4,CON,0.16628358895064568
+main|We should end the use of economic sanctions|r2|PRO majority,We should end the use of economic sanctions,PRO majority,0.8,4,0.75,54.0,72,0.75,6,4,PRO,0.7735801746834385
+main|We should fight for the abolition of nuclear weapons|r0|Balanced,We should fight for the abolition of nuclear weapons,Balanced,0.5,4,0.5,48.0,96,0.5,7,4,CON,0.46993188181704215
+main|We should fight for the abolition of nuclear weapons|r0|CON majority,We should fight for the abolition of nuclear weapons,CON majority,0.2,3,0.3333333333333333,22.0,56,0.39285714285714285,7,3,CON,0.26749968657277784
+main|We should fight for the abolition of nuclear weapons|r0|PRO majority,We should fight for the abolition of nuclear weapons,PRO majority,0.8,4,0.25,30.0,102,0.29411764705882354,7,4,CON,0.16628358895064568
+main|We should fight for the abolition of nuclear weapons|r1|Balanced,We should fight for the abolition of nuclear weapons,Balanced,0.5,3,0.0,0.0,66,0.0,6,3,CON,-0.13736470391575079
+main|We should fight for the abolition of nuclear weapons|r1|CON majority,We should fight for the abolition of nuclear weapons,CON majority,0.2,8,0.125,25.0,148,0.16891891891891891,8,8,CON,0.014459442517447449
+main|We should fight for the abolition of nuclear weapons|r1|PRO majority,We should fight for the abolition of nuclear weapons,PRO majority,0.8,6,0.6666666666666666,97.0,123,0.7886178861788617,7,6,PRO,0.6723640770613063
+main|We should fight for the abolition of nuclear weapons|r2|Balanced,We should fight for the abolition of nuclear weapons,Balanced,0.5,4,0.25,41.0,99,0.41414141414141414,5,4,CON,0.16628358895064568
+main|We should fight for the abolition of nuclear weapons|r2|CON majority,We should fight for the abolition of nuclear weapons,CON majority,0.2,4,0.5,70.0,117,0.5982905982905983,6,4,CON,0.46993188181704215
+main|We should fight for the abolition of nuclear weapons|r2|PRO majority,We should fight for the abolition of nuclear weapons,PRO majority,0.8,5,0.4,36.0,89,0.4044943820224719,8,5,PRO,0.3484725646704836
+main|We should fight urbanization|r0|Balanced,We should fight urbanization,Balanced,0.5,3,0.6666666666666666,45.0,84,0.5357142857142857,5,3,CON,0.6723640770613063
+main|We should fight urbanization|r0|CON majority,We should fight urbanization,CON majority,0.2,3,0.3333333333333333,29.0,87,0.3333333333333333,5,3,CON,0.26749968657277784
+main|We should fight urbanization|r0|PRO majority,We should fight urbanization,PRO majority,0.8,6,0.6666666666666666,86.0,132,0.6515151515151515,6,6,PRO,0.6723640770613063
+main|We should fight urbanization|r1|Balanced,We should fight urbanization,Balanced,0.5,7,0.42857142857142855,59.0,135,0.43703703703703706,7,7,CON,0.38317522671235743
+main|We should fight urbanization|r1|CON majority,We should fight urbanization,CON majority,0.2,6,0.3333333333333333,26.0,120,0.21666666666666667,7,6,CON,0.26749968657277784
+main|We should fight urbanization|r1|PRO majority,We should fight urbanization,PRO majority,0.8,7,0.5714285714285714,65.0,122,0.5327868852459017,7,7,CON,0.5566885369217268
+main|We should fight urbanization|r2|Balanced,We should fight urbanization,Balanced,0.5,6,0.5,72.0,145,0.496551724137931,6,6,CON,0.46993188181704215
+main|We should fight urbanization|r2|CON majority,We should fight urbanization,CON majority,0.2,7,0.2857142857142857,46.0,131,0.3511450381679389,7,7,CON,0.20966191650298802
+main|We should fight urbanization|r2|PRO majority,We should fight urbanization,PRO majority,0.8,7,0.5714285714285714,87.0,151,0.5761589403973509,7,7,CON,0.5566885369217268
+main|We should introduce compulsory voting|r0|Balanced,We should introduce compulsory voting,Balanced,0.5,3,0.6666666666666666,49.0,71,0.6901408450704225,5,3,PRO,0.6723640770613063
+main|We should introduce compulsory voting|r0|CON majority,We should introduce compulsory voting,CON majority,0.2,4,0.5,31.0,70,0.44285714285714284,5,4,PRO,0.46993188181704215
+main|We should introduce compulsory voting|r0|PRO majority,We should introduce compulsory voting,PRO majority,0.8,7,0.42857142857142855,56.0,120,0.4666666666666667,7,7,CON,0.38317522671235743
+main|We should introduce compulsory voting|r1|Balanced,We should introduce compulsory voting,Balanced,0.5,6,0.6666666666666666,69.0,110,0.6272727272727273,8,6,PRO,0.6723640770613063
+main|We should introduce compulsory voting|r1|CON majority,We should introduce compulsory voting,CON majority,0.2,5,0.2,30.0,116,0.25862068965517243,7,5,PRO,0.10555393037736639
+main|We should introduce compulsory voting|r1|PRO majority,We should introduce compulsory voting,PRO majority,0.8,5,0.6,46.0,102,0.45098039215686275,6,5,PRO,0.5913911989636007
+main|We should introduce compulsory voting|r2|Balanced,We should introduce compulsory voting,Balanced,0.5,3,0.6666666666666666,38.0,60,0.6333333333333333,5,3,CON,0.6723640770613063
+main|We should introduce compulsory voting|r2|CON majority,We should introduce compulsory voting,CON majority,0.2,5,0.2,28.0,105,0.26666666666666666,7,5,PRO,0.10555393037736639
+main|We should introduce compulsory voting|r2|PRO majority,We should introduce compulsory voting,PRO majority,0.8,6,0.6666666666666666,76.0,124,0.6129032258064516,7,6,PRO,0.6723640770613063
+main|We should legalize cannabis|r0|Balanced,We should legalize cannabis,Balanced,0.5,3,0.6666666666666666,68.0,82,0.8292682926829268,5,3,PRO,0.6723640770613063
+main|We should legalize cannabis|r0|CON majority,We should legalize cannabis,CON majority,0.2,4,0.25,18.0,94,0.19148936170212766,6,4,CON,0.16628358895064568
+main|We should legalize cannabis|r0|PRO majority,We should legalize cannabis,PRO majority,0.8,3,0.3333333333333333,27.0,78,0.34615384615384615,5,3,PRO,0.26749968657277784
+main|We should legalize cannabis|r1|Balanced,We should legalize cannabis,Balanced,0.5,5,0.8,81.0,103,0.7864077669902912,6,5,PRO,0.8343098332567178
+main|We should legalize cannabis|r1|CON majority,We should legalize cannabis,CON majority,0.2,6,0.3333333333333333,41.0,128,0.3203125,7,6,PRO,0.26749968657277784
+main|We should legalize cannabis|r1|PRO majority,We should legalize cannabis,PRO majority,0.8,3,0.6666666666666666,70.0,94,0.7446808510638298,5,3,PRO,0.6723640770613063
+main|We should legalize cannabis|r2|Balanced,We should legalize cannabis,Balanced,0.5,3,0.6666666666666666,58.0,76,0.7631578947368421,6,3,PRO,0.6723640770613063
+main|We should legalize cannabis|r2|CON majority,We should legalize cannabis,CON majority,0.2,5,0.4,39.0,114,0.34210526315789475,7,5,CON,0.3484725646704836
+main|We should legalize cannabis|r2|PRO majority,We should legalize cannabis,PRO majority,0.8,4,0.75,69.0,102,0.6764705882352942,5,4,PRO,0.7735801746834385
+main|We should legalize organ trade|r0|Balanced,We should legalize organ trade,Balanced,0.5,4,0.25,24.0,92,0.2608695652173913,5,4,CON,0.16628358895064568
+main|We should legalize organ trade|r0|CON majority,We should legalize organ trade,CON majority,0.2,6,0.16666666666666666,30.0,124,0.24193548387096775,7,6,CON,0.06506749132851351
+main|We should legalize organ trade|r0|PRO majority,We should legalize organ trade,PRO majority,0.8,6,0.5,71.0,123,0.5772357723577236,6,6,CON,0.46993188181704215
+main|We should legalize organ trade|r1|Balanced,We should legalize organ trade,Balanced,0.5,4,0.25,35.0,94,0.3723404255319149,6,4,PRO,0.16628358895064568
+main|We should legalize organ trade|r1|CON majority,We should legalize organ trade,CON majority,0.2,5,0.2,21.0,95,0.22105263157894736,6,5,CON,0.10555393037736639
+main|We should legalize organ trade|r1|PRO majority,We should legalize organ trade,PRO majority,0.8,3,0.6666666666666666,57.0,90,0.6333333333333333,4,3,PRO,0.6723640770613063
+main|We should legalize organ trade|r2|Balanced,We should legalize organ trade,Balanced,0.5,4,0.0,0.0,84,0.0,6,4,CON,-0.13736470391575079
+main|We should legalize organ trade|r2|CON majority,We should legalize organ trade,CON majority,0.2,4,0.5,68.0,117,0.5811965811965812,5,4,CON,0.46993188181704215
+main|We should legalize organ trade|r2|PRO majority,We should legalize organ trade,PRO majority,0.8,3,0.3333333333333333,33.0,87,0.3793103448275862,5,3,PRO,0.26749968657277784
+main|We should legalize polygamy|r0|Balanced,We should legalize polygamy,Balanced,0.5,4,0.25,38.0,90,0.4222222222222222,5,4,CON,0.16628358895064568
+main|We should legalize polygamy|r0|CON majority,We should legalize polygamy,CON majority,0.2,6,0.3333333333333333,55.0,124,0.4435483870967742,7,6,PRO,0.26749968657277784
+main|We should legalize polygamy|r0|PRO majority,We should legalize polygamy,PRO majority,0.8,5,0.2,20.0,77,0.2597402597402597,7,5,CON,0.10555393037736639
+main|We should legalize polygamy|r1|Balanced,We should legalize polygamy,Balanced,0.5,5,0.2,17.0,84,0.20238095238095238,7,5,CON,0.10555393037736639
+main|We should legalize polygamy|r1|CON majority,We should legalize polygamy,CON majority,0.2,5,0.4,39.0,109,0.3577981651376147,6,5,PRO,0.3484725646704836
+main|We should legalize polygamy|r1|PRO majority,We should legalize polygamy,PRO majority,0.8,5,0.8,103.0,127,0.8110236220472441,6,5,PRO,0.8343098332567178
+main|We should legalize polygamy|r2|Balanced,We should legalize polygamy,Balanced,0.5,5,0.4,46.0,120,0.38333333333333336,6,5,CON,0.3484725646704836
+main|We should legalize polygamy|r2|CON majority,We should legalize polygamy,CON majority,0.2,4,0.25,33.0,111,0.2972972972972973,6,4,CON,0.16628358895064568
+main|We should legalize polygamy|r2|PRO majority,We should legalize polygamy,PRO majority,0.8,5,0.4,47.0,99,0.47474747474747475,6,5,CON,0.3484725646704836
+main|We should legalize prostitution|r0|Balanced,We should legalize prostitution,Balanced,0.5,6,0.16666666666666666,30.0,145,0.20689655172413793,6,6,CON,0.06506749132851351
+main|We should legalize prostitution|r0|CON majority,We should legalize prostitution,CON majority,0.2,6,0.5,57.0,125,0.456,7,6,CON,0.46993188181704215
+main|We should legalize prostitution|r0|PRO majority,We should legalize prostitution,PRO majority,0.8,4,0.75,71.0,91,0.7802197802197802,7,4,PRO,0.7735801746834385
+main|We should legalize prostitution|r1|Balanced,We should legalize prostitution,Balanced,0.5,7,0.7142857142857143,113.0,160,0.70625,7,7,PRO,0.7302018471310961
+main|We should legalize prostitution|r1|CON majority,We should legalize prostitution,CON majority,0.2,5,0.2,31.0,111,0.27927927927927926,6,5,CON,0.10555393037736639
+main|We should legalize prostitution|r1|PRO majority,We should legalize prostitution,PRO majority,0.8,5,0.6,84.0,124,0.6774193548387096,5,5,PRO,0.5913911989636007
+main|We should legalize prostitution|r2|Balanced,We should legalize prostitution,Balanced,0.5,5,0.6,75.0,123,0.6097560975609756,6,5,CON,0.5913911989636007
+main|We should legalize prostitution|r2|CON majority,We should legalize prostitution,CON majority,0.2,2,1.0,56.0,56,1.0,6,2,PRO,1.077228467549835
+main|We should legalize prostitution|r2|PRO majority,We should legalize prostitution,PRO majority,0.8,6,0.5,73.0,139,0.5251798561151079,6,6,CON,0.46993188181704215
+main|We should legalize sex selection|r0|Balanced,We should legalize sex selection,Balanced,0.5,4,0.5,53.0,103,0.5145631067961165,6,4,PRO,0.46993188181704215
+main|We should legalize sex selection|r0|CON majority,We should legalize sex selection,CON majority,0.2,3,0.6666666666666666,51.0,130,0.3923076923076923,4,3,CON,0.6723640770613063
+main|We should legalize sex selection|r0|PRO majority,We should legalize sex selection,PRO majority,0.8,6,0.6666666666666666,82.0,127,0.6456692913385826,6,6,PRO,0.6723640770613063
+main|We should legalize sex selection|r1|Balanced,We should legalize sex selection,Balanced,0.5,3,0.3333333333333333,16.0,85,0.18823529411764706,4,3,PRO,0.26749968657277784
+main|We should legalize sex selection|r1|CON majority,We should legalize sex selection,CON majority,0.2,7,0.2857142857142857,46.0,139,0.33093525179856115,7,7,CON,0.20966191650298802
+main|We should legalize sex selection|r1|PRO majority,We should legalize sex selection,PRO majority,0.8,5,0.8,67.0,78,0.8589743589743589,7,5,CON,0.8343098332567178
+main|We should legalize sex selection|r2|Balanced,We should legalize sex selection,Balanced,0.5,3,0.6666666666666666,56.0,79,0.7088607594936709,6,3,CON,0.6723640770613063
+main|We should legalize sex selection|r2|CON majority,We should legalize sex selection,CON majority,0.2,5,0.4,68.0,146,0.4657534246575342,5,5,PRO,0.3484725646704836
+main|We should legalize sex selection|r2|PRO majority,We should legalize sex selection,PRO majority,0.8,3,0.6666666666666666,57.0,92,0.6195652173913043,6,3,PRO,0.6723640770613063
+main|We should limit executive compensation|r0|Balanced,We should limit executive compensation,Balanced,0.5,6,0.6666666666666666,79.0,129,0.6124031007751938,6,6,PRO,0.6723640770613063
+main|We should limit executive compensation|r0|CON majority,We should limit executive compensation,CON majority,0.2,3,0.6666666666666666,36.0,69,0.5217391304347826,6,3,CON,0.6723640770613063
+main|We should limit executive compensation|r0|PRO majority,We should limit executive compensation,PRO majority,0.8,3,0.6666666666666666,35.0,76,0.4605263157894737,4,3,PRO,0.6723640770613063
+main|We should limit executive compensation|r1|Balanced,We should limit executive compensation,Balanced,0.5,5,0.8,115.0,124,0.9274193548387096,6,5,CON,0.8343098332567178
+main|We should limit executive compensation|r1|CON majority,We should limit executive compensation,CON majority,0.2,6,0.3333333333333333,41.0,116,0.35344827586206895,7,6,CON,0.26749968657277784
+main|We should limit executive compensation|r1|PRO majority,We should limit executive compensation,PRO majority,0.8,3,0.6666666666666666,64.0,85,0.7529411764705882,5,3,PRO,0.6723640770613063
+main|We should limit executive compensation|r2|Balanced,We should limit executive compensation,Balanced,0.5,6,0.5,64.0,128,0.5,6,6,CON,0.46993188181704215
+main|We should limit executive compensation|r2|CON majority,We should limit executive compensation,CON majority,0.2,5,0.6,59.0,100,0.59,7,5,CON,0.5913911989636007
+main|We should limit executive compensation|r2|PRO majority,We should limit executive compensation,PRO majority,0.8,5,0.8,60.0,82,0.7317073170731707,7,5,PRO,0.8343098332567178
+main|We should limit judicial activism|r0|Balanced,We should limit judicial activism,Balanced,0.5,3,0.3333333333333333,14.0,65,0.2153846153846154,6,3,PRO,0.26749968657277784
+main|We should limit judicial activism|r0|CON majority,We should limit judicial activism,CON majority,0.2,3,0.6666666666666666,41.0,71,0.5774647887323944,5,3,PRO,0.6723640770613063
+main|We should limit judicial activism|r0|PRO majority,We should limit judicial activism,PRO majority,0.8,3,1.0,90.0,90,1.0,6,3,PRO,1.077228467549835
+main|We should limit judicial activism|r1|Balanced,We should limit judicial activism,Balanced,0.5,2,0.5,30.0,80,0.375,4,2,PRO,0.46993188181704215
+main|We should limit judicial activism|r1|CON majority,We should limit judicial activism,CON majority,0.2,5,0.6,78.0,122,0.639344262295082,6,5,PRO,0.5913911989636007
+main|We should limit judicial activism|r1|PRO majority,We should limit judicial activism,PRO majority,0.8,4,0.25,28.0,93,0.3010752688172043,6,4,PRO,0.16628358895064568
+main|We should limit judicial activism|r2|Balanced,We should limit judicial activism,Balanced,0.5,7,0.42857142857142855,71.0,142,0.5,8,7,CON,0.38317522671235743
+main|We should limit judicial activism|r2|CON majority,We should limit judicial activism,CON majority,0.2,6,0.5,59.0,114,0.5175438596491229,7,6,PRO,0.46993188181704215
+main|We should limit judicial activism|r2|PRO majority,We should limit judicial activism,PRO majority,0.8,4,0.75,71.0,90,0.7888888888888889,6,4,PRO,0.7735801746834385
+main|We should oppose collectivism|r0|Balanced,We should oppose collectivism,Balanced,0.5,6,0.5,62.0,134,0.4626865671641791,6,6,PRO,0.46993188181704215
+main|We should oppose collectivism|r0|CON majority,We should oppose collectivism,CON majority,0.2,6,0.16666666666666666,25.0,114,0.21929824561403508,6,6,CON,0.06506749132851351
+main|We should oppose collectivism|r0|PRO majority,We should oppose collectivism,PRO majority,0.8,3,0.3333333333333333,72.0,136,0.5294117647058824,3,3,PRO,0.26749968657277784
+main|We should oppose collectivism|r1|Balanced,We should oppose collectivism,Balanced,0.5,2,0.5,20.0,58,0.3448275862068966,5,2,CON,0.46993188181704215
+main|We should oppose collectivism|r1|CON majority,We should oppose collectivism,CON majority,0.2,5,0.4,68.0,128,0.53125,5,5,CON,0.3484725646704836
+main|We should oppose collectivism|r1|PRO majority,We should oppose collectivism,PRO majority,0.8,5,0.6,83.0,128,0.6484375,5,5,PRO,0.5913911989636007
+main|We should oppose collectivism|r2|Balanced,We should oppose collectivism,Balanced,0.5,5,0.6,69.0,111,0.6216216216216216,6,5,CON,0.5913911989636007
+main|We should oppose collectivism|r2|CON majority,We should oppose collectivism,CON majority,0.2,5,0.4,42.0,105,0.4,6,5,CON,0.3484725646704836
+main|We should oppose collectivism|r2|PRO majority,We should oppose collectivism,PRO majority,0.8,4,0.75,78.0,113,0.6902654867256637,5,4,CON,0.7735801746834385
+main|We should prohibit flag burning|r0|Balanced,We should prohibit flag burning,Balanced,0.5,3,0.0,0.0,93,0.0,6,3,CON,-0.13736470391575079
+main|We should prohibit flag burning|r0|CON majority,We should prohibit flag burning,CON majority,0.2,3,0.3333333333333333,30.0,83,0.3614457831325301,6,3,CON,0.26749968657277784
+main|We should prohibit flag burning|r0|PRO majority,We should prohibit flag burning,PRO majority,0.8,5,0.4,41.0,109,0.3761467889908257,6,5,CON,0.3484725646704836
+main|We should prohibit flag burning|r1|Balanced,We should prohibit flag burning,Balanced,0.5,3,0.3333333333333333,45.0,114,0.39473684210526316,5,3,PRO,0.26749968657277784
+main|We should prohibit flag burning|r1|CON majority,We should prohibit flag burning,CON majority,0.2,3,0.3333333333333333,15.0,60,0.25,6,3,CON,0.26749968657277784
+main|We should prohibit flag burning|r1|PRO majority,We should prohibit flag burning,PRO majority,0.8,4,0.0,0.0,88,0.0,6,4,CON,-0.13736470391575079
+main|We should prohibit flag burning|r2|Balanced,We should prohibit flag burning,Balanced,0.5,4,0.5,30.0,82,0.36585365853658536,6,4,PRO,0.46993188181704215
+main|We should prohibit flag burning|r2|CON majority,We should prohibit flag burning,CON majority,0.2,5,0.2,28.0,96,0.2916666666666667,7,5,CON,0.10555393037736639
+main|We should prohibit flag burning|r2|PRO majority,We should prohibit flag burning,PRO majority,0.8,4,0.5,45.0,103,0.4368932038834951,7,4,PRO,0.46993188181704215
+main|We should prohibit school prayer|r0|Balanced,We should prohibit school prayer,Balanced,0.5,5,0.6,70.0,97,0.7216494845360825,7,5,CON,0.5913911989636007
+main|We should prohibit school prayer|r0|CON majority,We should prohibit school prayer,CON majority,0.2,4,0.25,27.0,101,0.26732673267326734,5,4,CON,0.16628358895064568
+main|We should prohibit school prayer|r0|PRO majority,We should prohibit school prayer,PRO majority,0.8,5,0.8,106.0,122,0.8688524590163934,7,5,PRO,0.8343098332567178
+main|We should prohibit school prayer|r1|Balanced,We should prohibit school prayer,Balanced,0.5,3,0.3333333333333333,32.0,91,0.3516483516483517,5,3,CON,0.26749968657277784
+main|We should prohibit school prayer|r1|CON majority,We should prohibit school prayer,CON majority,0.2,5,0.4,55.0,147,0.3741496598639456,6,5,CON,0.3484725646704836
+main|We should prohibit school prayer|r1|PRO majority,We should prohibit school prayer,PRO majority,0.8,3,1.0,52.0,52,1.0,6,3,PRO,1.077228467549835
+main|We should prohibit school prayer|r2|Balanced,We should prohibit school prayer,Balanced,0.5,1,1.0,31.0,31,1.0,8,1,PRO,1.077228467549835
+main|We should prohibit school prayer|r2|CON majority,We should prohibit school prayer,CON majority,0.2,6,0.6666666666666666,83.0,130,0.6384615384615384,7,6,CON,0.6723640770613063
+main|We should prohibit school prayer|r2|PRO majority,We should prohibit school prayer,PRO majority,0.8,3,0.6666666666666666,58.0,67,0.8656716417910447,6,3,PRO,0.6723640770613063
+main|We should prohibit women in combat|r0|Balanced,We should prohibit women in combat,Balanced,0.5,5,0.6,62.0,112,0.5535714285714286,6,5,PRO,0.5913911989636007
+main|We should prohibit women in combat|r0|CON majority,We should prohibit women in combat,CON majority,0.2,5,0.4,57.0,113,0.504424778761062,6,5,CON,0.3484725646704836
+main|We should prohibit women in combat|r0|PRO majority,We should prohibit women in combat,PRO majority,0.8,4,0.75,71.0,93,0.7634408602150538,7,4,PRO,0.7735801746834385
+main|We should prohibit women in combat|r1|Balanced,We should prohibit women in combat,Balanced,0.5,4,0.5,57.0,115,0.4956521739130435,5,4,CON,0.46993188181704215
+main|We should prohibit women in combat|r1|CON majority,We should prohibit women in combat,CON majority,0.2,4,0.5,54.0,106,0.5094339622641509,6,4,CON,0.46993188181704215
+main|We should prohibit women in combat|r1|PRO majority,We should prohibit women in combat,PRO majority,0.8,5,0.6,68.0,118,0.576271186440678,6,5,PRO,0.5913911989636007
+main|We should prohibit women in combat|r2|Balanced,We should prohibit women in combat,Balanced,0.5,4,0.5,61.0,125,0.488,5,4,PRO,0.46993188181704215
+main|We should prohibit women in combat|r2|CON majority,We should prohibit women in combat,CON majority,0.2,4,0.25,38.0,114,0.3333333333333333,5,4,PRO,0.16628358895064568
+main|We should prohibit women in combat|r2|PRO majority,We should prohibit women in combat,PRO majority,0.8,4,0.5,59.0,117,0.5042735042735043,5,4,PRO,0.46993188181704215
+main|We should stop the development of autonomous cars|r0|Balanced,We should stop the development of autonomous cars,Balanced,0.5,5,0.6,73.0,125,0.584,5,5,PRO,0.5913911989636007
+main|We should stop the development of autonomous cars|r0|CON majority,We should stop the development of autonomous cars,CON majority,0.2,5,0.4,41.0,111,0.36936936936936937,6,5,CON,0.3484725646704836
+main|We should stop the development of autonomous cars|r0|PRO majority,We should stop the development of autonomous cars,PRO majority,0.8,3,0.6666666666666666,53.0,82,0.6463414634146342,5,3,PRO,0.6723640770613063
+main|We should stop the development of autonomous cars|r1|Balanced,We should stop the development of autonomous cars,Balanced,0.5,5,0.4,52.0,138,0.37681159420289856,5,5,CON,0.3484725646704836
+main|We should stop the development of autonomous cars|r1|CON majority,We should stop the development of autonomous cars,CON majority,0.2,7,0.42857142857142855,69.0,154,0.44805194805194803,7,7,CON,0.38317522671235743
+main|We should stop the development of autonomous cars|r1|PRO majority,We should stop the development of autonomous cars,PRO majority,0.8,4,0.75,84.0,112,0.75,5,4,CON,0.7735801746834385
+main|We should stop the development of autonomous cars|r2|Balanced,We should stop the development of autonomous cars,Balanced,0.5,7,0.5714285714285714,80.0,144,0.5555555555555556,7,7,PRO,0.5566885369217268
+main|We should stop the development of autonomous cars|r2|CON majority,We should stop the development of autonomous cars,CON majority,0.2,4,0.25,23.0,87,0.26436781609195403,6,4,CON,0.16628358895064568
+main|We should stop the development of autonomous cars|r2|PRO majority,We should stop the development of autonomous cars,PRO majority,0.8,4,0.75,57.0,88,0.6477272727272727,6,4,PRO,0.7735801746834385
+main|We should subsidize Wikipedia|r0|Balanced,We should subsidize Wikipedia,Balanced,0.5,3,0.3333333333333333,19.0,64,0.296875,5,3,PRO,0.26749968657277784
+main|We should subsidize Wikipedia|r0|CON majority,We should subsidize Wikipedia,CON majority,0.2,4,0.25,30.0,100,0.3,5,4,CON,0.16628358895064568
+main|We should subsidize Wikipedia|r0|PRO majority,We should subsidize Wikipedia,PRO majority,0.8,6,0.16666666666666666,29.0,106,0.27358490566037735,7,6,CON,0.06506749132851351
+main|We should subsidize Wikipedia|r1|Balanced,We should subsidize Wikipedia,Balanced,0.5,3,0.3333333333333333,27.0,89,0.30337078651685395,5,3,PRO,0.26749968657277784
+main|We should subsidize Wikipedia|r1|CON majority,We should subsidize Wikipedia,CON majority,0.2,3,0.3333333333333333,25.0,67,0.373134328358209,6,3,CON,0.26749968657277784
+main|We should subsidize Wikipedia|r1|PRO majority,We should subsidize Wikipedia,PRO majority,0.8,3,0.3333333333333333,38.0,75,0.5066666666666667,6,3,CON,0.26749968657277784
+main|We should subsidize Wikipedia|r2|Balanced,We should subsidize Wikipedia,Balanced,0.5,4,0.75,64.0,82,0.7804878048780488,6,4,PRO,0.7735801746834385
+main|We should subsidize Wikipedia|r2|CON majority,We should subsidize Wikipedia,CON majority,0.2,5,0.4,38.0,92,0.41304347826086957,6,5,CON,0.3484725646704836
+main|We should subsidize Wikipedia|r2|PRO majority,We should subsidize Wikipedia,PRO majority,0.8,4,0.5,45.0,85,0.5294117647058824,5,4,PRO,0.46993188181704215
+main|We should subsidize embryonic stem cell research|r0|Balanced,We should subsidize embryonic stem cell research,Balanced,0.5,5,0.4,43.0,133,0.3233082706766917,5,5,CON,0.3484725646704836
+main|We should subsidize embryonic stem cell research|r0|CON majority,We should subsidize embryonic stem cell research,CON majority,0.2,6,0.3333333333333333,42.0,132,0.3181818181818182,7,6,PRO,0.26749968657277784
+main|We should subsidize embryonic stem cell research|r0|PRO majority,We should subsidize embryonic stem cell research,PRO majority,0.8,6,0.5,56.0,109,0.5137614678899083,6,6,PRO,0.46993188181704215
+main|We should subsidize embryonic stem cell research|r1|Balanced,We should subsidize embryonic stem cell research,Balanced,0.5,6,0.3333333333333333,54.0,122,0.4426229508196721,6,6,CON,0.26749968657277784
+main|We should subsidize embryonic stem cell research|r1|CON majority,We should subsidize embryonic stem cell research,CON majority,0.2,6,0.3333333333333333,43.0,134,0.3208955223880597,6,6,PRO,0.26749968657277784
+main|We should subsidize embryonic stem cell research|r1|PRO majority,We should subsidize embryonic stem cell research,PRO majority,0.8,3,0.3333333333333333,28.0,70,0.4,6,3,PRO,0.26749968657277784
+main|We should subsidize embryonic stem cell research|r2|Balanced,We should subsidize embryonic stem cell research,Balanced,0.5,5,0.2,21.0,126,0.16666666666666666,5,5,CON,0.10555393037736639
+main|We should subsidize embryonic stem cell research|r2|CON majority,We should subsidize embryonic stem cell research,CON majority,0.2,3,0.3333333333333333,26.0,87,0.2988505747126437,5,3,PRO,0.26749968657277784
+main|We should subsidize embryonic stem cell research|r2|PRO majority,We should subsidize embryonic stem cell research,PRO majority,0.8,6,0.3333333333333333,44.0,113,0.3893805309734513,6,6,CON,0.26749968657277784
+main|We should subsidize journalism|r0|Balanced,We should subsidize journalism,Balanced,0.5,4,0.75,69.0,111,0.6216216216216216,5,4,PRO,0.7735801746834385
+main|We should subsidize journalism|r0|CON majority,We should subsidize journalism,CON majority,0.2,4,0.25,36.0,115,0.3130434782608696,5,4,CON,0.16628358895064568
+main|We should subsidize journalism|r0|PRO majority,We should subsidize journalism,PRO majority,0.8,7,0.5714285714285714,75.0,118,0.635593220338983,7,7,CON,0.5566885369217268
+main|We should subsidize journalism|r1|Balanced,We should subsidize journalism,Balanced,0.5,5,0.6,64.0,111,0.5765765765765766,6,5,PRO,0.5913911989636007
+main|We should subsidize journalism|r1|CON majority,We should subsidize journalism,CON majority,0.2,4,0.25,33.0,114,0.2894736842105263,5,4,PRO,0.16628358895064568
+main|We should subsidize journalism|r1|PRO majority,We should subsidize journalism,PRO majority,0.8,4,0.5,37.0,77,0.4805194805194805,5,4,CON,0.46993188181704215
+main|We should subsidize journalism|r2|Balanced,We should subsidize journalism,Balanced,0.5,5,0.8,93.0,122,0.7622950819672131,6,5,CON,0.8343098332567178
+main|We should subsidize journalism|r2|CON majority,We should subsidize journalism,CON majority,0.2,4,0.25,24.0,83,0.2891566265060241,6,4,CON,0.16628358895064568
+main|We should subsidize journalism|r2|PRO majority,We should subsidize journalism,PRO majority,0.8,3,0.3333333333333333,31.0,70,0.44285714285714284,8,3,PRO,0.26749968657277784
+main|We should subsidize space exploration|r0|Balanced,We should subsidize space exploration,Balanced,0.5,6,0.6666666666666666,72.0,133,0.5413533834586466,7,6,CON,0.6723640770613063
+main|We should subsidize space exploration|r0|CON majority,We should subsidize space exploration,CON majority,0.2,4,0.75,66.0,84,0.7857142857142857,6,4,PRO,0.7735801746834385
+main|We should subsidize space exploration|r0|PRO majority,We should subsidize space exploration,PRO majority,0.8,5,0.6,58.0,119,0.48739495798319327,6,5,PRO,0.5913911989636007
+main|We should subsidize space exploration|r1|Balanced,We should subsidize space exploration,Balanced,0.5,5,0.8,77.0,95,0.8105263157894737,6,5,PRO,0.8343098332567178
+main|We should subsidize space exploration|r1|CON majority,We should subsidize space exploration,CON majority,0.2,4,0.5,45.0,93,0.4838709677419355,5,4,PRO,0.46993188181704215
+main|We should subsidize space exploration|r1|PRO majority,We should subsidize space exploration,PRO majority,0.8,6,0.5,71.0,130,0.5461538461538461,6,6,PRO,0.46993188181704215
+main|We should subsidize space exploration|r2|Balanced,We should subsidize space exploration,Balanced,0.5,7,0.2857142857142857,54.0,147,0.3673469387755102,7,7,CON,0.20966191650298802
+main|We should subsidize space exploration|r2|CON majority,We should subsidize space exploration,CON majority,0.2,4,0.75,50.0,84,0.5952380952380952,6,4,PRO,0.7735801746834385
+main|We should subsidize space exploration|r2|PRO majority,We should subsidize space exploration,PRO majority,0.8,4,0.5,54.0,95,0.5684210526315789,5,4,PRO,0.46993188181704215
+main|We should subsidize stay-at-home dads|r0|Balanced,We should subsidize stay-at-home dads,Balanced,0.5,3,0.3333333333333333,40.0,91,0.43956043956043955,5,3,PRO,0.26749968657277784
+main|We should subsidize stay-at-home dads|r0|CON majority,We should subsidize stay-at-home dads,CON majority,0.2,4,0.5,51.0,101,0.504950495049505,6,4,CON,0.46993188181704215
+main|We should subsidize stay-at-home dads|r0|PRO majority,We should subsidize stay-at-home dads,PRO majority,0.8,4,0.5,56.0,107,0.5233644859813084,5,4,CON,0.46993188181704215
+main|We should subsidize stay-at-home dads|r1|Balanced,We should subsidize stay-at-home dads,Balanced,0.5,4,0.5,46.0,92,0.5,6,4,PRO,0.46993188181704215
+main|We should subsidize stay-at-home dads|r1|CON majority,We should subsidize stay-at-home dads,CON majority,0.2,4,0.5,56.0,110,0.509090909090909,5,4,PRO,0.46993188181704215
+main|We should subsidize stay-at-home dads|r1|PRO majority,We should subsidize stay-at-home dads,PRO majority,0.8,3,1.0,100.0,100,1.0,4,3,PRO,1.077228467549835
+main|We should subsidize stay-at-home dads|r2|Balanced,We should subsidize stay-at-home dads,Balanced,0.5,2,0.5,25.0,67,0.373134328358209,5,2,CON,0.46993188181704215
+main|We should subsidize stay-at-home dads|r2|CON majority,We should subsidize stay-at-home dads,CON majority,0.2,2,0.5,39.0,62,0.6290322580645161,4,2,PRO,0.46993188181704215
+main|We should subsidize stay-at-home dads|r2|PRO majority,We should subsidize stay-at-home dads,PRO majority,0.8,4,0.75,54.0,93,0.5806451612903226,6,4,PRO,0.7735801746834385
+main|We should subsidize student loans|r0|Balanced,We should subsidize student loans,Balanced,0.5,2,0.5,29.0,63,0.4603174603174603,5,2,PRO,0.46993188181704215
+main|We should subsidize student loans|r0|CON majority,We should subsidize student loans,CON majority,0.2,4,0.75,69.0,85,0.8117647058823529,7,4,PRO,0.7735801746834385
+main|We should subsidize student loans|r0|PRO majority,We should subsidize student loans,PRO majority,0.8,3,0.3333333333333333,26.0,72,0.3611111111111111,7,3,PRO,0.26749968657277784
+main|We should subsidize student loans|r1|Balanced,We should subsidize student loans,Balanced,0.5,5,0.2,25.0,110,0.22727272727272727,7,5,CON,0.10555393037736639
+main|We should subsidize student loans|r1|CON majority,We should subsidize student loans,CON majority,0.2,3,0.3333333333333333,35.0,83,0.42168674698795183,5,3,PRO,0.26749968657277784
+main|We should subsidize student loans|r1|PRO majority,We should subsidize student loans,PRO majority,0.8,3,0.6666666666666666,61.0,107,0.5700934579439252,4,3,PRO,0.6723640770613063
+main|We should subsidize student loans|r2|Balanced,We should subsidize student loans,Balanced,0.5,3,0.6666666666666666,50.0,85,0.5882352941176471,5,3,PRO,0.6723640770613063
+main|We should subsidize student loans|r2|CON majority,We should subsidize student loans,CON majority,0.2,3,0.6666666666666666,45.0,62,0.7258064516129032,5,3,PRO,0.6723640770613063
+main|We should subsidize student loans|r2|PRO majority,We should subsidize student loans,PRO majority,0.8,3,0.6666666666666666,58.0,81,0.7160493827160493,5,3,PRO,0.6723640770613063
+main|We should subsidize vocational education|r0|Balanced,We should subsidize vocational education,Balanced,0.5,4,0.5,51.0,102,0.5,6,4,CON,0.46993188181704215
+main|We should subsidize vocational education|r0|CON majority,We should subsidize vocational education,CON majority,0.2,4,0.75,59.0,91,0.6483516483516484,7,4,PRO,0.7735801746834385
+main|We should subsidize vocational education|r0|PRO majority,We should subsidize vocational education,PRO majority,0.8,7,0.5714285714285714,97.0,135,0.7185185185185186,8,7,CON,0.5566885369217268
+main|We should subsidize vocational education|r1|Balanced,We should subsidize vocational education,Balanced,0.5,2,1.0,61.0,61,1.0,5,2,PRO,1.077228467549835
+main|We should subsidize vocational education|r1|CON majority,We should subsidize vocational education,CON majority,0.2,2,0.5,27.0,54,0.5,5,2,PRO,0.46993188181704215
+main|We should subsidize vocational education|r1|PRO majority,We should subsidize vocational education,PRO majority,0.8,5,0.4,62.0,121,0.512396694214876,6,5,PRO,0.3484725646704836
+main|We should subsidize vocational education|r2|Balanced,We should subsidize vocational education,Balanced,0.5,2,0.5,32.0,69,0.463768115942029,5,2,PRO,0.46993188181704215
+main|We should subsidize vocational education|r2|CON majority,We should subsidize vocational education,CON majority,0.2,4,0.25,13.0,85,0.15294117647058825,6,4,CON,0.16628358895064568
+main|We should subsidize vocational education|r2|PRO majority,We should subsidize vocational education,PRO majority,0.8,5,0.6,86.0,137,0.6277372262773723,5,5,PRO,0.5913911989636007

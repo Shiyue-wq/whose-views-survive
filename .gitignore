@@ -1,0 +1,24 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# raw corpora and large regenerated files (src/01_download.py and src/03_clean_filter.py recreate them)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/arguments_emb.npy
+
+# logs and scratch
+*.log
+outputs/preview/
+
+# keep the human audit blind: the answer key (model scores per audit pair) stays local until labelling is done;
+# src/08_audit.py regenerates it deterministically
+outputs/audit/audit_key.csv
+outputs/audit/audit_consensus_with_scores.csv
+outputs/audit/*labels*.csv
+
+# secrets never belong in the repository
+.env
+*.key
