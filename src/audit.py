@@ -303,8 +303,8 @@ def _audit_figure(m, groups, n_pop):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.7), dpi=200, gridspec_kw=dict(width_ratios=[1.35, 1]))
     rng = np.random.default_rng(SEED)
     x = np.arange(len(R_BIN_LABELS))
-    style = {"majority": (C["teal"], "o", "Majority side (80%)", -0.08),
-             "minority": (C["rust"], "s", "Minority side (20%)", 0.08)}
+    style = {"majority": (C["blue"], "o", "Majority side (80%)", -0.08),
+             "minority": (C["amber"], "s", "Minority side (20%)", 0.08)}
     for g, (col, mk, lab, dx) in style.items():
         z = m[m.share_grp == g]
         means, lo, hi = [], [], []

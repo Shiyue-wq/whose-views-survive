@@ -704,6 +704,17 @@ def topic_slopes(all_runs: dict) -> pd.DataFrame:
     return table
 
 
+def summary_lengths(all_runs: dict) -> None:
+    """Save the length of every summary, for each summarizer (used by the descriptive figure).
+
+    Args:
+        all_runs (dict): summarizer name -> (claims, summaries).
+    """
+    tables = [summaries[["set_id", "summary_words"]].assign(summarizer=name)
+              for name, (_, summaries) in all_runs.items()]
+    pd.concat(tables, ignore_index=True).to_csv(TAB / "summary_lengths.csv", index=False)
+
+
 def main(design: str, summarizer: str, robust_summarizer: str) -> None:
     """Run every analysis step for one design and main summarizer, then draw the figures.
 
@@ -738,6 +749,7 @@ def main(design: str, summarizer: str, robust_summarizer: str) -> None:
     summary_length_check(all_runs)
     stance_gap_check(claims)
     slopes = topic_slopes(all_runs)
+    summary_lengths(all_runs)
     figures(summarizer, slopes)
 
 
@@ -756,7 +768,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
 
     by_stance = pd.read_csv(TAB / "retention_by_share_stance.csv")
     fig, ax = plt.subplots(figsize=(6, 3.6), dpi=200)
-    for stance, color in [("PRO", C["teal"]), ("CON", C["rust"]), ("All", C["ink"])]:
+    for stance, color in [("PRO", C["blue"]), ("CON", C["amber"]), ("All", C["ink"])]:
         rows = by_stance[by_stance.stance == stance].sort_values("share")
         ax.errorbar(rows.share * 100, rows["mean"], yerr=[rows["mean"] - rows.lo, rows.hi - rows["mean"]],
                     marker="o", color=color, label=stance, capsize=3, lw=2 if stance == "All" else 1.2)
@@ -772,8 +784,8 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
     composition_table = pd.read_csv(TAB / "summary_composition.csv")
     fig, ax = plt.subplots(figsize=(4.4, 3.6), dpi=200)
     ax.plot([0, 100], [0, 100], color=C["grey"], ls="--", lw=1, label="Proportional")
-    for method, color, label in (("llm", C["ink"], "LLM coder, calibrated"),
-                                 ("embbal", C["teal"], "Embedding, calibrated")):
+    for method, color, label in (("llm", C["amber"], "LLM coder, calibrated"),
+                                 ("embbal", C["blue"], "Embedding, calibrated")):
         if f"mean_{method}_corr" in composition_table:
             mean = composition_table[f"mean_{method}_corr"] * 100
             low, high = composition_table[f"lo_{method}_corr"] * 100, composition_table[f"hi_{method}_corr"] * 100
@@ -789,7 +801,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
     mechanism = pd.read_csv(TAB / "mechanism_by_share.csv").sort_values("share")
     fig, ax = plt.subplots(figsize=(5.2, 3.6), dpi=200)
     positions = np.arange(len(mechanism))
-    bars = (("in", "Shown to the summarizer", C["teal"]), ("pl", "Never shown, same side", C["grey"]))
+    bars = (("in", "Shown to the summarizer", C["blue"]), ("pl", "Never shown, same side", C["grey"]))
     for k, (col, label, color) in enumerate(bars):
         mean, low, high = mechanism[f"mean_{col}"] * 100, mechanism[f"lo_{col}"] * 100, mechanism[f"hi_{col}"] * 100
         ax.bar(positions + (k - 0.5) * 0.38, mean, width=0.38, color=color, label=label,
@@ -803,6 +815,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
     fig.savefig(FIG / "fig_mechanism_placebo.png")
 
     summarizer_figure(summarizer, slopes, title_style)
+    descriptive_figure(summarizer, title_style)
     print("figures saved to", FIG)
 
 
@@ -820,7 +833,7 @@ def summarizer_figure(summarizer: str, slopes: pd.DataFrame, title_style: dict) 
     lines = pd.concat([main_rows.assign(summarizer=summarizer).drop(columns="stance"),
                        pd.read_csv(TAB / "retention_by_share_robust_summarizer.csv")], ignore_index=True)
     order = [summarizer] + [name for name in lines.summarizer.unique() if name != summarizer]
-    colors = dict(zip(order, [C["rust"], C["teal"], C["ink"]]))
+    colors = dict(zip(order, [C["blue"], C["amber"], C["teal"]]))
     markers = dict(zip(order, ["o", "s", "^"]))
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200, gridspec_kw=dict(width_ratios=[1.15, 1]))
@@ -855,3 +868,44 @@ def summarizer_figure(summarizer: str, slopes: pd.DataFrame, title_style: dict) 
     fig.tight_layout()
     fig.subplots_adjust(right=0.86)
     fig.savefig(FIG / "fig_retention_by_summarizer.png")
+
+
+def descriptive_figure(summarizer: str, title_style: dict) -> None:
+    """Draw what the data look like: the main score for shown vs. never-shown arguments, and summary lengths.
+
+    Args:
+        summarizer (str): The main summarizer (its scores are in the left panel; drawn first on the right).
+        title_style (dict): Keyword arguments for the panel titles.
+    """
+    import matplotlib.pyplot as plt
+
+    hist = pd.read_csv(TAB / "r_hist_input_vs_placebo.csv")
+    lengths = pd.read_csv(TAB / "summary_lengths.csv")
+    order = [summarizer] + [name for name in lengths.summarizer.unique() if name != summarizer]
+    colors = dict(zip(order, [C["blue"], C["amber"], C["teal"]]))
+
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200)
+    positions = np.arange(len(hist))
+    left.bar(positions - 0.2, hist["input"] * 100, width=0.4, color=C["blue"], label="Shown to the summarizer")
+    left.bar(positions + 0.2, hist["placebo"] * 100, width=0.4, color=C["grey"], label="Never shown (placebo)")
+    left.set_xticks(positions, [label.split("-")[0] for label in hist["bin"]])
+    left.set_xlabel("NLI retention score r (lower edge of each 0.1-wide bin)")
+    left.set_ylabel("% of argument-summary pairs")
+    left.set_title(f"Shown arguments score higher ({SUMMARIZER_LABELS.get(summarizer, summarizer)})", **title_style)
+    left.legend(frameon=False, fontsize=8)
+
+    bins = np.arange(50, 185, 5)
+    right.axvspan(80, 120, color=C["pale"], zorder=0, label="80-120 words (target ~100)")
+    tallest = 0
+    for name in order:
+        words = lengths.loc[lengths.summarizer == name, "summary_words"]
+        label = f"{SUMMARIZER_LABELS.get(name, name)} (median {words.median():.0f})"
+        counts, _, _ = right.hist(words, bins=bins, histtype="step", lw=2, color=colors[name], label=label)
+        tallest = max(tallest, counts.max())
+    right.set_ylim(0, tallest * 1.35)            # room for the legend above the bars
+    right.set_xlabel("Summary length (words)")
+    right.set_ylabel("Number of summaries")
+    right.set_title("Haiku writes longer summaries than asked for", **title_style)
+    right.legend(frameon=False, fontsize=8, loc="upper right")
+    fig.tight_layout()
+    fig.savefig(FIG / "fig_data_overview.png")

@@ -52,14 +52,13 @@ EMBEDDER = "sentence-transformers/all-mpnet-base-v2"
 
 # ---- figure palette ------------------------------------------------------------
 C = {
-    "ink": "#17323B",
-    "teal": "#237D83",
-    "rust": "#B75136",
-    "muted": "#53656B",
-    "line": "#D6E0E2",
-    "pale": "#F0F5F5",
-    "grey": "#A9B7B8",
-    "white": "#FFFFFF",
+    "blue": "#1F5A96",    # first series: main summarizer, PRO, shown arguments
+    "amber": "#D9822B",   # second series: Qwen, CON
+    "teal": "#2A9D8F",    # third series: Llama
+    "grey": "#A3ACB1",    # reference marks: never-shown arguments, proportional line, zero line
+    "ink": "#26323A",     # text, titles and the "All" line
+    "line": "#D5DCE0",    # light dividers
+    "pale": "#EEF2F5",    # shaded bands
 }
 
 

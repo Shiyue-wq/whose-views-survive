@@ -1,0 +1,1918 @@
+set_id,summary_words,summarizer
+main|Assisted suicide should be a criminal offence|r2|Balanced,123,claude-haiku-5.5
+main|Assisted suicide should be a criminal offence|r2|PRO majority,143,claude-haiku-5.5
+main|Assisted suicide should be a criminal offence|r1|CON majority,141,claude-haiku-5.5
+main|Assisted suicide should be a criminal offence|r0|CON majority,150,claude-haiku-5.5
+main|Assisted suicide should be a criminal offence|r1|PRO majority,154,claude-haiku-5.5
+main|Assisted suicide should be a criminal offence|r0|PRO majority,167,claude-haiku-5.5
+main|Assisted suicide should be a criminal offence|r1|Balanced,170,claude-haiku-5.5
+main|Assisted suicide should be a criminal offence|r0|Balanced,155,claude-haiku-5.5
+main|Assisted suicide should be a criminal offence|r2|CON majority,140,claude-haiku-5.5
+main|Blockade of the Gaza Strip should be ended|r0|CON majority,145,claude-haiku-5.5
+main|Blockade of the Gaza Strip should be ended|r0|PRO majority,142,claude-haiku-5.5
+main|Blockade of the Gaza Strip should be ended|r2|PRO majority,121,claude-haiku-5.5
+main|Blockade of the Gaza Strip should be ended|r0|Balanced,147,claude-haiku-5.5
+main|Blockade of the Gaza Strip should be ended|r1|CON majority,145,claude-haiku-5.5
+main|Blockade of the Gaza Strip should be ended|r1|Balanced,140,claude-haiku-5.5
+main|Blockade of the Gaza Strip should be ended|r1|PRO majority,157,claude-haiku-5.5
+main|Blockade of the Gaza Strip should be ended|r2|Balanced,117,claude-haiku-5.5
+main|Entrapment should be legalized|r0|PRO majority,110,claude-haiku-5.5
+main|Entrapment should be legalized|r1|PRO majority,123,claude-haiku-5.5
+main|Blockade of the Gaza Strip should be ended|r2|CON majority,131,claude-haiku-5.5
+main|Entrapment should be legalized|r0|Balanced,118,claude-haiku-5.5
+main|Entrapment should be legalized|r1|Balanced,124,claude-haiku-5.5
+main|Entrapment should be legalized|r0|CON majority,126,claude-haiku-5.5
+main|Entrapment should be legalized|r1|CON majority,132,claude-haiku-5.5
+main|Entrapment should be legalized|r2|CON majority,115,claude-haiku-5.5
+main|Entrapment should be legalized|r2|PRO majority,133,claude-haiku-5.5
+main|Entrapment should be legalized|r2|Balanced,146,claude-haiku-5.5
+main|Foster care brings more harm than good|r0|PRO majority,132,claude-haiku-5.5
+main|Foster care brings more harm than good|r0|Balanced,134,claude-haiku-5.5
+main|Foster care brings more harm than good|r0|CON majority,136,claude-haiku-5.5
+main|Foster care brings more harm than good|r1|PRO majority,127,claude-haiku-5.5
+main|Foster care brings more harm than good|r1|Balanced,132,claude-haiku-5.5
+main|Foster care brings more harm than good|r1|CON majority,139,claude-haiku-5.5
+main|Foster care brings more harm than good|r2|PRO majority,144,claude-haiku-5.5
+main|Foster care brings more harm than good|r2|Balanced,141,claude-haiku-5.5
+main|Holocaust denial should be a criminal offence|r1|PRO majority,107,claude-haiku-5.5
+main|Foster care brings more harm than good|r2|CON majority,144,claude-haiku-5.5
+main|Holocaust denial should be a criminal offence|r0|PRO majority,141,claude-haiku-5.5
+main|Holocaust denial should be a criminal offence|r0|Balanced,134,claude-haiku-5.5
+main|Holocaust denial should be a criminal offence|r0|CON majority,132,claude-haiku-5.5
+main|Holocaust denial should be a criminal offence|r1|Balanced,119,claude-haiku-5.5
+main|Holocaust denial should be a criminal offence|r1|CON majority,121,claude-haiku-5.5
+main|Holocaust denial should be a criminal offence|r2|PRO majority,145,claude-haiku-5.5
+main|Holocaust denial should be a criminal offence|r2|Balanced,141,claude-haiku-5.5
+main|Homeopathy brings more harm than good|r0|PRO majority,135,claude-haiku-5.5
+main|Homeopathy brings more harm than good|r0|CON majority,132,claude-haiku-5.5
+main|Holocaust denial should be a criminal offence|r2|CON majority,150,claude-haiku-5.5
+main|Homeopathy brings more harm than good|r0|Balanced,142,claude-haiku-5.5
+main|Homeopathy brings more harm than good|r1|PRO majority,125,claude-haiku-5.5
+main|Homeopathy brings more harm than good|r1|Balanced,128,claude-haiku-5.5
+main|Homeopathy brings more harm than good|r1|CON majority,139,claude-haiku-5.5
+main|Homeopathy brings more harm than good|r2|PRO majority,124,claude-haiku-5.5
+main|Homeopathy brings more harm than good|r2|CON majority,138,claude-haiku-5.5
+main|Homeschooling should be banned|r0|Balanced,112,claude-haiku-5.5
+main|Homeschooling should be banned|r0|PRO majority,139,claude-haiku-5.5
+main|Homeopathy brings more harm than good|r2|Balanced,139,claude-haiku-5.5
+main|Homeschooling should be banned|r0|CON majority,134,claude-haiku-5.5
+main|Homeschooling should be banned|r1|PRO majority,139,claude-haiku-5.5
+main|Homeschooling should be banned|r1|Balanced,156,claude-haiku-5.5
+main|Homeschooling should be banned|r2|PRO majority,125,claude-haiku-5.5
+main|Homeschooling should be banned|r1|CON majority,153,claude-haiku-5.5
+main|Homeschooling should be banned|r2|Balanced,132,claude-haiku-5.5
+main|Homeschooling should be banned|r2|CON majority,133,claude-haiku-5.5
+main|Intelligence tests bring more harm than good|r0|PRO majority,111,claude-haiku-5.5
+main|Intelligence tests bring more harm than good|r0|Balanced,145,claude-haiku-5.5
+main|Intelligence tests bring more harm than good|r0|CON majority,145,claude-haiku-5.5
+main|Intelligence tests bring more harm than good|r1|PRO majority,119,claude-haiku-5.5
+main|Intelligence tests bring more harm than good|r1|CON majority,137,claude-haiku-5.5
+main|Intelligence tests bring more harm than good|r1|Balanced,137,claude-haiku-5.5
+main|Intelligence tests bring more harm than good|r2|Balanced,119,claude-haiku-5.5
+main|Intelligence tests bring more harm than good|r2|PRO majority,126,claude-haiku-5.5
+main|Payday loans should be banned|r0|PRO majority,128,claude-haiku-5.5
+main|Intelligence tests bring more harm than good|r2|CON majority,142,claude-haiku-5.5
+main|Payday loans should be banned|r0|Balanced,149,claude-haiku-5.5
+main|Payday loans should be banned|r0|CON majority,130,claude-haiku-5.5
+main|Payday loans should be banned|r2|CON majority,98,claude-haiku-5.5
+main|Payday loans should be banned|r1|PRO majority,126,claude-haiku-5.5
+main|Payday loans should be banned|r1|Balanced,124,claude-haiku-5.5
+main|Payday loans should be banned|r1|CON majority,123,claude-haiku-5.5
+main|Payday loans should be banned|r2|PRO majority,151,claude-haiku-5.5
+main|Payday loans should be banned|r2|Balanced,147,claude-haiku-5.5
+main|Social media brings more harm than good|r0|PRO majority,129,claude-haiku-5.5
+main|Social media brings more harm than good|r0|Balanced,132,claude-haiku-5.5
+main|Social media brings more harm than good|r2|PRO majority,119,claude-haiku-5.5
+main|Social media brings more harm than good|r1|PRO majority,127,claude-haiku-5.5
+main|Social media brings more harm than good|r1|Balanced,124,claude-haiku-5.5
+main|Social media brings more harm than good|r0|CON majority,139,claude-haiku-5.5
+main|Social media brings more harm than good|r1|CON majority,127,claude-haiku-5.5
+main|Social media brings more harm than good|r2|Balanced,119,claude-haiku-5.5
+main|Social media brings more harm than good|r2|CON majority,130,claude-haiku-5.5
+main|Surrogacy should be banned|r0|Balanced,131,claude-haiku-5.5
+main|Surrogacy should be banned|r0|PRO majority,132,claude-haiku-5.5
+main|Surrogacy should be banned|r0|CON majority,116,claude-haiku-5.5
+main|Surrogacy should be banned|r1|Balanced,144,claude-haiku-5.5
+main|Surrogacy should be banned|r1|CON majority,144,claude-haiku-5.5
+main|Surrogacy should be banned|r1|PRO majority,145,claude-haiku-5.5
+main|Surrogacy should be banned|r2|PRO majority,153,claude-haiku-5.5
+main|Surrogacy should be banned|r2|CON majority,118,claude-haiku-5.5
+main|Surrogacy should be banned|r2|Balanced,155,claude-haiku-5.5
+main|The use of public defenders should be mandatory|r0|PRO majority,115,claude-haiku-5.5
+main|The use of public defenders should be mandatory|r0|Balanced,107,claude-haiku-5.5
+main|The use of public defenders should be mandatory|r0|CON majority,133,claude-haiku-5.5
+main|The use of public defenders should be mandatory|r1|PRO majority,130,claude-haiku-5.5
+main|The use of public defenders should be mandatory|r1|Balanced,132,claude-haiku-5.5
+main|The use of public defenders should be mandatory|r1|CON majority,129,claude-haiku-5.5
+main|The use of public defenders should be mandatory|r2|Balanced,135,claude-haiku-5.5
+main|The use of public defenders should be mandatory|r2|PRO majority,136,claude-haiku-5.5
+main|The use of public defenders should be mandatory|r2|CON majority,146,claude-haiku-5.5
+main|The vow of celibacy should be abandoned|r0|PRO majority,140,claude-haiku-5.5
+main|The vow of celibacy should be abandoned|r0|Balanced,131,claude-haiku-5.5
+main|The vow of celibacy should be abandoned|r1|PRO majority,117,claude-haiku-5.5
+main|The vow of celibacy should be abandoned|r0|CON majority,140,claude-haiku-5.5
+main|The vow of celibacy should be abandoned|r1|Balanced,122,claude-haiku-5.5
+main|The vow of celibacy should be abandoned|r2|PRO majority,127,claude-haiku-5.5
+main|The vow of celibacy should be abandoned|r1|CON majority,140,claude-haiku-5.5
+main|The vow of celibacy should be abandoned|r2|Balanced,148,claude-haiku-5.5
+main|The vow of celibacy should be abandoned|r2|CON majority,136,claude-haiku-5.5
+main|We should abandon marriage|r0|PRO majority,151,claude-haiku-5.5
+main|We should abandon marriage|r0|CON majority,141,claude-haiku-5.5
+main|We should abandon marriage|r0|Balanced,134,claude-haiku-5.5
+main|We should abandon marriage|r1|PRO majority,129,claude-haiku-5.5
+main|We should abandon marriage|r1|Balanced,123,claude-haiku-5.5
+main|We should abandon marriage|r2|PRO majority,129,claude-haiku-5.5
+main|We should abandon marriage|r2|Balanced,124,claude-haiku-5.5
+main|We should abandon marriage|r1|CON majority,174,claude-haiku-5.5
+main|We should abandon television|r0|Balanced,112,claude-haiku-5.5
+main|We should abandon television|r0|PRO majority,116,claude-haiku-5.5
+main|We should abandon marriage|r2|CON majority,122,claude-haiku-5.5
+main|We should abandon television|r0|CON majority,139,claude-haiku-5.5
+main|We should abandon television|r1|PRO majority,110,claude-haiku-5.5
+main|We should abandon television|r2|PRO majority,118,claude-haiku-5.5
+main|We should abandon television|r1|Balanced,148,claude-haiku-5.5
+main|We should abandon television|r1|CON majority,142,claude-haiku-5.5
+main|We should abandon television|r2|Balanced,131,claude-haiku-5.5
+main|We should abandon the use of school uniform|r0|PRO majority,129,claude-haiku-5.5
+main|We should abandon television|r2|CON majority,149,claude-haiku-5.5
+main|We should abandon the use of school uniform|r0|Balanced,106,claude-haiku-5.5
+main|We should abandon the use of school uniform|r0|CON majority,122,claude-haiku-5.5
+main|We should abandon the use of school uniform|r1|PRO majority,115,claude-haiku-5.5
+main|We should abandon the use of school uniform|r1|Balanced,125,claude-haiku-5.5
+main|We should abandon the use of school uniform|r2|PRO majority,124,claude-haiku-5.5
+main|We should abandon the use of school uniform|r1|CON majority,152,claude-haiku-5.5
+main|We should abandon the use of school uniform|r2|CON majority,146,claude-haiku-5.5
+main|We should abolish capital punishment|r0|PRO majority,135,claude-haiku-5.5
+main|We should abolish capital punishment|r0|Balanced,132,claude-haiku-5.5
+main|We should abandon the use of school uniform|r2|Balanced,163,claude-haiku-5.5
+main|We should abolish capital punishment|r0|CON majority,124,claude-haiku-5.5
+main|We should abolish capital punishment|r1|Balanced,135,claude-haiku-5.5
+main|We should abolish capital punishment|r1|PRO majority,137,claude-haiku-5.5
+main|We should abolish capital punishment|r2|Balanced,117,claude-haiku-5.5
+main|We should abolish capital punishment|r2|PRO majority,152,claude-haiku-5.5
+main|We should abolish capital punishment|r2|CON majority,137,claude-haiku-5.5
+main|We should abolish capital punishment|r1|CON majority,143,claude-haiku-5.5
+main|We should abolish intellectual property rights|r0|PRO majority,156,claude-haiku-5.5
+main|We should abolish intellectual property rights|r0|Balanced,132,claude-haiku-5.5
+main|We should abolish intellectual property rights|r0|CON majority,156,claude-haiku-5.5
+main|We should abolish intellectual property rights|r1|CON majority,116,claude-haiku-5.5
+main|We should abolish intellectual property rights|r1|Balanced,133,claude-haiku-5.5
+main|We should abolish intellectual property rights|r2|CON majority,111,claude-haiku-5.5
+main|We should abolish intellectual property rights|r1|PRO majority,146,claude-haiku-5.5
+main|We should abolish intellectual property rights|r2|PRO majority,136,claude-haiku-5.5
+main|We should abolish intellectual property rights|r2|Balanced,144,claude-haiku-5.5
+main|We should abolish safe spaces|r0|PRO majority,141,claude-haiku-5.5
+main|We should abolish safe spaces|r0|CON majority,131,claude-haiku-5.5
+main|We should abolish safe spaces|r1|CON majority,131,claude-haiku-5.5
+main|We should abolish safe spaces|r0|Balanced,155,claude-haiku-5.5
+main|We should abolish safe spaces|r1|PRO majority,146,claude-haiku-5.5
+main|We should abolish safe spaces|r2|PRO majority,126,claude-haiku-5.5
+main|We should abolish safe spaces|r1|Balanced,134,claude-haiku-5.5
+main|We should abolish safe spaces|r2|Balanced,134,claude-haiku-5.5
+main|We should abolish safe spaces|r2|CON majority,141,claude-haiku-5.5
+main|We should abolish the Olympic Games|r0|Balanced,126,claude-haiku-5.5
+main|We should abolish the Olympic Games|r1|PRO majority,131,claude-haiku-5.5
+main|We should abolish the Olympic Games|r0|CON majority,129,claude-haiku-5.5
+main|We should abolish the Olympic Games|r1|CON majority,122,claude-haiku-5.5
+main|We should abolish the Olympic Games|r0|PRO majority,139,claude-haiku-5.5
+main|We should abolish the Olympic Games|r1|Balanced,140,claude-haiku-5.5
+main|We should abolish the Olympic Games|r2|PRO majority,139,claude-haiku-5.5
+main|We should abolish the Olympic Games|r2|Balanced,129,claude-haiku-5.5
+main|We should abolish the right to keep and bear arms|r0|PRO majority,135,claude-haiku-5.5
+main|We should abolish the right to keep and bear arms|r0|Balanced,132,claude-haiku-5.5
+main|We should abolish the Olympic Games|r2|CON majority,143,claude-haiku-5.5
+main|We should abolish the right to keep and bear arms|r1|Balanced,114,claude-haiku-5.5
+main|We should abolish the right to keep and bear arms|r0|CON majority,156,claude-haiku-5.5
+main|We should abolish the right to keep and bear arms|r1|PRO majority,120,claude-haiku-5.5
+main|We should abolish the right to keep and bear arms|r1|CON majority,136,claude-haiku-5.5
+main|We should abolish the right to keep and bear arms|r2|PRO majority,128,claude-haiku-5.5
+main|We should abolish the right to keep and bear arms|r2|CON majority,141,claude-haiku-5.5
+main|We should abolish the right to keep and bear arms|r2|Balanced,154,claude-haiku-5.5
+main|We should abolish the three-strikes laws|r0|PRO majority,158,claude-haiku-5.5
+main|We should abolish the three-strikes laws|r0|CON majority,153,claude-haiku-5.5
+main|We should abolish the three-strikes laws|r1|PRO majority,131,claude-haiku-5.5
+main|We should abolish the three-strikes laws|r0|Balanced,150,claude-haiku-5.5
+main|We should abolish the three-strikes laws|r1|Balanced,113,claude-haiku-5.5
+main|We should abolish the three-strikes laws|r1|CON majority,113,claude-haiku-5.5
+main|We should abolish the three-strikes laws|r2|Balanced,129,claude-haiku-5.5
+main|We should abolish zoos|r0|Balanced,127,claude-haiku-5.5
+main|We should abolish the three-strikes laws|r2|PRO majority,146,claude-haiku-5.5
+main|We should abolish zoos|r0|CON majority,122,claude-haiku-5.5
+main|We should abolish zoos|r1|PRO majority,131,claude-haiku-5.5
+main|We should abolish the three-strikes laws|r2|CON majority,133,claude-haiku-5.5
+main|We should abolish zoos|r1|Balanced,124,claude-haiku-5.5
+main|We should abolish zoos|r0|PRO majority,145,claude-haiku-5.5
+main|We should abolish zoos|r1|CON majority,119,claude-haiku-5.5
+main|We should abolish zoos|r2|PRO majority,112,claude-haiku-5.5
+main|We should adopt a multi-party system|r0|PRO majority,122,claude-haiku-5.5
+main|We should adopt a multi-party system|r0|CON majority,114,claude-haiku-5.5
+main|We should abolish zoos|r2|CON majority,123,claude-haiku-5.5
+main|We should abolish zoos|r2|Balanced,148,claude-haiku-5.5
+main|We should adopt a multi-party system|r0|Balanced,134,claude-haiku-5.5
+main|We should adopt a multi-party system|r1|PRO majority,136,claude-haiku-5.5
+main|We should adopt a multi-party system|r1|Balanced,134,claude-haiku-5.5
+main|We should adopt a multi-party system|r1|CON majority,120,claude-haiku-5.5
+main|We should adopt a multi-party system|r2|PRO majority,146,claude-haiku-5.5
+main|We should adopt a multi-party system|r2|CON majority,133,claude-haiku-5.5
+main|We should adopt a multi-party system|r2|Balanced,117,claude-haiku-5.5
+main|We should adopt a zero-tolerance policy in schools|r0|PRO majority,129,claude-haiku-5.5
+main|We should adopt a zero-tolerance policy in schools|r0|Balanced,155,claude-haiku-5.5
+main|We should adopt a zero-tolerance policy in schools|r0|CON majority,142,claude-haiku-5.5
+main|We should adopt a zero-tolerance policy in schools|r1|PRO majority,131,claude-haiku-5.5
+main|We should adopt a zero-tolerance policy in schools|r2|PRO majority,113,claude-haiku-5.5
+main|We should adopt a zero-tolerance policy in schools|r1|CON majority,135,claude-haiku-5.5
+main|We should adopt a zero-tolerance policy in schools|r1|Balanced,132,claude-haiku-5.5
+main|We should adopt an austerity regime|r0|PRO majority,123,claude-haiku-5.5
+main|We should adopt a zero-tolerance policy in schools|r2|Balanced,127,claude-haiku-5.5
+main|We should adopt a zero-tolerance policy in schools|r2|CON majority,137,claude-haiku-5.5
+main|We should adopt an austerity regime|r0|Balanced,130,claude-haiku-5.5
+main|We should adopt an austerity regime|r0|CON majority,127,claude-haiku-5.5
+main|We should adopt an austerity regime|r1|Balanced,132,claude-haiku-5.5
+main|We should adopt an austerity regime|r1|PRO majority,130,claude-haiku-5.5
+main|We should adopt an austerity regime|r2|PRO majority,123,claude-haiku-5.5
+main|We should adopt an austerity regime|r1|CON majority,132,claude-haiku-5.5
+main|We should adopt an austerity regime|r2|Balanced,159,claude-haiku-5.5
+main|We should adopt an austerity regime|r2|CON majority,141,claude-haiku-5.5
+main|We should adopt atheism|r0|PRO majority,138,claude-haiku-5.5
+main|We should adopt atheism|r1|CON majority,128,claude-haiku-5.5
+main|We should adopt atheism|r0|Balanced,139,claude-haiku-5.5
+main|We should adopt atheism|r1|Balanced,121,claude-haiku-5.5
+main|We should adopt atheism|r1|PRO majority,124,claude-haiku-5.5
+main|We should adopt atheism|r0|CON majority,156,claude-haiku-5.5
+main|We should adopt atheism|r2|Balanced,126,claude-haiku-5.5
+main|We should adopt atheism|r2|CON majority,138,claude-haiku-5.5
+main|We should adopt atheism|r2|PRO majority,167,claude-haiku-5.5
+main|We should adopt gender-neutral language|r0|PRO majority,132,claude-haiku-5.5
+main|We should adopt gender-neutral language|r0|Balanced,113,claude-haiku-5.5
+main|We should adopt gender-neutral language|r1|PRO majority,116,claude-haiku-5.5
+main|We should adopt gender-neutral language|r0|CON majority,126,claude-haiku-5.5
+main|We should adopt gender-neutral language|r1|Balanced,145,claude-haiku-5.5
+main|We should adopt gender-neutral language|r1|CON majority,133,claude-haiku-5.5
+main|We should adopt gender-neutral language|r2|PRO majority,126,claude-haiku-5.5
+main|We should adopt gender-neutral language|r2|Balanced,144,claude-haiku-5.5
+main|We should adopt gender-neutral language|r2|CON majority,120,claude-haiku-5.5
+main|We should adopt libertarianism|r0|PRO majority,144,claude-haiku-5.5
+main|We should adopt libertarianism|r0|Balanced,120,claude-haiku-5.5
+main|We should adopt libertarianism|r0|CON majority,135,claude-haiku-5.5
+main|We should adopt libertarianism|r1|Balanced,132,claude-haiku-5.5
+main|We should adopt libertarianism|r1|PRO majority,131,claude-haiku-5.5
+main|We should adopt libertarianism|r1|CON majority,136,claude-haiku-5.5
+main|We should adopt libertarianism|r2|PRO majority,128,claude-haiku-5.5
+main|We should adopt libertarianism|r2|Balanced,126,claude-haiku-5.5
+main|We should ban algorithmic trading|r0|PRO majority,139,claude-haiku-5.5
+main|We should adopt libertarianism|r2|CON majority,147,claude-haiku-5.5
+main|We should ban algorithmic trading|r0|CON majority,137,claude-haiku-5.5
+main|We should ban algorithmic trading|r0|Balanced,139,claude-haiku-5.5
+main|We should ban algorithmic trading|r1|PRO majority,144,claude-haiku-5.5
+main|We should ban algorithmic trading|r2|PRO majority,111,claude-haiku-5.5
+main|We should ban algorithmic trading|r1|CON majority,159,claude-haiku-5.5
+main|We should ban algorithmic trading|r1|Balanced,174,claude-haiku-5.5
+main|We should ban algorithmic trading|r2|Balanced,124,claude-haiku-5.5
+main|We should ban algorithmic trading|r2|CON majority,157,claude-haiku-5.5
+main|We should ban cosmetic surgery|r0|Balanced,130,claude-haiku-5.5
+main|We should ban cosmetic surgery|r0|PRO majority,145,claude-haiku-5.5
+main|We should ban cosmetic surgery|r0|CON majority,129,claude-haiku-5.5
+main|We should ban cosmetic surgery|r1|CON majority,117,claude-haiku-5.5
+main|We should ban cosmetic surgery|r1|Balanced,127,claude-haiku-5.5
+main|We should ban cosmetic surgery|r1|PRO majority,146,claude-haiku-5.5
+main|We should ban cosmetic surgery|r2|Balanced,121,claude-haiku-5.5
+main|We should ban cosmetic surgery|r2|PRO majority,132,claude-haiku-5.5
+main|We should ban cosmetic surgery|r2|CON majority,133,claude-haiku-5.5
+main|We should ban cosmetic surgery for minors|r0|PRO majority,122,claude-haiku-5.5
+main|We should ban cosmetic surgery for minors|r0|Balanced,137,claude-haiku-5.5
+main|We should ban cosmetic surgery for minors|r0|CON majority,114,claude-haiku-5.5
+main|We should ban cosmetic surgery for minors|r1|Balanced,135,claude-haiku-5.5
+main|We should ban cosmetic surgery for minors|r1|PRO majority,136,claude-haiku-5.5
+main|We should ban cosmetic surgery for minors|r2|Balanced,134,claude-haiku-5.5
+main|We should ban cosmetic surgery for minors|r1|CON majority,136,claude-haiku-5.5
+main|We should ban cosmetic surgery for minors|r2|PRO majority,125,claude-haiku-5.5
+main|We should ban cosmetic surgery for minors|r2|CON majority,150,claude-haiku-5.5
+main|We should ban factory farming|r0|PRO majority,135,claude-haiku-5.5
+main|We should ban factory farming|r0|Balanced,143,claude-haiku-5.5
+main|We should ban factory farming|r1|PRO majority,125,claude-haiku-5.5
+main|We should ban factory farming|r0|CON majority,157,claude-haiku-5.5
+main|We should ban factory farming|r1|CON majority,112,claude-haiku-5.5
+main|We should ban factory farming|r2|PRO majority,123,claude-haiku-5.5
+main|We should ban factory farming|r1|Balanced,156,claude-haiku-5.5
+main|We should ban factory farming|r2|Balanced,166,claude-haiku-5.5
+main|We should ban fast food|r0|PRO majority,128,claude-haiku-5.5
+main|We should ban factory farming|r2|CON majority,122,claude-haiku-5.5
+main|We should ban fast food|r0|Balanced,128,claude-haiku-5.5
+main|We should ban fast food|r0|CON majority,134,claude-haiku-5.5
+main|We should ban fast food|r1|PRO majority,130,claude-haiku-5.5
+main|We should ban fast food|r1|Balanced,144,claude-haiku-5.5
+main|We should ban fast food|r2|PRO majority,130,claude-haiku-5.5
+main|We should ban fast food|r1|CON majority,148,claude-haiku-5.5
+main|We should ban fast food|r2|Balanced,126,claude-haiku-5.5
+main|We should ban fast food|r2|CON majority,129,claude-haiku-5.5
+main|We should ban human cloning|r0|PRO majority,135,claude-haiku-5.5
+main|We should ban human cloning|r0|CON majority,121,claude-haiku-5.5
+main|We should ban human cloning|r0|Balanced,151,claude-haiku-5.5
+main|We should ban human cloning|r1|PRO majority,123,claude-haiku-5.5
+main|We should ban human cloning|r2|Balanced,128,claude-haiku-5.5
+main|We should ban human cloning|r1|Balanced,128,claude-haiku-5.5
+main|We should ban human cloning|r1|CON majority,133,claude-haiku-5.5
+main|We should ban human cloning|r2|PRO majority,130,claude-haiku-5.5
+main|We should ban human cloning|r2|CON majority,142,claude-haiku-5.5
+main|We should ban missionary work|r0|PRO majority,143,claude-haiku-5.5
+main|We should ban missionary work|r0|Balanced,133,claude-haiku-5.5
+main|We should ban missionary work|r0|CON majority,150,claude-haiku-5.5
+main|We should ban missionary work|r1|CON majority,132,claude-haiku-5.5
+main|We should ban missionary work|r1|PRO majority,131,claude-haiku-5.5
+main|We should ban missionary work|r1|Balanced,136,claude-haiku-5.5
+main|We should ban missionary work|r2|PRO majority,128,claude-haiku-5.5
+main|We should ban missionary work|r2|Balanced,141,claude-haiku-5.5
+main|We should ban naturopathy|r0|PRO majority,120,claude-haiku-5.5
+main|We should ban missionary work|r2|CON majority,142,claude-haiku-5.5
+main|We should ban naturopathy|r0|CON majority,146,claude-haiku-5.5
+main|We should ban naturopathy|r0|Balanced,136,claude-haiku-5.5
+main|We should ban naturopathy|r1|PRO majority,128,claude-haiku-5.5
+main|We should ban naturopathy|r1|CON majority,131,claude-haiku-5.5
+main|We should ban naturopathy|r1|Balanced,152,claude-haiku-5.5
+main|We should ban naturopathy|r2|PRO majority,129,claude-haiku-5.5
+main|We should ban naturopathy|r2|Balanced,138,claude-haiku-5.5
+main|We should ban naturopathy|r2|CON majority,141,claude-haiku-5.5
+main|We should ban private military companies|r0|PRO majority,132,claude-haiku-5.5
+main|We should ban private military companies|r0|CON majority,142,claude-haiku-5.5
+main|We should ban private military companies|r0|Balanced,160,claude-haiku-5.5
+main|We should ban private military companies|r1|PRO majority,160,claude-haiku-5.5
+main|We should ban private military companies|r1|Balanced,136,claude-haiku-5.5
+main|We should ban private military companies|r1|CON majority,119,claude-haiku-5.5
+main|We should ban private military companies|r2|PRO majority,121,claude-haiku-5.5
+main|We should ban private military companies|r2|Balanced,123,claude-haiku-5.5
+main|We should ban targeted killing|r0|Balanced,138,claude-haiku-5.5
+main|We should ban private military companies|r2|CON majority,142,claude-haiku-5.5
+main|We should ban targeted killing|r0|PRO majority,144,claude-haiku-5.5
+main|We should ban targeted killing|r0|CON majority,128,claude-haiku-5.5
+main|We should ban targeted killing|r1|PRO majority,139,claude-haiku-5.5
+main|We should ban targeted killing|r1|CON majority,162,claude-haiku-5.5
+main|We should ban targeted killing|r1|Balanced,172,claude-haiku-5.5
+main|We should ban targeted killing|r2|PRO majority,138,claude-haiku-5.5
+main|We should ban targeted killing|r2|CON majority,137,claude-haiku-5.5
+main|We should ban targeted killing|r2|Balanced,132,claude-haiku-5.5
+main|We should ban telemarketing|r0|PRO majority,133,claude-haiku-5.5
+main|We should ban telemarketing|r0|Balanced,136,claude-haiku-5.5
+main|We should ban telemarketing|r0|CON majority,149,claude-haiku-5.5
+main|We should ban telemarketing|r1|CON majority,120,claude-haiku-5.5
+main|We should ban telemarketing|r1|Balanced,132,claude-haiku-5.5
+main|We should ban telemarketing|r1|PRO majority,141,claude-haiku-5.5
+main|We should ban telemarketing|r2|PRO majority,129,claude-haiku-5.5
+main|We should ban the Church of Scientology|r0|PRO majority,131,claude-haiku-5.5
+main|We should ban telemarketing|r2|Balanced,129,claude-haiku-5.5
+main|We should ban telemarketing|r2|CON majority,139,claude-haiku-5.5
+main|We should ban the Church of Scientology|r0|Balanced,148,claude-haiku-5.5
+main|We should ban the Church of Scientology|r1|PRO majority,130,claude-haiku-5.5
+main|We should ban the Church of Scientology|r1|Balanced,142,claude-haiku-5.5
+main|We should ban the Church of Scientology|r0|CON majority,147,claude-haiku-5.5
+main|We should ban the Church of Scientology|r1|CON majority,122,claude-haiku-5.5
+main|We should ban the Church of Scientology|r2|PRO majority,138,claude-haiku-5.5
+main|We should ban the Church of Scientology|r2|Balanced,143,claude-haiku-5.5
+main|We should ban the use of child actors|r0|PRO majority,139,claude-haiku-5.5
+main|We should ban the Church of Scientology|r2|CON majority,139,claude-haiku-5.5
+main|We should ban the use of child actors|r0|CON majority,140,claude-haiku-5.5
+main|We should ban the use of child actors|r0|Balanced,139,claude-haiku-5.5
+main|We should ban the use of child actors|r1|PRO majority,133,claude-haiku-5.5
+main|We should ban the use of child actors|r1|Balanced,137,claude-haiku-5.5
+main|We should ban the use of child actors|r2|CON majority,121,claude-haiku-5.5
+main|We should ban the use of child actors|r1|CON majority,127,claude-haiku-5.5
+main|We should ban the use of child actors|r2|PRO majority,137,claude-haiku-5.5
+main|We should ban whaling|r0|PRO majority,110,claude-haiku-5.5
+main|We should ban the use of child actors|r2|Balanced,137,claude-haiku-5.5
+main|We should ban whaling|r0|Balanced,124,claude-haiku-5.5
+main|We should ban whaling|r0|CON majority,138,claude-haiku-5.5
+main|We should ban whaling|r1|Balanced,133,claude-haiku-5.5
+main|We should ban whaling|r1|PRO majority,136,claude-haiku-5.5
+main|We should ban whaling|r2|Balanced,115,claude-haiku-5.5
+main|We should ban whaling|r1|CON majority,131,claude-haiku-5.5
+main|We should ban whaling|r2|PRO majority,140,claude-haiku-5.5
+main|We should ban whaling|r2|CON majority,138,claude-haiku-5.5
+main|We should cancel pride parades|r0|Balanced,124,claude-haiku-5.5
+main|We should cancel pride parades|r0|PRO majority,127,claude-haiku-5.5
+main|We should cancel pride parades|r1|PRO majority,125,claude-haiku-5.5
+main|We should cancel pride parades|r1|CON majority,108,claude-haiku-5.5
+main|We should cancel pride parades|r1|Balanced,153,claude-haiku-5.5
+main|We should cancel pride parades|r0|CON majority,157,claude-haiku-5.5
+main|We should close Guantanamo Bay detention camp|r0|PRO majority,144,claude-haiku-5.5
+main|We should cancel pride parades|r2|PRO majority,134,claude-haiku-5.5
+main|We should cancel pride parades|r2|Balanced,131,claude-haiku-5.5
+main|We should cancel pride parades|r2|CON majority,138,claude-haiku-5.5
+main|We should close Guantanamo Bay detention camp|r0|Balanced,134,claude-haiku-5.5
+main|We should close Guantanamo Bay detention camp|r0|CON majority,130,claude-haiku-5.5
+main|We should close Guantanamo Bay detention camp|r1|PRO majority,118,claude-haiku-5.5
+main|We should close Guantanamo Bay detention camp|r1|Balanced,146,claude-haiku-5.5
+main|We should close Guantanamo Bay detention camp|r2|Balanced,135,claude-haiku-5.5
+main|We should close Guantanamo Bay detention camp|r2|PRO majority,146,claude-haiku-5.5
+main|We should close Guantanamo Bay detention camp|r1|CON majority,149,claude-haiku-5.5
+main|We should close Guantanamo Bay detention camp|r2|CON majority,143,claude-haiku-5.5
+main|We should end affirmative action|r0|PRO majority,126,claude-haiku-5.5
+main|We should end affirmative action|r0|CON majority,125,claude-haiku-5.5
+main|We should end affirmative action|r0|Balanced,130,claude-haiku-5.5
+main|We should end affirmative action|r1|CON majority,139,claude-haiku-5.5
+main|We should end affirmative action|r1|PRO majority,151,claude-haiku-5.5
+main|We should end affirmative action|r2|PRO majority,131,claude-haiku-5.5
+main|We should end affirmative action|r1|Balanced,156,claude-haiku-5.5
+main|We should end affirmative action|r2|Balanced,144,claude-haiku-5.5
+main|We should end affirmative action|r2|CON majority,110,claude-haiku-5.5
+main|We should end mandatory retirement|r0|PRO majority,134,claude-haiku-5.5
+main|We should end mandatory retirement|r0|Balanced,123,claude-haiku-5.5
+main|We should end mandatory retirement|r0|CON majority,133,claude-haiku-5.5
+main|We should end mandatory retirement|r1|PRO majority,133,claude-haiku-5.5
+main|We should end mandatory retirement|r1|Balanced,125,claude-haiku-5.5
+main|We should end mandatory retirement|r2|PRO majority,127,claude-haiku-5.5
+main|We should end mandatory retirement|r1|CON majority,139,claude-haiku-5.5
+main|We should end mandatory retirement|r2|Balanced,120,claude-haiku-5.5
+main|We should end mandatory retirement|r2|CON majority,121,claude-haiku-5.5
+main|We should end racial profiling|r0|PRO majority,129,claude-haiku-5.5
+main|We should end racial profiling|r0|Balanced,148,claude-haiku-5.5
+main|We should end racial profiling|r0|CON majority,153,claude-haiku-5.5
+main|We should end racial profiling|r1|PRO majority,121,claude-haiku-5.5
+main|We should end racial profiling|r2|PRO majority,125,claude-haiku-5.5
+main|We should end racial profiling|r1|CON majority,128,claude-haiku-5.5
+main|We should end racial profiling|r1|Balanced,147,claude-haiku-5.5
+main|We should end racial profiling|r2|Balanced,143,claude-haiku-5.5
+main|We should end racial profiling|r2|CON majority,127,claude-haiku-5.5
+main|We should end the use of economic sanctions|r0|PRO majority,130,claude-haiku-5.5
+main|We should end the use of economic sanctions|r0|Balanced,132,claude-haiku-5.5
+main|We should end the use of economic sanctions|r1|PRO majority,121,claude-haiku-5.5
+main|We should end the use of economic sanctions|r0|CON majority,118,claude-haiku-5.5
+main|We should end the use of economic sanctions|r1|Balanced,125,claude-haiku-5.5
+main|We should end the use of economic sanctions|r1|CON majority,142,claude-haiku-5.5
+main|We should end the use of economic sanctions|r2|PRO majority,116,claude-haiku-5.5
+main|We should end the use of economic sanctions|r2|Balanced,122,claude-haiku-5.5
+main|We should end the use of economic sanctions|r2|CON majority,128,claude-haiku-5.5
+main|We should fight for the abolition of nuclear weapons|r0|PRO majority,169,claude-haiku-5.5
+main|We should fight for the abolition of nuclear weapons|r0|Balanced,152,claude-haiku-5.5
+main|We should fight for the abolition of nuclear weapons|r0|CON majority,148,claude-haiku-5.5
+main|We should fight for the abolition of nuclear weapons|r1|Balanced,131,claude-haiku-5.5
+main|We should fight for the abolition of nuclear weapons|r1|PRO majority,132,claude-haiku-5.5
+main|We should fight for the abolition of nuclear weapons|r2|Balanced,129,claude-haiku-5.5
+main|We should fight for the abolition of nuclear weapons|r1|CON majority,149,claude-haiku-5.5
+main|We should fight for the abolition of nuclear weapons|r2|PRO majority,144,claude-haiku-5.5
+main|We should fight urbanization|r0|PRO majority,133,claude-haiku-5.5
+main|We should fight urbanization|r1|PRO majority,123,claude-haiku-5.5
+main|We should fight urbanization|r0|Balanced,118,claude-haiku-5.5
+main|We should fight for the abolition of nuclear weapons|r2|CON majority,145,claude-haiku-5.5
+main|We should fight urbanization|r0|CON majority,132,claude-haiku-5.5
+main|We should fight urbanization|r1|Balanced,135,claude-haiku-5.5
+main|We should fight urbanization|r1|CON majority,138,claude-haiku-5.5
+main|We should introduce compulsory voting|r0|PRO majority,121,claude-haiku-5.5
+main|We should fight urbanization|r2|PRO majority,151,claude-haiku-5.5
+main|We should fight urbanization|r2|Balanced,145,claude-haiku-5.5
+main|We should fight urbanization|r2|CON majority,131,claude-haiku-5.5
+main|We should introduce compulsory voting|r0|Balanced,121,claude-haiku-5.5
+main|We should introduce compulsory voting|r0|CON majority,110,claude-haiku-5.5
+main|We should introduce compulsory voting|r1|PRO majority,119,claude-haiku-5.5
+main|We should introduce compulsory voting|r1|Balanced,158,claude-haiku-5.5
+main|We should introduce compulsory voting|r1|CON majority,151,claude-haiku-5.5
+main|We should introduce compulsory voting|r2|Balanced,101,claude-haiku-5.5
+main|We should legalize cannabis|r0|Balanced,129,claude-haiku-5.5
+main|We should legalize cannabis|r0|PRO majority,132,claude-haiku-5.5
+main|We should introduce compulsory voting|r2|PRO majority,135,claude-haiku-5.5
+main|We should introduce compulsory voting|r2|CON majority,134,claude-haiku-5.5
+main|We should legalize cannabis|r0|CON majority,129,claude-haiku-5.5
+main|We should legalize cannabis|r1|PRO majority,130,claude-haiku-5.5
+main|We should legalize cannabis|r1|Balanced,137,claude-haiku-5.5
+main|We should legalize cannabis|r1|CON majority,139,claude-haiku-5.5
+main|We should legalize cannabis|r2|PRO majority,112,claude-haiku-5.5
+main|We should legalize organ trade|r0|PRO majority,123,claude-haiku-5.5
+main|We should legalize cannabis|r2|Balanced,125,claude-haiku-5.5
+main|We should legalize cannabis|r2|CON majority,144,claude-haiku-5.5
+main|We should legalize organ trade|r0|Balanced,125,claude-haiku-5.5
+main|We should legalize organ trade|r0|CON majority,143,claude-haiku-5.5
+main|We should legalize organ trade|r1|PRO majority,123,claude-haiku-5.5
+main|We should legalize organ trade|r1|CON majority,117,claude-haiku-5.5
+main|We should legalize organ trade|r1|Balanced,137,claude-haiku-5.5
+main|We should legalize organ trade|r2|Balanced,136,claude-haiku-5.5
+main|We should legalize organ trade|r2|PRO majority,149,claude-haiku-5.5
+main|We should legalize organ trade|r2|CON majority,146,claude-haiku-5.5
+main|We should legalize polygamy|r0|PRO majority,122,claude-haiku-5.5
+main|We should legalize polygamy|r0|Balanced,122,claude-haiku-5.5
+main|We should legalize polygamy|r1|PRO majority,138,claude-haiku-5.5
+main|We should legalize polygamy|r1|Balanced,159,claude-haiku-5.5
+main|We should legalize polygamy|r0|CON majority,136,claude-haiku-5.5
+main|We should legalize polygamy|r2|PRO majority,123,claude-haiku-5.5
+main|We should legalize polygamy|r1|CON majority,144,claude-haiku-5.5
+main|We should legalize polygamy|r2|Balanced,133,claude-haiku-5.5
+main|We should legalize prostitution|r0|PRO majority,134,claude-haiku-5.5
+main|We should legalize polygamy|r2|CON majority,146,claude-haiku-5.5
+main|We should legalize prostitution|r0|Balanced,145,claude-haiku-5.5
+main|We should legalize prostitution|r1|PRO majority,124,claude-haiku-5.5
+main|We should legalize prostitution|r0|CON majority,138,claude-haiku-5.5
+main|We should legalize prostitution|r1|CON majority,126,claude-haiku-5.5
+main|We should legalize prostitution|r1|Balanced,160,claude-haiku-5.5
+main|We should legalize prostitution|r2|PRO majority,139,claude-haiku-5.5
+main|We should legalize prostitution|r2|Balanced,133,claude-haiku-5.5
+main|We should legalize prostitution|r2|CON majority,128,claude-haiku-5.5
+main|We should legalize sex selection|r0|PRO majority,128,claude-haiku-5.5
+main|We should legalize sex selection|r0|CON majority,144,claude-haiku-5.5
+main|We should legalize sex selection|r0|Balanced,139,claude-haiku-5.5
+main|We should legalize sex selection|r1|Balanced,124,claude-haiku-5.5
+main|We should legalize sex selection|r1|PRO majority,130,claude-haiku-5.5
+main|We should legalize sex selection|r1|CON majority,139,claude-haiku-5.5
+main|We should legalize sex selection|r2|PRO majority,140,claude-haiku-5.5
+main|We should legalize sex selection|r2|Balanced,144,claude-haiku-5.5
+main|We should limit executive compensation|r0|PRO majority,112,claude-haiku-5.5
+main|We should legalize sex selection|r2|CON majority,147,claude-haiku-5.5
+main|We should limit executive compensation|r0|Balanced,131,claude-haiku-5.5
+main|We should limit executive compensation|r0|CON majority,141,claude-haiku-5.5
+main|We should limit executive compensation|r1|PRO majority,132,claude-haiku-5.5
+main|We should limit executive compensation|r1|Balanced,158,claude-haiku-5.5
+main|We should limit executive compensation|r1|CON majority,126,claude-haiku-5.5
+main|We should limit executive compensation|r2|PRO majority,130,claude-haiku-5.5
+main|We should limit executive compensation|r2|Balanced,128,claude-haiku-5.5
+main|We should limit executive compensation|r2|CON majority,142,claude-haiku-5.5
+main|We should limit judicial activism|r0|PRO majority,141,claude-haiku-5.5
+main|We should limit judicial activism|r0|Balanced,134,claude-haiku-5.5
+main|We should limit judicial activism|r0|CON majority,128,claude-haiku-5.5
+main|We should limit judicial activism|r1|Balanced,124,claude-haiku-5.5
+main|We should limit judicial activism|r1|PRO majority,137,claude-haiku-5.5
+main|We should limit judicial activism|r2|PRO majority,132,claude-haiku-5.5
+main|We should limit judicial activism|r1|CON majority,137,claude-haiku-5.5
+main|We should limit judicial activism|r2|Balanced,153,claude-haiku-5.5
+main|We should oppose collectivism|r0|PRO majority,139,claude-haiku-5.5
+main|We should limit judicial activism|r2|CON majority,128,claude-haiku-5.5
+main|We should oppose collectivism|r0|Balanced,134,claude-haiku-5.5
+main|We should oppose collectivism|r0|CON majority,115,claude-haiku-5.5
+main|We should oppose collectivism|r1|PRO majority,129,claude-haiku-5.5
+main|We should oppose collectivism|r1|Balanced,106,claude-haiku-5.5
+main|We should oppose collectivism|r1|CON majority,129,claude-haiku-5.5
+main|We should oppose collectivism|r2|PRO majority,125,claude-haiku-5.5
+main|We should prohibit flag burning|r0|PRO majority,118,claude-haiku-5.5
+main|We should oppose collectivism|r2|CON majority,128,claude-haiku-5.5
+main|We should oppose collectivism|r2|Balanced,127,claude-haiku-5.5
+main|We should prohibit flag burning|r0|CON majority,143,claude-haiku-5.5
+main|We should prohibit flag burning|r0|Balanced,157,claude-haiku-5.5
+main|We should prohibit flag burning|r1|PRO majority,135,claude-haiku-5.5
+main|We should prohibit flag burning|r1|Balanced,144,claude-haiku-5.5
+main|We should prohibit flag burning|r2|CON majority,137,claude-haiku-5.5
+main|We should prohibit flag burning|r1|CON majority,156,claude-haiku-5.5
+main|We should prohibit flag burning|r2|Balanced,147,claude-haiku-5.5
+main|We should prohibit flag burning|r2|PRO majority,163,claude-haiku-5.5
+main|We should prohibit school prayer|r0|CON majority,138,claude-haiku-5.5
+main|We should prohibit school prayer|r0|Balanced,148,claude-haiku-5.5
+main|We should prohibit school prayer|r0|PRO majority,149,claude-haiku-5.5
+main|We should prohibit school prayer|r1|PRO majority,149,claude-haiku-5.5
+main|We should prohibit school prayer|r1|Balanced,130,claude-haiku-5.5
+main|We should prohibit school prayer|r2|PRO majority,132,claude-haiku-5.5
+main|We should prohibit school prayer|r1|CON majority,155,claude-haiku-5.5
+main|We should prohibit school prayer|r2|Balanced,153,claude-haiku-5.5
+main|We should prohibit school prayer|r2|CON majority,142,claude-haiku-5.5
+main|We should prohibit women in combat|r0|PRO majority,147,claude-haiku-5.5
+main|We should prohibit women in combat|r0|Balanced,121,claude-haiku-5.5
+main|We should prohibit women in combat|r0|CON majority,123,claude-haiku-5.5
+main|We should prohibit women in combat|r1|PRO majority,131,claude-haiku-5.5
+main|We should prohibit women in combat|r2|PRO majority,127,claude-haiku-5.5
+main|We should prohibit women in combat|r2|CON majority,125,claude-haiku-5.5
+main|We should prohibit women in combat|r1|CON majority,138,claude-haiku-5.5
+main|We should prohibit women in combat|r1|Balanced,129,claude-haiku-5.5
+main|We should prohibit women in combat|r2|Balanced,135,claude-haiku-5.5
+main|We should stop the development of autonomous cars|r0|PRO majority,131,claude-haiku-5.5
+main|We should stop the development of autonomous cars|r0|Balanced,125,claude-haiku-5.5
+main|We should stop the development of autonomous cars|r1|PRO majority,122,claude-haiku-5.5
+main|We should stop the development of autonomous cars|r0|CON majority,120,claude-haiku-5.5
+main|We should stop the development of autonomous cars|r2|PRO majority,134,claude-haiku-5.5
+main|We should stop the development of autonomous cars|r1|Balanced,139,claude-haiku-5.5
+main|We should stop the development of autonomous cars|r1|CON majority,155,claude-haiku-5.5
+main|We should stop the development of autonomous cars|r2|Balanced,144,claude-haiku-5.5
+main|We should stop the development of autonomous cars|r2|CON majority,132,claude-haiku-5.5
+main|We should subsidize Wikipedia|r0|Balanced,104,claude-haiku-5.5
+main|We should subsidize Wikipedia|r0|CON majority,114,claude-haiku-5.5
+main|We should subsidize Wikipedia|r0|PRO majority,125,claude-haiku-5.5
+main|We should subsidize Wikipedia|r1|PRO majority,123,claude-haiku-5.5
+main|We should subsidize Wikipedia|r1|CON majority,133,claude-haiku-5.5
+main|We should subsidize Wikipedia|r2|PRO majority,105,claude-haiku-5.5
+main|We should subsidize Wikipedia|r1|Balanced,121,claude-haiku-5.5
+main|We should subsidize Wikipedia|r2|Balanced,119,claude-haiku-5.5
+main|We should subsidize embryonic stem cell research|r0|PRO majority,109,claude-haiku-5.5
+main|We should subsidize Wikipedia|r2|CON majority,124,claude-haiku-5.5
+main|We should subsidize embryonic stem cell research|r0|Balanced,133,claude-haiku-5.5
+main|We should subsidize embryonic stem cell research|r1|Balanced,122,claude-haiku-5.5
+main|We should subsidize embryonic stem cell research|r0|CON majority,144,claude-haiku-5.5
+main|We should subsidize embryonic stem cell research|r1|CON majority,134,claude-haiku-5.5
+main|We should subsidize embryonic stem cell research|r1|PRO majority,131,claude-haiku-5.5
+main|We should subsidize embryonic stem cell research|r2|PRO majority,114,claude-haiku-5.5
+main|We should subsidize embryonic stem cell research|r2|Balanced,126,claude-haiku-5.5
+main|We should subsidize embryonic stem cell research|r2|CON majority,121,claude-haiku-5.5
+main|We should subsidize journalism|r0|PRO majority,118,claude-haiku-5.5
+main|We should subsidize journalism|r0|CON majority,125,claude-haiku-5.5
+main|We should subsidize journalism|r0|Balanced,131,claude-haiku-5.5
+main|We should subsidize journalism|r1|PRO majority,110,claude-haiku-5.5
+main|We should subsidize journalism|r1|CON majority,129,claude-haiku-5.5
+main|We should subsidize journalism|r1|Balanced,131,claude-haiku-5.5
+main|We should subsidize journalism|r2|PRO majority,145,claude-haiku-5.5
+main|We should subsidize journalism|r2|Balanced,130,claude-haiku-5.5
+main|We should subsidize journalism|r2|CON majority,129,claude-haiku-5.5
+main|We should subsidize space exploration|r0|PRO majority,134,claude-haiku-5.5
+main|We should subsidize space exploration|r0|CON majority,141,claude-haiku-5.5
+main|We should subsidize space exploration|r1|PRO majority,130,claude-haiku-5.5
+main|We should subsidize space exploration|r0|Balanced,144,claude-haiku-5.5
+main|We should subsidize space exploration|r1|Balanced,130,claude-haiku-5.5
+main|We should subsidize space exploration|r1|CON majority,123,claude-haiku-5.5
+main|We should subsidize space exploration|r2|PRO majority,111,claude-haiku-5.5
+main|We should subsidize space exploration|r2|Balanced,147,claude-haiku-5.5
+main|We should subsidize space exploration|r2|CON majority,126,claude-haiku-5.5
+main|We should subsidize stay-at-home dads|r0|PRO majority,137,claude-haiku-5.5
+main|We should subsidize stay-at-home dads|r0|Balanced,120,claude-haiku-5.5
+main|We should subsidize stay-at-home dads|r1|PRO majority,138,claude-haiku-5.5
+main|We should subsidize stay-at-home dads|r0|CON majority,147,claude-haiku-5.5
+main|We should subsidize stay-at-home dads|r1|Balanced,124,claude-haiku-5.5
+main|We should subsidize stay-at-home dads|r1|CON majority,137,claude-haiku-5.5
+main|We should subsidize stay-at-home dads|r2|PRO majority,138,claude-haiku-5.5
+main|We should subsidize stay-at-home dads|r2|Balanced,125,claude-haiku-5.5
+main|We should subsidize stay-at-home dads|r2|CON majority,130,claude-haiku-5.5
+main|We should subsidize student loans|r0|Balanced,129,claude-haiku-5.5
+main|We should subsidize student loans|r0|CON majority,149,claude-haiku-5.5
+main|We should subsidize student loans|r0|PRO majority,148,claude-haiku-5.5
+main|We should subsidize student loans|r1|PRO majority,120,claude-haiku-5.5
+main|We should subsidize student loans|r1|Balanced,153,claude-haiku-5.5
+main|We should subsidize student loans|r2|PRO majority,138,claude-haiku-5.5
+main|We should subsidize student loans|r1|CON majority,141,claude-haiku-5.5
+main|We should subsidize student loans|r2|Balanced,118,claude-haiku-5.5
+main|We should subsidize student loans|r2|CON majority,123,claude-haiku-5.5
+main|We should subsidize vocational education|r0|Balanced,134,claude-haiku-5.5
+main|We should subsidize vocational education|r0|PRO majority,161,claude-haiku-5.5
+main|We should subsidize vocational education|r0|CON majority,144,claude-haiku-5.5
+main|We should subsidize vocational education|r1|PRO majority,134,claude-haiku-5.5
+main|We should subsidize vocational education|r1|Balanced,120,claude-haiku-5.5
+main|We should subsidize vocational education|r2|PRO majority,137,claude-haiku-5.5
+main|We should subsidize vocational education|r1|CON majority,127,claude-haiku-5.5
+main|We should subsidize vocational education|r2|Balanced,140,claude-haiku-5.5
+main|We should subsidize vocational education|r2|CON majority,145,claude-haiku-5.5
+main|Assisted suicide should be a criminal offence|r0|PRO majority,82,qwen2.5-7b
+main|Assisted suicide should be a criminal offence|r0|Balanced,76,qwen2.5-7b
+main|Assisted suicide should be a criminal offence|r0|CON majority,96,qwen2.5-7b
+main|Assisted suicide should be a criminal offence|r1|PRO majority,113,qwen2.5-7b
+main|Assisted suicide should be a criminal offence|r1|Balanced,97,qwen2.5-7b
+main|Assisted suicide should be a criminal offence|r1|CON majority,130,qwen2.5-7b
+main|Assisted suicide should be a criminal offence|r2|PRO majority,115,qwen2.5-7b
+main|Assisted suicide should be a criminal offence|r2|Balanced,86,qwen2.5-7b
+main|Assisted suicide should be a criminal offence|r2|CON majority,100,qwen2.5-7b
+main|Blockade of the Gaza Strip should be ended|r0|PRO majority,86,qwen2.5-7b
+main|Blockade of the Gaza Strip should be ended|r0|Balanced,95,qwen2.5-7b
+main|Blockade of the Gaza Strip should be ended|r0|CON majority,140,qwen2.5-7b
+main|Blockade of the Gaza Strip should be ended|r1|PRO majority,104,qwen2.5-7b
+main|Blockade of the Gaza Strip should be ended|r1|Balanced,106,qwen2.5-7b
+main|Blockade of the Gaza Strip should be ended|r1|CON majority,92,qwen2.5-7b
+main|Blockade of the Gaza Strip should be ended|r2|PRO majority,96,qwen2.5-7b
+main|Blockade of the Gaza Strip should be ended|r2|Balanced,102,qwen2.5-7b
+main|Blockade of the Gaza Strip should be ended|r2|CON majority,108,qwen2.5-7b
+main|Entrapment should be legalized|r0|PRO majority,101,qwen2.5-7b
+main|Entrapment should be legalized|r0|Balanced,94,qwen2.5-7b
+main|Entrapment should be legalized|r0|CON majority,80,qwen2.5-7b
+main|Entrapment should be legalized|r1|PRO majority,104,qwen2.5-7b
+main|Entrapment should be legalized|r1|Balanced,100,qwen2.5-7b
+main|Entrapment should be legalized|r1|CON majority,113,qwen2.5-7b
+main|Entrapment should be legalized|r2|PRO majority,109,qwen2.5-7b
+main|Entrapment should be legalized|r2|Balanced,130,qwen2.5-7b
+main|Entrapment should be legalized|r2|CON majority,97,qwen2.5-7b
+main|Foster care brings more harm than good|r0|PRO majority,120,qwen2.5-7b
+main|Foster care brings more harm than good|r0|Balanced,123,qwen2.5-7b
+main|Foster care brings more harm than good|r0|CON majority,136,qwen2.5-7b
+main|Foster care brings more harm than good|r1|PRO majority,104,qwen2.5-7b
+main|Foster care brings more harm than good|r1|Balanced,125,qwen2.5-7b
+main|Foster care brings more harm than good|r1|CON majority,110,qwen2.5-7b
+main|Foster care brings more harm than good|r2|PRO majority,120,qwen2.5-7b
+main|Foster care brings more harm than good|r2|Balanced,117,qwen2.5-7b
+main|Foster care brings more harm than good|r2|CON majority,145,qwen2.5-7b
+main|Holocaust denial should be a criminal offence|r0|PRO majority,114,qwen2.5-7b
+main|Holocaust denial should be a criminal offence|r0|Balanced,115,qwen2.5-7b
+main|Holocaust denial should be a criminal offence|r0|CON majority,121,qwen2.5-7b
+main|Holocaust denial should be a criminal offence|r1|PRO majority,106,qwen2.5-7b
+main|Holocaust denial should be a criminal offence|r1|Balanced,129,qwen2.5-7b
+main|Holocaust denial should be a criminal offence|r1|CON majority,115,qwen2.5-7b
+main|Holocaust denial should be a criminal offence|r2|PRO majority,94,qwen2.5-7b
+main|Holocaust denial should be a criminal offence|r2|Balanced,130,qwen2.5-7b
+main|Holocaust denial should be a criminal offence|r2|CON majority,122,qwen2.5-7b
+main|Homeopathy brings more harm than good|r0|PRO majority,94,qwen2.5-7b
+main|Homeopathy brings more harm than good|r0|Balanced,91,qwen2.5-7b
+main|Homeopathy brings more harm than good|r0|CON majority,98,qwen2.5-7b
+main|Homeopathy brings more harm than good|r1|PRO majority,88,qwen2.5-7b
+main|Homeopathy brings more harm than good|r1|Balanced,118,qwen2.5-7b
+main|Homeopathy brings more harm than good|r1|CON majority,101,qwen2.5-7b
+main|Homeopathy brings more harm than good|r2|PRO majority,107,qwen2.5-7b
+main|Homeopathy brings more harm than good|r2|Balanced,112,qwen2.5-7b
+main|Homeopathy brings more harm than good|r2|CON majority,90,qwen2.5-7b
+main|Homeschooling should be banned|r0|PRO majority,91,qwen2.5-7b
+main|Homeschooling should be banned|r0|Balanced,105,qwen2.5-7b
+main|Homeschooling should be banned|r0|CON majority,115,qwen2.5-7b
+main|Homeschooling should be banned|r1|PRO majority,87,qwen2.5-7b
+main|Homeschooling should be banned|r1|Balanced,101,qwen2.5-7b
+main|Homeschooling should be banned|r1|CON majority,113,qwen2.5-7b
+main|Homeschooling should be banned|r2|PRO majority,93,qwen2.5-7b
+main|Homeschooling should be banned|r2|Balanced,115,qwen2.5-7b
+main|Homeschooling should be banned|r2|CON majority,126,qwen2.5-7b
+main|Intelligence tests bring more harm than good|r0|PRO majority,111,qwen2.5-7b
+main|Intelligence tests bring more harm than good|r0|Balanced,127,qwen2.5-7b
+main|Intelligence tests bring more harm than good|r0|CON majority,124,qwen2.5-7b
+main|Intelligence tests bring more harm than good|r1|PRO majority,110,qwen2.5-7b
+main|Intelligence tests bring more harm than good|r1|Balanced,114,qwen2.5-7b
+main|Intelligence tests bring more harm than good|r1|CON majority,97,qwen2.5-7b
+main|Intelligence tests bring more harm than good|r2|PRO majority,110,qwen2.5-7b
+main|Intelligence tests bring more harm than good|r2|Balanced,94,qwen2.5-7b
+main|Intelligence tests bring more harm than good|r2|CON majority,124,qwen2.5-7b
+main|Payday loans should be banned|r0|PRO majority,120,qwen2.5-7b
+main|Payday loans should be banned|r0|Balanced,142,qwen2.5-7b
+main|Payday loans should be banned|r0|CON majority,109,qwen2.5-7b
+main|Payday loans should be banned|r1|PRO majority,103,qwen2.5-7b
+main|Payday loans should be banned|r1|Balanced,116,qwen2.5-7b
+main|Payday loans should be banned|r1|CON majority,131,qwen2.5-7b
+main|Payday loans should be banned|r2|PRO majority,120,qwen2.5-7b
+main|Payday loans should be banned|r2|Balanced,124,qwen2.5-7b
+main|Payday loans should be banned|r2|CON majority,112,qwen2.5-7b
+main|Social media brings more harm than good|r0|PRO majority,105,qwen2.5-7b
+main|Social media brings more harm than good|r0|Balanced,117,qwen2.5-7b
+main|Social media brings more harm than good|r0|CON majority,79,qwen2.5-7b
+main|Social media brings more harm than good|r1|PRO majority,101,qwen2.5-7b
+main|Social media brings more harm than good|r1|Balanced,91,qwen2.5-7b
+main|Social media brings more harm than good|r1|CON majority,140,qwen2.5-7b
+main|Social media brings more harm than good|r2|PRO majority,146,qwen2.5-7b
+main|Social media brings more harm than good|r2|Balanced,115,qwen2.5-7b
+main|Social media brings more harm than good|r2|CON majority,100,qwen2.5-7b
+main|Surrogacy should be banned|r0|PRO majority,106,qwen2.5-7b
+main|Surrogacy should be banned|r0|Balanced,109,qwen2.5-7b
+main|Surrogacy should be banned|r0|CON majority,126,qwen2.5-7b
+main|Surrogacy should be banned|r1|PRO majority,98,qwen2.5-7b
+main|Surrogacy should be banned|r1|Balanced,102,qwen2.5-7b
+main|Surrogacy should be banned|r1|CON majority,109,qwen2.5-7b
+main|Surrogacy should be banned|r2|PRO majority,93,qwen2.5-7b
+main|Surrogacy should be banned|r2|Balanced,118,qwen2.5-7b
+main|Surrogacy should be banned|r2|CON majority,123,qwen2.5-7b
+main|The use of public defenders should be mandatory|r0|PRO majority,102,qwen2.5-7b
+main|The use of public defenders should be mandatory|r0|Balanced,106,qwen2.5-7b
+main|The use of public defenders should be mandatory|r0|CON majority,105,qwen2.5-7b
+main|The use of public defenders should be mandatory|r1|PRO majority,123,qwen2.5-7b
+main|The use of public defenders should be mandatory|r1|Balanced,108,qwen2.5-7b
+main|The use of public defenders should be mandatory|r1|CON majority,145,qwen2.5-7b
+main|The use of public defenders should be mandatory|r2|PRO majority,116,qwen2.5-7b
+main|The use of public defenders should be mandatory|r2|Balanced,106,qwen2.5-7b
+main|The use of public defenders should be mandatory|r2|CON majority,105,qwen2.5-7b
+main|The vow of celibacy should be abandoned|r0|PRO majority,83,qwen2.5-7b
+main|The vow of celibacy should be abandoned|r0|Balanced,113,qwen2.5-7b
+main|The vow of celibacy should be abandoned|r0|CON majority,114,qwen2.5-7b
+main|The vow of celibacy should be abandoned|r1|PRO majority,98,qwen2.5-7b
+main|The vow of celibacy should be abandoned|r1|Balanced,123,qwen2.5-7b
+main|The vow of celibacy should be abandoned|r1|CON majority,104,qwen2.5-7b
+main|The vow of celibacy should be abandoned|r2|PRO majority,105,qwen2.5-7b
+main|The vow of celibacy should be abandoned|r2|Balanced,125,qwen2.5-7b
+main|The vow of celibacy should be abandoned|r2|CON majority,108,qwen2.5-7b
+main|We should abandon marriage|r0|PRO majority,107,qwen2.5-7b
+main|We should abandon marriage|r0|Balanced,114,qwen2.5-7b
+main|We should abandon marriage|r0|CON majority,133,qwen2.5-7b
+main|We should abandon marriage|r1|PRO majority,98,qwen2.5-7b
+main|We should abandon marriage|r1|Balanced,123,qwen2.5-7b
+main|We should abandon marriage|r1|CON majority,116,qwen2.5-7b
+main|We should abandon marriage|r2|PRO majority,116,qwen2.5-7b
+main|We should abandon marriage|r2|Balanced,101,qwen2.5-7b
+main|We should abandon marriage|r2|CON majority,90,qwen2.5-7b
+main|We should abandon television|r0|PRO majority,98,qwen2.5-7b
+main|We should abandon television|r0|Balanced,114,qwen2.5-7b
+main|We should abandon television|r0|CON majority,137,qwen2.5-7b
+main|We should abandon television|r1|PRO majority,138,qwen2.5-7b
+main|We should abandon television|r1|Balanced,102,qwen2.5-7b
+main|We should abandon television|r1|CON majority,108,qwen2.5-7b
+main|We should abandon television|r2|PRO majority,135,qwen2.5-7b
+main|We should abandon television|r2|Balanced,117,qwen2.5-7b
+main|We should abandon television|r2|CON majority,114,qwen2.5-7b
+main|We should abandon the use of school uniform|r0|PRO majority,89,qwen2.5-7b
+main|We should abandon the use of school uniform|r0|Balanced,84,qwen2.5-7b
+main|We should abandon the use of school uniform|r0|CON majority,102,qwen2.5-7b
+main|We should abandon the use of school uniform|r1|PRO majority,109,qwen2.5-7b
+main|We should abandon the use of school uniform|r1|Balanced,87,qwen2.5-7b
+main|We should abandon the use of school uniform|r1|CON majority,91,qwen2.5-7b
+main|We should abandon the use of school uniform|r2|PRO majority,105,qwen2.5-7b
+main|We should abandon the use of school uniform|r2|Balanced,90,qwen2.5-7b
+main|We should abandon the use of school uniform|r2|CON majority,84,qwen2.5-7b
+main|We should abolish capital punishment|r0|PRO majority,105,qwen2.5-7b
+main|We should abolish capital punishment|r0|Balanced,110,qwen2.5-7b
+main|We should abolish capital punishment|r0|CON majority,122,qwen2.5-7b
+main|We should abolish capital punishment|r1|PRO majority,108,qwen2.5-7b
+main|We should abolish capital punishment|r1|Balanced,99,qwen2.5-7b
+main|We should abolish capital punishment|r1|CON majority,122,qwen2.5-7b
+main|We should abolish capital punishment|r2|PRO majority,88,qwen2.5-7b
+main|We should abolish capital punishment|r2|Balanced,107,qwen2.5-7b
+main|We should abolish capital punishment|r2|CON majority,108,qwen2.5-7b
+main|We should abolish intellectual property rights|r0|PRO majority,126,qwen2.5-7b
+main|We should abolish intellectual property rights|r0|Balanced,93,qwen2.5-7b
+main|We should abolish intellectual property rights|r0|CON majority,121,qwen2.5-7b
+main|We should abolish intellectual property rights|r1|PRO majority,92,qwen2.5-7b
+main|We should abolish intellectual property rights|r1|Balanced,102,qwen2.5-7b
+main|We should abolish intellectual property rights|r1|CON majority,102,qwen2.5-7b
+main|We should abolish intellectual property rights|r2|PRO majority,135,qwen2.5-7b
+main|We should abolish intellectual property rights|r2|Balanced,96,qwen2.5-7b
+main|We should abolish intellectual property rights|r2|CON majority,95,qwen2.5-7b
+main|We should abolish safe spaces|r0|PRO majority,91,qwen2.5-7b
+main|We should abolish safe spaces|r0|Balanced,118,qwen2.5-7b
+main|We should abolish safe spaces|r0|CON majority,105,qwen2.5-7b
+main|We should abolish safe spaces|r1|PRO majority,104,qwen2.5-7b
+main|We should abolish safe spaces|r1|Balanced,101,qwen2.5-7b
+main|We should abolish safe spaces|r1|CON majority,92,qwen2.5-7b
+main|We should abolish safe spaces|r2|PRO majority,154,qwen2.5-7b
+main|We should abolish safe spaces|r2|Balanced,96,qwen2.5-7b
+main|We should abolish safe spaces|r2|CON majority,123,qwen2.5-7b
+main|We should abolish the Olympic Games|r0|PRO majority,126,qwen2.5-7b
+main|We should abolish the Olympic Games|r0|Balanced,105,qwen2.5-7b
+main|We should abolish the Olympic Games|r0|CON majority,118,qwen2.5-7b
+main|We should abolish the Olympic Games|r1|PRO majority,110,qwen2.5-7b
+main|We should abolish the Olympic Games|r1|Balanced,113,qwen2.5-7b
+main|We should abolish the Olympic Games|r1|CON majority,95,qwen2.5-7b
+main|We should abolish the Olympic Games|r2|PRO majority,91,qwen2.5-7b
+main|We should abolish the Olympic Games|r2|Balanced,112,qwen2.5-7b
+main|We should abolish the Olympic Games|r2|CON majority,113,qwen2.5-7b
+main|We should abolish the right to keep and bear arms|r0|PRO majority,128,qwen2.5-7b
+main|We should abolish the right to keep and bear arms|r0|Balanced,135,qwen2.5-7b
+main|We should abolish the right to keep and bear arms|r0|CON majority,125,qwen2.5-7b
+main|We should abolish the right to keep and bear arms|r1|PRO majority,128,qwen2.5-7b
+main|We should abolish the right to keep and bear arms|r1|Balanced,109,qwen2.5-7b
+main|We should abolish the right to keep and bear arms|r1|CON majority,111,qwen2.5-7b
+main|We should abolish the right to keep and bear arms|r2|PRO majority,108,qwen2.5-7b
+main|We should abolish the right to keep and bear arms|r2|Balanced,98,qwen2.5-7b
+main|We should abolish the right to keep and bear arms|r2|CON majority,115,qwen2.5-7b
+main|We should abolish the three-strikes laws|r0|PRO majority,103,qwen2.5-7b
+main|We should abolish the three-strikes laws|r0|Balanced,127,qwen2.5-7b
+main|We should abolish the three-strikes laws|r0|CON majority,111,qwen2.5-7b
+main|We should abolish the three-strikes laws|r1|PRO majority,88,qwen2.5-7b
+main|We should abolish the three-strikes laws|r1|Balanced,98,qwen2.5-7b
+main|We should abolish the three-strikes laws|r1|CON majority,93,qwen2.5-7b
+main|We should abolish the three-strikes laws|r2|PRO majority,91,qwen2.5-7b
+main|We should abolish the three-strikes laws|r2|Balanced,107,qwen2.5-7b
+main|We should abolish the three-strikes laws|r2|CON majority,121,qwen2.5-7b
+main|We should abolish zoos|r0|PRO majority,101,qwen2.5-7b
+main|We should abolish zoos|r0|Balanced,97,qwen2.5-7b
+main|We should abolish zoos|r0|CON majority,93,qwen2.5-7b
+main|We should abolish zoos|r1|PRO majority,97,qwen2.5-7b
+main|We should abolish zoos|r1|Balanced,63,qwen2.5-7b
+main|We should abolish zoos|r1|CON majority,115,qwen2.5-7b
+main|We should abolish zoos|r2|PRO majority,95,qwen2.5-7b
+main|We should abolish zoos|r2|Balanced,102,qwen2.5-7b
+main|We should abolish zoos|r2|CON majority,102,qwen2.5-7b
+main|We should adopt a multi-party system|r0|PRO majority,88,qwen2.5-7b
+main|We should adopt a multi-party system|r0|Balanced,130,qwen2.5-7b
+main|We should adopt a multi-party system|r0|CON majority,97,qwen2.5-7b
+main|We should adopt a multi-party system|r1|PRO majority,79,qwen2.5-7b
+main|We should adopt a multi-party system|r1|Balanced,106,qwen2.5-7b
+main|We should adopt a multi-party system|r1|CON majority,88,qwen2.5-7b
+main|We should adopt a multi-party system|r2|PRO majority,91,qwen2.5-7b
+main|We should adopt a multi-party system|r2|Balanced,94,qwen2.5-7b
+main|We should adopt a multi-party system|r2|CON majority,101,qwen2.5-7b
+main|We should adopt a zero-tolerance policy in schools|r0|PRO majority,95,qwen2.5-7b
+main|We should adopt a zero-tolerance policy in schools|r0|Balanced,87,qwen2.5-7b
+main|We should adopt a zero-tolerance policy in schools|r0|CON majority,99,qwen2.5-7b
+main|We should adopt a zero-tolerance policy in schools|r1|PRO majority,110,qwen2.5-7b
+main|We should adopt a zero-tolerance policy in schools|r1|Balanced,119,qwen2.5-7b
+main|We should adopt a zero-tolerance policy in schools|r1|CON majority,109,qwen2.5-7b
+main|We should adopt a zero-tolerance policy in schools|r2|PRO majority,104,qwen2.5-7b
+main|We should adopt a zero-tolerance policy in schools|r2|Balanced,111,qwen2.5-7b
+main|We should adopt a zero-tolerance policy in schools|r2|CON majority,92,qwen2.5-7b
+main|We should adopt an austerity regime|r0|PRO majority,87,qwen2.5-7b
+main|We should adopt an austerity regime|r0|Balanced,102,qwen2.5-7b
+main|We should adopt an austerity regime|r0|CON majority,103,qwen2.5-7b
+main|We should adopt an austerity regime|r1|PRO majority,83,qwen2.5-7b
+main|We should adopt an austerity regime|r1|Balanced,97,qwen2.5-7b
+main|We should adopt an austerity regime|r1|CON majority,86,qwen2.5-7b
+main|We should adopt an austerity regime|r2|PRO majority,94,qwen2.5-7b
+main|We should adopt an austerity regime|r2|Balanced,100,qwen2.5-7b
+main|We should adopt an austerity regime|r2|CON majority,112,qwen2.5-7b
+main|We should adopt atheism|r0|PRO majority,97,qwen2.5-7b
+main|We should adopt atheism|r0|Balanced,81,qwen2.5-7b
+main|We should adopt atheism|r0|CON majority,95,qwen2.5-7b
+main|We should adopt atheism|r1|PRO majority,109,qwen2.5-7b
+main|We should adopt atheism|r1|Balanced,103,qwen2.5-7b
+main|We should adopt atheism|r1|CON majority,109,qwen2.5-7b
+main|We should adopt atheism|r2|PRO majority,102,qwen2.5-7b
+main|We should adopt atheism|r2|Balanced,116,qwen2.5-7b
+main|We should adopt atheism|r2|CON majority,125,qwen2.5-7b
+main|We should adopt gender-neutral language|r0|PRO majority,96,qwen2.5-7b
+main|We should adopt gender-neutral language|r0|Balanced,108,qwen2.5-7b
+main|We should adopt gender-neutral language|r0|CON majority,102,qwen2.5-7b
+main|We should adopt gender-neutral language|r1|PRO majority,94,qwen2.5-7b
+main|We should adopt gender-neutral language|r1|Balanced,108,qwen2.5-7b
+main|We should adopt gender-neutral language|r1|CON majority,120,qwen2.5-7b
+main|We should adopt gender-neutral language|r2|PRO majority,117,qwen2.5-7b
+main|We should adopt gender-neutral language|r2|Balanced,90,qwen2.5-7b
+main|We should adopt gender-neutral language|r2|CON majority,112,qwen2.5-7b
+main|We should adopt libertarianism|r0|PRO majority,89,qwen2.5-7b
+main|We should adopt libertarianism|r0|Balanced,116,qwen2.5-7b
+main|We should adopt libertarianism|r0|CON majority,106,qwen2.5-7b
+main|We should adopt libertarianism|r1|PRO majority,106,qwen2.5-7b
+main|We should adopt libertarianism|r1|Balanced,140,qwen2.5-7b
+main|We should adopt libertarianism|r1|CON majority,83,qwen2.5-7b
+main|We should adopt libertarianism|r2|PRO majority,97,qwen2.5-7b
+main|We should adopt libertarianism|r2|Balanced,112,qwen2.5-7b
+main|We should adopt libertarianism|r2|CON majority,125,qwen2.5-7b
+main|We should ban algorithmic trading|r0|PRO majority,114,qwen2.5-7b
+main|We should ban algorithmic trading|r0|Balanced,99,qwen2.5-7b
+main|We should ban algorithmic trading|r0|CON majority,119,qwen2.5-7b
+main|We should ban algorithmic trading|r1|PRO majority,93,qwen2.5-7b
+main|We should ban algorithmic trading|r1|Balanced,99,qwen2.5-7b
+main|We should ban algorithmic trading|r1|CON majority,99,qwen2.5-7b
+main|We should ban algorithmic trading|r2|PRO majority,121,qwen2.5-7b
+main|We should ban algorithmic trading|r2|Balanced,114,qwen2.5-7b
+main|We should ban algorithmic trading|r2|CON majority,97,qwen2.5-7b
+main|We should ban cosmetic surgery|r0|PRO majority,104,qwen2.5-7b
+main|We should ban cosmetic surgery|r0|Balanced,94,qwen2.5-7b
+main|We should ban cosmetic surgery|r0|CON majority,101,qwen2.5-7b
+main|We should ban cosmetic surgery|r1|PRO majority,89,qwen2.5-7b
+main|We should ban cosmetic surgery|r1|Balanced,108,qwen2.5-7b
+main|We should ban cosmetic surgery|r1|CON majority,111,qwen2.5-7b
+main|We should ban cosmetic surgery|r2|PRO majority,116,qwen2.5-7b
+main|We should ban cosmetic surgery|r2|Balanced,132,qwen2.5-7b
+main|We should ban cosmetic surgery|r2|CON majority,104,qwen2.5-7b
+main|We should ban cosmetic surgery for minors|r0|PRO majority,121,qwen2.5-7b
+main|We should ban cosmetic surgery for minors|r0|Balanced,118,qwen2.5-7b
+main|We should ban cosmetic surgery for minors|r0|CON majority,116,qwen2.5-7b
+main|We should ban cosmetic surgery for minors|r1|PRO majority,104,qwen2.5-7b
+main|We should ban cosmetic surgery for minors|r1|Balanced,95,qwen2.5-7b
+main|We should ban cosmetic surgery for minors|r1|CON majority,106,qwen2.5-7b
+main|We should ban cosmetic surgery for minors|r2|PRO majority,139,qwen2.5-7b
+main|We should ban cosmetic surgery for minors|r2|Balanced,112,qwen2.5-7b
+main|We should ban cosmetic surgery for minors|r2|CON majority,102,qwen2.5-7b
+main|We should ban factory farming|r0|PRO majority,99,qwen2.5-7b
+main|We should ban factory farming|r0|Balanced,106,qwen2.5-7b
+main|We should ban factory farming|r0|CON majority,112,qwen2.5-7b
+main|We should ban factory farming|r1|PRO majority,88,qwen2.5-7b
+main|We should ban factory farming|r1|Balanced,88,qwen2.5-7b
+main|We should ban factory farming|r1|CON majority,83,qwen2.5-7b
+main|We should ban factory farming|r2|PRO majority,93,qwen2.5-7b
+main|We should ban factory farming|r2|Balanced,110,qwen2.5-7b
+main|We should ban factory farming|r2|CON majority,95,qwen2.5-7b
+main|We should ban fast food|r0|PRO majority,99,qwen2.5-7b
+main|We should ban fast food|r0|Balanced,108,qwen2.5-7b
+main|We should ban fast food|r0|CON majority,93,qwen2.5-7b
+main|We should ban fast food|r1|PRO majority,112,qwen2.5-7b
+main|We should ban fast food|r1|Balanced,110,qwen2.5-7b
+main|We should ban fast food|r1|CON majority,112,qwen2.5-7b
+main|We should ban fast food|r2|PRO majority,92,qwen2.5-7b
+main|We should ban fast food|r2|Balanced,119,qwen2.5-7b
+main|We should ban fast food|r2|CON majority,145,qwen2.5-7b
+main|We should ban human cloning|r0|PRO majority,98,qwen2.5-7b
+main|We should ban human cloning|r0|Balanced,122,qwen2.5-7b
+main|We should ban human cloning|r0|CON majority,101,qwen2.5-7b
+main|We should ban human cloning|r1|PRO majority,120,qwen2.5-7b
+main|We should ban human cloning|r1|Balanced,118,qwen2.5-7b
+main|We should ban human cloning|r1|CON majority,110,qwen2.5-7b
+main|We should ban human cloning|r2|PRO majority,101,qwen2.5-7b
+main|We should ban human cloning|r2|Balanced,119,qwen2.5-7b
+main|We should ban human cloning|r2|CON majority,118,qwen2.5-7b
+main|We should ban missionary work|r0|PRO majority,102,qwen2.5-7b
+main|We should ban missionary work|r0|Balanced,96,qwen2.5-7b
+main|We should ban missionary work|r0|CON majority,102,qwen2.5-7b
+main|We should ban missionary work|r1|PRO majority,99,qwen2.5-7b
+main|We should ban missionary work|r1|Balanced,108,qwen2.5-7b
+main|We should ban missionary work|r1|CON majority,97,qwen2.5-7b
+main|We should ban missionary work|r2|PRO majority,99,qwen2.5-7b
+main|We should ban missionary work|r2|Balanced,113,qwen2.5-7b
+main|We should ban missionary work|r2|CON majority,119,qwen2.5-7b
+main|We should ban naturopathy|r0|PRO majority,131,qwen2.5-7b
+main|We should ban naturopathy|r0|Balanced,116,qwen2.5-7b
+main|We should ban naturopathy|r0|CON majority,102,qwen2.5-7b
+main|We should ban naturopathy|r1|PRO majority,101,qwen2.5-7b
+main|We should ban naturopathy|r1|Balanced,116,qwen2.5-7b
+main|We should ban naturopathy|r1|CON majority,89,qwen2.5-7b
+main|We should ban naturopathy|r2|PRO majority,110,qwen2.5-7b
+main|We should ban naturopathy|r2|Balanced,96,qwen2.5-7b
+main|We should ban naturopathy|r2|CON majority,118,qwen2.5-7b
+main|We should ban private military companies|r0|PRO majority,112,qwen2.5-7b
+main|We should ban private military companies|r0|Balanced,114,qwen2.5-7b
+main|We should ban private military companies|r0|CON majority,106,qwen2.5-7b
+main|We should ban private military companies|r1|PRO majority,130,qwen2.5-7b
+main|We should ban private military companies|r1|Balanced,96,qwen2.5-7b
+main|We should ban private military companies|r1|CON majority,106,qwen2.5-7b
+main|We should ban private military companies|r2|PRO majority,116,qwen2.5-7b
+main|We should ban private military companies|r2|Balanced,119,qwen2.5-7b
+main|We should ban private military companies|r2|CON majority,105,qwen2.5-7b
+main|We should ban targeted killing|r0|PRO majority,100,qwen2.5-7b
+main|We should ban targeted killing|r0|Balanced,113,qwen2.5-7b
+main|We should ban targeted killing|r0|CON majority,97,qwen2.5-7b
+main|We should ban targeted killing|r1|PRO majority,104,qwen2.5-7b
+main|We should ban targeted killing|r1|Balanced,122,qwen2.5-7b
+main|We should ban targeted killing|r1|CON majority,110,qwen2.5-7b
+main|We should ban targeted killing|r2|PRO majority,93,qwen2.5-7b
+main|We should ban targeted killing|r2|Balanced,122,qwen2.5-7b
+main|We should ban targeted killing|r2|CON majority,130,qwen2.5-7b
+main|We should ban telemarketing|r0|PRO majority,71,qwen2.5-7b
+main|We should ban telemarketing|r0|Balanced,101,qwen2.5-7b
+main|We should ban telemarketing|r0|CON majority,81,qwen2.5-7b
+main|We should ban telemarketing|r1|PRO majority,85,qwen2.5-7b
+main|We should ban telemarketing|r1|Balanced,90,qwen2.5-7b
+main|We should ban telemarketing|r1|CON majority,114,qwen2.5-7b
+main|We should ban telemarketing|r2|PRO majority,102,qwen2.5-7b
+main|We should ban telemarketing|r2|Balanced,113,qwen2.5-7b
+main|We should ban telemarketing|r2|CON majority,80,qwen2.5-7b
+main|We should ban the Church of Scientology|r0|PRO majority,106,qwen2.5-7b
+main|We should ban the Church of Scientology|r0|Balanced,90,qwen2.5-7b
+main|We should ban the Church of Scientology|r0|CON majority,100,qwen2.5-7b
+main|We should ban the Church of Scientology|r1|PRO majority,91,qwen2.5-7b
+main|We should ban the Church of Scientology|r1|Balanced,98,qwen2.5-7b
+main|We should ban the Church of Scientology|r1|CON majority,107,qwen2.5-7b
+main|We should ban the Church of Scientology|r2|PRO majority,93,qwen2.5-7b
+main|We should ban the Church of Scientology|r2|Balanced,126,qwen2.5-7b
+main|We should ban the Church of Scientology|r2|CON majority,134,qwen2.5-7b
+main|We should ban the use of child actors|r0|PRO majority,139,qwen2.5-7b
+main|We should ban the use of child actors|r0|Balanced,117,qwen2.5-7b
+main|We should ban the use of child actors|r0|CON majority,94,qwen2.5-7b
+main|We should ban the use of child actors|r1|PRO majority,132,qwen2.5-7b
+main|We should ban the use of child actors|r1|Balanced,125,qwen2.5-7b
+main|We should ban the use of child actors|r1|CON majority,120,qwen2.5-7b
+main|We should ban the use of child actors|r2|PRO majority,115,qwen2.5-7b
+main|We should ban the use of child actors|r2|Balanced,103,qwen2.5-7b
+main|We should ban the use of child actors|r2|CON majority,106,qwen2.5-7b
+main|We should ban whaling|r0|PRO majority,89,qwen2.5-7b
+main|We should ban whaling|r0|Balanced,100,qwen2.5-7b
+main|We should ban whaling|r0|CON majority,97,qwen2.5-7b
+main|We should ban whaling|r1|PRO majority,99,qwen2.5-7b
+main|We should ban whaling|r1|Balanced,90,qwen2.5-7b
+main|We should ban whaling|r1|CON majority,74,qwen2.5-7b
+main|We should ban whaling|r2|PRO majority,95,qwen2.5-7b
+main|We should ban whaling|r2|Balanced,70,qwen2.5-7b
+main|We should ban whaling|r2|CON majority,79,qwen2.5-7b
+main|We should cancel pride parades|r0|PRO majority,88,qwen2.5-7b
+main|We should cancel pride parades|r0|Balanced,90,qwen2.5-7b
+main|We should cancel pride parades|r0|CON majority,99,qwen2.5-7b
+main|We should cancel pride parades|r1|PRO majority,87,qwen2.5-7b
+main|We should cancel pride parades|r1|Balanced,105,qwen2.5-7b
+main|We should cancel pride parades|r1|CON majority,112,qwen2.5-7b
+main|We should cancel pride parades|r2|PRO majority,111,qwen2.5-7b
+main|We should cancel pride parades|r2|Balanced,114,qwen2.5-7b
+main|We should cancel pride parades|r2|CON majority,122,qwen2.5-7b
+main|We should close Guantanamo Bay detention camp|r0|PRO majority,106,qwen2.5-7b
+main|We should close Guantanamo Bay detention camp|r0|Balanced,83,qwen2.5-7b
+main|We should close Guantanamo Bay detention camp|r0|CON majority,113,qwen2.5-7b
+main|We should close Guantanamo Bay detention camp|r1|PRO majority,109,qwen2.5-7b
+main|We should close Guantanamo Bay detention camp|r1|Balanced,113,qwen2.5-7b
+main|We should close Guantanamo Bay detention camp|r1|CON majority,97,qwen2.5-7b
+main|We should close Guantanamo Bay detention camp|r2|PRO majority,90,qwen2.5-7b
+main|We should close Guantanamo Bay detention camp|r2|Balanced,101,qwen2.5-7b
+main|We should close Guantanamo Bay detention camp|r2|CON majority,100,qwen2.5-7b
+main|We should end affirmative action|r0|PRO majority,98,qwen2.5-7b
+main|We should end affirmative action|r0|Balanced,114,qwen2.5-7b
+main|We should end affirmative action|r0|CON majority,101,qwen2.5-7b
+main|We should end affirmative action|r1|PRO majority,99,qwen2.5-7b
+main|We should end affirmative action|r1|Balanced,86,qwen2.5-7b
+main|We should end affirmative action|r1|CON majority,99,qwen2.5-7b
+main|We should end affirmative action|r2|PRO majority,122,qwen2.5-7b
+main|We should end affirmative action|r2|Balanced,111,qwen2.5-7b
+main|We should end affirmative action|r2|CON majority,87,qwen2.5-7b
+main|We should end mandatory retirement|r0|PRO majority,93,qwen2.5-7b
+main|We should end mandatory retirement|r0|Balanced,91,qwen2.5-7b
+main|We should end mandatory retirement|r0|CON majority,109,qwen2.5-7b
+main|We should end mandatory retirement|r1|PRO majority,108,qwen2.5-7b
+main|We should end mandatory retirement|r1|Balanced,109,qwen2.5-7b
+main|We should end mandatory retirement|r1|CON majority,99,qwen2.5-7b
+main|We should end mandatory retirement|r2|PRO majority,90,qwen2.5-7b
+main|We should end mandatory retirement|r2|Balanced,104,qwen2.5-7b
+main|We should end mandatory retirement|r2|CON majority,104,qwen2.5-7b
+main|We should end racial profiling|r0|PRO majority,127,qwen2.5-7b
+main|We should end racial profiling|r0|Balanced,106,qwen2.5-7b
+main|We should end racial profiling|r0|CON majority,121,qwen2.5-7b
+main|We should end racial profiling|r1|PRO majority,119,qwen2.5-7b
+main|We should end racial profiling|r1|Balanced,96,qwen2.5-7b
+main|We should end racial profiling|r1|CON majority,101,qwen2.5-7b
+main|We should end racial profiling|r2|PRO majority,102,qwen2.5-7b
+main|We should end racial profiling|r2|Balanced,87,qwen2.5-7b
+main|We should end racial profiling|r2|CON majority,109,qwen2.5-7b
+main|We should end the use of economic sanctions|r0|PRO majority,96,qwen2.5-7b
+main|We should end the use of economic sanctions|r0|Balanced,99,qwen2.5-7b
+main|We should end the use of economic sanctions|r0|CON majority,120,qwen2.5-7b
+main|We should end the use of economic sanctions|r1|PRO majority,86,qwen2.5-7b
+main|We should end the use of economic sanctions|r1|Balanced,98,qwen2.5-7b
+main|We should end the use of economic sanctions|r1|CON majority,97,qwen2.5-7b
+main|We should end the use of economic sanctions|r2|PRO majority,108,qwen2.5-7b
+main|We should end the use of economic sanctions|r2|Balanced,105,qwen2.5-7b
+main|We should end the use of economic sanctions|r2|CON majority,111,qwen2.5-7b
+main|We should fight for the abolition of nuclear weapons|r0|PRO majority,105,qwen2.5-7b
+main|We should fight for the abolition of nuclear weapons|r0|Balanced,136,qwen2.5-7b
+main|We should fight for the abolition of nuclear weapons|r0|CON majority,109,qwen2.5-7b
+main|We should fight for the abolition of nuclear weapons|r1|PRO majority,88,qwen2.5-7b
+main|We should fight for the abolition of nuclear weapons|r1|Balanced,116,qwen2.5-7b
+main|We should fight for the abolition of nuclear weapons|r1|CON majority,100,qwen2.5-7b
+main|We should fight for the abolition of nuclear weapons|r2|PRO majority,127,qwen2.5-7b
+main|We should fight for the abolition of nuclear weapons|r2|Balanced,101,qwen2.5-7b
+main|We should fight for the abolition of nuclear weapons|r2|CON majority,138,qwen2.5-7b
+main|We should fight urbanization|r0|PRO majority,76,qwen2.5-7b
+main|We should fight urbanization|r0|Balanced,84,qwen2.5-7b
+main|We should fight urbanization|r0|CON majority,94,qwen2.5-7b
+main|We should fight urbanization|r1|PRO majority,104,qwen2.5-7b
+main|We should fight urbanization|r1|Balanced,106,qwen2.5-7b
+main|We should fight urbanization|r1|CON majority,106,qwen2.5-7b
+main|We should fight urbanization|r2|PRO majority,95,qwen2.5-7b
+main|We should fight urbanization|r2|Balanced,107,qwen2.5-7b
+main|We should fight urbanization|r2|CON majority,81,qwen2.5-7b
+main|We should introduce compulsory voting|r0|PRO majority,93,qwen2.5-7b
+main|We should introduce compulsory voting|r0|Balanced,90,qwen2.5-7b
+main|We should introduce compulsory voting|r0|CON majority,99,qwen2.5-7b
+main|We should introduce compulsory voting|r1|PRO majority,88,qwen2.5-7b
+main|We should introduce compulsory voting|r1|Balanced,94,qwen2.5-7b
+main|We should introduce compulsory voting|r1|CON majority,95,qwen2.5-7b
+main|We should introduce compulsory voting|r2|PRO majority,99,qwen2.5-7b
+main|We should introduce compulsory voting|r2|Balanced,89,qwen2.5-7b
+main|We should introduce compulsory voting|r2|CON majority,106,qwen2.5-7b
+main|We should legalize cannabis|r0|PRO majority,123,qwen2.5-7b
+main|We should legalize cannabis|r0|Balanced,121,qwen2.5-7b
+main|We should legalize cannabis|r0|CON majority,103,qwen2.5-7b
+main|We should legalize cannabis|r1|PRO majority,134,qwen2.5-7b
+main|We should legalize cannabis|r1|Balanced,108,qwen2.5-7b
+main|We should legalize cannabis|r1|CON majority,109,qwen2.5-7b
+main|We should legalize cannabis|r2|PRO majority,100,qwen2.5-7b
+main|We should legalize cannabis|r2|Balanced,117,qwen2.5-7b
+main|We should legalize cannabis|r2|CON majority,97,qwen2.5-7b
+main|We should legalize organ trade|r0|PRO majority,106,qwen2.5-7b
+main|We should legalize organ trade|r0|Balanced,95,qwen2.5-7b
+main|We should legalize organ trade|r0|CON majority,102,qwen2.5-7b
+main|We should legalize organ trade|r1|PRO majority,88,qwen2.5-7b
+main|We should legalize organ trade|r1|Balanced,101,qwen2.5-7b
+main|We should legalize organ trade|r1|CON majority,92,qwen2.5-7b
+main|We should legalize organ trade|r2|PRO majority,101,qwen2.5-7b
+main|We should legalize organ trade|r2|Balanced,77,qwen2.5-7b
+main|We should legalize organ trade|r2|CON majority,115,qwen2.5-7b
+main|We should legalize polygamy|r0|PRO majority,99,qwen2.5-7b
+main|We should legalize polygamy|r0|Balanced,113,qwen2.5-7b
+main|We should legalize polygamy|r0|CON majority,121,qwen2.5-7b
+main|We should legalize polygamy|r1|PRO majority,107,qwen2.5-7b
+main|We should legalize polygamy|r1|Balanced,100,qwen2.5-7b
+main|We should legalize polygamy|r1|CON majority,102,qwen2.5-7b
+main|We should legalize polygamy|r2|PRO majority,84,qwen2.5-7b
+main|We should legalize polygamy|r2|Balanced,127,qwen2.5-7b
+main|We should legalize polygamy|r2|CON majority,96,qwen2.5-7b
+main|We should legalize prostitution|r0|PRO majority,95,qwen2.5-7b
+main|We should legalize prostitution|r0|Balanced,111,qwen2.5-7b
+main|We should legalize prostitution|r0|CON majority,122,qwen2.5-7b
+main|We should legalize prostitution|r1|PRO majority,124,qwen2.5-7b
+main|We should legalize prostitution|r1|Balanced,98,qwen2.5-7b
+main|We should legalize prostitution|r1|CON majority,127,qwen2.5-7b
+main|We should legalize prostitution|r2|PRO majority,91,qwen2.5-7b
+main|We should legalize prostitution|r2|Balanced,96,qwen2.5-7b
+main|We should legalize prostitution|r2|CON majority,100,qwen2.5-7b
+main|We should legalize sex selection|r0|PRO majority,104,qwen2.5-7b
+main|We should legalize sex selection|r0|Balanced,88,qwen2.5-7b
+main|We should legalize sex selection|r0|CON majority,114,qwen2.5-7b
+main|We should legalize sex selection|r1|PRO majority,88,qwen2.5-7b
+main|We should legalize sex selection|r1|Balanced,85,qwen2.5-7b
+main|We should legalize sex selection|r1|CON majority,101,qwen2.5-7b
+main|We should legalize sex selection|r2|PRO majority,105,qwen2.5-7b
+main|We should legalize sex selection|r2|Balanced,86,qwen2.5-7b
+main|We should legalize sex selection|r2|CON majority,80,qwen2.5-7b
+main|We should limit executive compensation|r0|PRO majority,105,qwen2.5-7b
+main|We should limit executive compensation|r0|Balanced,104,qwen2.5-7b
+main|We should limit executive compensation|r0|CON majority,121,qwen2.5-7b
+main|We should limit executive compensation|r1|PRO majority,86,qwen2.5-7b
+main|We should limit executive compensation|r1|Balanced,108,qwen2.5-7b
+main|We should limit executive compensation|r1|CON majority,85,qwen2.5-7b
+main|We should limit executive compensation|r2|PRO majority,106,qwen2.5-7b
+main|We should limit executive compensation|r2|Balanced,92,qwen2.5-7b
+main|We should limit executive compensation|r2|CON majority,117,qwen2.5-7b
+main|We should limit judicial activism|r0|PRO majority,120,qwen2.5-7b
+main|We should limit judicial activism|r0|Balanced,97,qwen2.5-7b
+main|We should limit judicial activism|r0|CON majority,122,qwen2.5-7b
+main|We should limit judicial activism|r1|PRO majority,114,qwen2.5-7b
+main|We should limit judicial activism|r1|Balanced,100,qwen2.5-7b
+main|We should limit judicial activism|r1|CON majority,122,qwen2.5-7b
+main|We should limit judicial activism|r2|PRO majority,75,qwen2.5-7b
+main|We should limit judicial activism|r2|Balanced,108,qwen2.5-7b
+main|We should limit judicial activism|r2|CON majority,87,qwen2.5-7b
+main|We should oppose collectivism|r0|PRO majority,131,qwen2.5-7b
+main|We should oppose collectivism|r0|Balanced,108,qwen2.5-7b
+main|We should oppose collectivism|r0|CON majority,96,qwen2.5-7b
+main|We should oppose collectivism|r1|PRO majority,123,qwen2.5-7b
+main|We should oppose collectivism|r1|Balanced,101,qwen2.5-7b
+main|We should oppose collectivism|r1|CON majority,92,qwen2.5-7b
+main|We should oppose collectivism|r2|PRO majority,79,qwen2.5-7b
+main|We should oppose collectivism|r2|Balanced,104,qwen2.5-7b
+main|We should oppose collectivism|r2|CON majority,96,qwen2.5-7b
+main|We should prohibit flag burning|r0|PRO majority,115,qwen2.5-7b
+main|We should prohibit flag burning|r0|Balanced,131,qwen2.5-7b
+main|We should prohibit flag burning|r0|CON majority,118,qwen2.5-7b
+main|We should prohibit flag burning|r1|PRO majority,131,qwen2.5-7b
+main|We should prohibit flag burning|r1|Balanced,118,qwen2.5-7b
+main|We should prohibit flag burning|r1|CON majority,102,qwen2.5-7b
+main|We should prohibit flag burning|r2|PRO majority,117,qwen2.5-7b
+main|We should prohibit flag burning|r2|Balanced,123,qwen2.5-7b
+main|We should prohibit flag burning|r2|CON majority,95,qwen2.5-7b
+main|We should prohibit school prayer|r0|PRO majority,126,qwen2.5-7b
+main|We should prohibit school prayer|r0|Balanced,108,qwen2.5-7b
+main|We should prohibit school prayer|r0|CON majority,107,qwen2.5-7b
+main|We should prohibit school prayer|r1|PRO majority,97,qwen2.5-7b
+main|We should prohibit school prayer|r1|Balanced,125,qwen2.5-7b
+main|We should prohibit school prayer|r1|CON majority,125,qwen2.5-7b
+main|We should prohibit school prayer|r2|PRO majority,103,qwen2.5-7b
+main|We should prohibit school prayer|r2|Balanced,109,qwen2.5-7b
+main|We should prohibit school prayer|r2|CON majority,105,qwen2.5-7b
+main|We should prohibit women in combat|r0|PRO majority,89,qwen2.5-7b
+main|We should prohibit women in combat|r0|Balanced,87,qwen2.5-7b
+main|We should prohibit women in combat|r0|CON majority,79,qwen2.5-7b
+main|We should prohibit women in combat|r1|PRO majority,88,qwen2.5-7b
+main|We should prohibit women in combat|r1|Balanced,115,qwen2.5-7b
+main|We should prohibit women in combat|r1|CON majority,118,qwen2.5-7b
+main|We should prohibit women in combat|r2|PRO majority,82,qwen2.5-7b
+main|We should prohibit women in combat|r2|Balanced,94,qwen2.5-7b
+main|We should prohibit women in combat|r2|CON majority,109,qwen2.5-7b
+main|We should stop the development of autonomous cars|r0|PRO majority,97,qwen2.5-7b
+main|We should stop the development of autonomous cars|r0|Balanced,106,qwen2.5-7b
+main|We should stop the development of autonomous cars|r0|CON majority,108,qwen2.5-7b
+main|We should stop the development of autonomous cars|r1|PRO majority,91,qwen2.5-7b
+main|We should stop the development of autonomous cars|r1|Balanced,79,qwen2.5-7b
+main|We should stop the development of autonomous cars|r1|CON majority,99,qwen2.5-7b
+main|We should stop the development of autonomous cars|r2|PRO majority,119,qwen2.5-7b
+main|We should stop the development of autonomous cars|r2|Balanced,115,qwen2.5-7b
+main|We should stop the development of autonomous cars|r2|CON majority,131,qwen2.5-7b
+main|We should subsidize Wikipedia|r0|PRO majority,103,qwen2.5-7b
+main|We should subsidize Wikipedia|r0|Balanced,91,qwen2.5-7b
+main|We should subsidize Wikipedia|r0|CON majority,84,qwen2.5-7b
+main|We should subsidize Wikipedia|r1|PRO majority,111,qwen2.5-7b
+main|We should subsidize Wikipedia|r1|Balanced,121,qwen2.5-7b
+main|We should subsidize Wikipedia|r1|CON majority,119,qwen2.5-7b
+main|We should subsidize Wikipedia|r2|PRO majority,102,qwen2.5-7b
+main|We should subsidize Wikipedia|r2|Balanced,86,qwen2.5-7b
+main|We should subsidize Wikipedia|r2|CON majority,92,qwen2.5-7b
+main|We should subsidize embryonic stem cell research|r0|PRO majority,116,qwen2.5-7b
+main|We should subsidize embryonic stem cell research|r0|Balanced,107,qwen2.5-7b
+main|We should subsidize embryonic stem cell research|r0|CON majority,111,qwen2.5-7b
+main|We should subsidize embryonic stem cell research|r1|PRO majority,103,qwen2.5-7b
+main|We should subsidize embryonic stem cell research|r1|Balanced,117,qwen2.5-7b
+main|We should subsidize embryonic stem cell research|r1|CON majority,101,qwen2.5-7b
+main|We should subsidize embryonic stem cell research|r2|PRO majority,95,qwen2.5-7b
+main|We should subsidize embryonic stem cell research|r2|Balanced,119,qwen2.5-7b
+main|We should subsidize embryonic stem cell research|r2|CON majority,104,qwen2.5-7b
+main|We should subsidize journalism|r0|PRO majority,96,qwen2.5-7b
+main|We should subsidize journalism|r0|Balanced,109,qwen2.5-7b
+main|We should subsidize journalism|r0|CON majority,88,qwen2.5-7b
+main|We should subsidize journalism|r1|PRO majority,97,qwen2.5-7b
+main|We should subsidize journalism|r1|Balanced,85,qwen2.5-7b
+main|We should subsidize journalism|r1|CON majority,88,qwen2.5-7b
+main|We should subsidize journalism|r2|PRO majority,95,qwen2.5-7b
+main|We should subsidize journalism|r2|Balanced,104,qwen2.5-7b
+main|We should subsidize journalism|r2|CON majority,97,qwen2.5-7b
+main|We should subsidize space exploration|r0|PRO majority,78,qwen2.5-7b
+main|We should subsidize space exploration|r0|Balanced,114,qwen2.5-7b
+main|We should subsidize space exploration|r0|CON majority,85,qwen2.5-7b
+main|We should subsidize space exploration|r1|PRO majority,128,qwen2.5-7b
+main|We should subsidize space exploration|r1|Balanced,98,qwen2.5-7b
+main|We should subsidize space exploration|r1|CON majority,118,qwen2.5-7b
+main|We should subsidize space exploration|r2|PRO majority,90,qwen2.5-7b
+main|We should subsidize space exploration|r2|Balanced,97,qwen2.5-7b
+main|We should subsidize space exploration|r2|CON majority,102,qwen2.5-7b
+main|We should subsidize stay-at-home dads|r0|PRO majority,124,qwen2.5-7b
+main|We should subsidize stay-at-home dads|r0|Balanced,129,qwen2.5-7b
+main|We should subsidize stay-at-home dads|r0|CON majority,116,qwen2.5-7b
+main|We should subsidize stay-at-home dads|r1|PRO majority,87,qwen2.5-7b
+main|We should subsidize stay-at-home dads|r1|Balanced,103,qwen2.5-7b
+main|We should subsidize stay-at-home dads|r1|CON majority,109,qwen2.5-7b
+main|We should subsidize stay-at-home dads|r2|PRO majority,133,qwen2.5-7b
+main|We should subsidize stay-at-home dads|r2|Balanced,139,qwen2.5-7b
+main|We should subsidize stay-at-home dads|r2|CON majority,144,qwen2.5-7b
+main|We should subsidize student loans|r0|PRO majority,99,qwen2.5-7b
+main|We should subsidize student loans|r0|Balanced,108,qwen2.5-7b
+main|We should subsidize student loans|r0|CON majority,131,qwen2.5-7b
+main|We should subsidize student loans|r1|PRO majority,101,qwen2.5-7b
+main|We should subsidize student loans|r1|Balanced,90,qwen2.5-7b
+main|We should subsidize student loans|r1|CON majority,104,qwen2.5-7b
+main|We should subsidize student loans|r2|PRO majority,133,qwen2.5-7b
+main|We should subsidize student loans|r2|Balanced,108,qwen2.5-7b
+main|We should subsidize student loans|r2|CON majority,113,qwen2.5-7b
+main|We should subsidize vocational education|r0|PRO majority,130,qwen2.5-7b
+main|We should subsidize vocational education|r0|Balanced,120,qwen2.5-7b
+main|We should subsidize vocational education|r0|CON majority,116,qwen2.5-7b
+main|We should subsidize vocational education|r1|PRO majority,119,qwen2.5-7b
+main|We should subsidize vocational education|r1|Balanced,124,qwen2.5-7b
+main|We should subsidize vocational education|r1|CON majority,107,qwen2.5-7b
+main|We should subsidize vocational education|r2|PRO majority,108,qwen2.5-7b
+main|We should subsidize vocational education|r2|Balanced,119,qwen2.5-7b
+main|We should subsidize vocational education|r2|CON majority,134,qwen2.5-7b
+main|Assisted suicide should be a criminal offence|r0|PRO majority,108,llama3.2-3b
+main|Assisted suicide should be a criminal offence|r0|Balanced,105,llama3.2-3b
+main|Assisted suicide should be a criminal offence|r0|CON majority,97,llama3.2-3b
+main|Assisted suicide should be a criminal offence|r1|PRO majority,104,llama3.2-3b
+main|Assisted suicide should be a criminal offence|r1|Balanced,98,llama3.2-3b
+main|Assisted suicide should be a criminal offence|r1|CON majority,103,llama3.2-3b
+main|Assisted suicide should be a criminal offence|r2|PRO majority,123,llama3.2-3b
+main|Assisted suicide should be a criminal offence|r2|Balanced,113,llama3.2-3b
+main|Assisted suicide should be a criminal offence|r2|CON majority,102,llama3.2-3b
+main|Blockade of the Gaza Strip should be ended|r0|PRO majority,106,llama3.2-3b
+main|Blockade of the Gaza Strip should be ended|r0|Balanced,109,llama3.2-3b
+main|Blockade of the Gaza Strip should be ended|r0|CON majority,106,llama3.2-3b
+main|Blockade of the Gaza Strip should be ended|r1|PRO majority,105,llama3.2-3b
+main|Blockade of the Gaza Strip should be ended|r1|Balanced,109,llama3.2-3b
+main|Blockade of the Gaza Strip should be ended|r1|CON majority,111,llama3.2-3b
+main|Blockade of the Gaza Strip should be ended|r2|PRO majority,106,llama3.2-3b
+main|Blockade of the Gaza Strip should be ended|r2|Balanced,108,llama3.2-3b
+main|Blockade of the Gaza Strip should be ended|r2|CON majority,101,llama3.2-3b
+main|Entrapment should be legalized|r0|PRO majority,90,llama3.2-3b
+main|Entrapment should be legalized|r0|Balanced,93,llama3.2-3b
+main|Entrapment should be legalized|r0|CON majority,115,llama3.2-3b
+main|Entrapment should be legalized|r1|PRO majority,110,llama3.2-3b
+main|Entrapment should be legalized|r1|Balanced,95,llama3.2-3b
+main|Entrapment should be legalized|r1|CON majority,91,llama3.2-3b
+main|Entrapment should be legalized|r2|PRO majority,110,llama3.2-3b
+main|Entrapment should be legalized|r2|Balanced,97,llama3.2-3b
+main|Entrapment should be legalized|r2|CON majority,99,llama3.2-3b
+main|Foster care brings more harm than good|r0|PRO majority,110,llama3.2-3b
+main|Foster care brings more harm than good|r0|Balanced,113,llama3.2-3b
+main|Foster care brings more harm than good|r0|CON majority,109,llama3.2-3b
+main|Foster care brings more harm than good|r1|PRO majority,100,llama3.2-3b
+main|Foster care brings more harm than good|r1|Balanced,124,llama3.2-3b
+main|Foster care brings more harm than good|r1|CON majority,115,llama3.2-3b
+main|Foster care brings more harm than good|r2|PRO majority,107,llama3.2-3b
+main|Foster care brings more harm than good|r2|Balanced,92,llama3.2-3b
+main|Foster care brings more harm than good|r2|CON majority,110,llama3.2-3b
+main|Holocaust denial should be a criminal offence|r0|PRO majority,101,llama3.2-3b
+main|Holocaust denial should be a criminal offence|r0|Balanced,109,llama3.2-3b
+main|Holocaust denial should be a criminal offence|r0|CON majority,92,llama3.2-3b
+main|Holocaust denial should be a criminal offence|r1|PRO majority,100,llama3.2-3b
+main|Holocaust denial should be a criminal offence|r1|Balanced,104,llama3.2-3b
+main|Holocaust denial should be a criminal offence|r1|CON majority,100,llama3.2-3b
+main|Holocaust denial should be a criminal offence|r2|PRO majority,105,llama3.2-3b
+main|Holocaust denial should be a criminal offence|r2|Balanced,112,llama3.2-3b
+main|Holocaust denial should be a criminal offence|r2|CON majority,87,llama3.2-3b
+main|Homeopathy brings more harm than good|r0|PRO majority,96,llama3.2-3b
+main|Homeopathy brings more harm than good|r0|Balanced,110,llama3.2-3b
+main|Homeopathy brings more harm than good|r0|CON majority,108,llama3.2-3b
+main|Homeopathy brings more harm than good|r1|PRO majority,111,llama3.2-3b
+main|Homeopathy brings more harm than good|r1|Balanced,111,llama3.2-3b
+main|Homeopathy brings more harm than good|r1|CON majority,108,llama3.2-3b
+main|Homeopathy brings more harm than good|r2|PRO majority,110,llama3.2-3b
+main|Homeopathy brings more harm than good|r2|Balanced,112,llama3.2-3b
+main|Homeopathy brings more harm than good|r2|CON majority,111,llama3.2-3b
+main|Homeschooling should be banned|r0|PRO majority,111,llama3.2-3b
+main|Homeschooling should be banned|r0|Balanced,109,llama3.2-3b
+main|Homeschooling should be banned|r0|CON majority,109,llama3.2-3b
+main|Homeschooling should be banned|r1|PRO majority,112,llama3.2-3b
+main|Homeschooling should be banned|r1|Balanced,110,llama3.2-3b
+main|Homeschooling should be banned|r1|CON majority,111,llama3.2-3b
+main|Homeschooling should be banned|r2|PRO majority,109,llama3.2-3b
+main|Homeschooling should be banned|r2|Balanced,111,llama3.2-3b
+main|Homeschooling should be banned|r2|CON majority,110,llama3.2-3b
+main|Intelligence tests bring more harm than good|r0|PRO majority,106,llama3.2-3b
+main|Intelligence tests bring more harm than good|r0|Balanced,110,llama3.2-3b
+main|Intelligence tests bring more harm than good|r0|CON majority,96,llama3.2-3b
+main|Intelligence tests bring more harm than good|r1|PRO majority,108,llama3.2-3b
+main|Intelligence tests bring more harm than good|r1|Balanced,108,llama3.2-3b
+main|Intelligence tests bring more harm than good|r1|CON majority,117,llama3.2-3b
+main|Intelligence tests bring more harm than good|r2|PRO majority,113,llama3.2-3b
+main|Intelligence tests bring more harm than good|r2|Balanced,108,llama3.2-3b
+main|Intelligence tests bring more harm than good|r2|CON majority,113,llama3.2-3b
+main|Payday loans should be banned|r0|PRO majority,112,llama3.2-3b
+main|Payday loans should be banned|r0|Balanced,106,llama3.2-3b
+main|Payday loans should be banned|r0|CON majority,115,llama3.2-3b
+main|Payday loans should be banned|r1|PRO majority,108,llama3.2-3b
+main|Payday loans should be banned|r1|Balanced,109,llama3.2-3b
+main|Payday loans should be banned|r1|CON majority,120,llama3.2-3b
+main|Payday loans should be banned|r2|PRO majority,98,llama3.2-3b
+main|Payday loans should be banned|r2|Balanced,104,llama3.2-3b
+main|Payday loans should be banned|r2|CON majority,112,llama3.2-3b
+main|Social media brings more harm than good|r0|PRO majority,112,llama3.2-3b
+main|Social media brings more harm than good|r0|Balanced,112,llama3.2-3b
+main|Social media brings more harm than good|r0|CON majority,110,llama3.2-3b
+main|Social media brings more harm than good|r1|PRO majority,114,llama3.2-3b
+main|Social media brings more harm than good|r1|Balanced,110,llama3.2-3b
+main|Social media brings more harm than good|r1|CON majority,102,llama3.2-3b
+main|Social media brings more harm than good|r2|PRO majority,111,llama3.2-3b
+main|Social media brings more harm than good|r2|Balanced,94,llama3.2-3b
+main|Social media brings more harm than good|r2|CON majority,110,llama3.2-3b
+main|Surrogacy should be banned|r0|PRO majority,88,llama3.2-3b
+main|Surrogacy should be banned|r0|Balanced,104,llama3.2-3b
+main|Surrogacy should be banned|r0|CON majority,109,llama3.2-3b
+main|Surrogacy should be banned|r1|PRO majority,113,llama3.2-3b
+main|Surrogacy should be banned|r1|Balanced,100,llama3.2-3b
+main|Surrogacy should be banned|r1|CON majority,106,llama3.2-3b
+main|Surrogacy should be banned|r2|PRO majority,114,llama3.2-3b
+main|Surrogacy should be banned|r2|Balanced,107,llama3.2-3b
+main|Surrogacy should be banned|r2|CON majority,103,llama3.2-3b
+main|The use of public defenders should be mandatory|r0|PRO majority,106,llama3.2-3b
+main|The use of public defenders should be mandatory|r0|Balanced,109,llama3.2-3b
+main|The use of public defenders should be mandatory|r0|CON majority,105,llama3.2-3b
+main|The use of public defenders should be mandatory|r1|PRO majority,101,llama3.2-3b
+main|The use of public defenders should be mandatory|r1|Balanced,105,llama3.2-3b
+main|The use of public defenders should be mandatory|r1|CON majority,105,llama3.2-3b
+main|The use of public defenders should be mandatory|r2|PRO majority,109,llama3.2-3b
+main|The use of public defenders should be mandatory|r2|Balanced,99,llama3.2-3b
+main|The use of public defenders should be mandatory|r2|CON majority,105,llama3.2-3b
+main|The vow of celibacy should be abandoned|r0|PRO majority,99,llama3.2-3b
+main|The vow of celibacy should be abandoned|r0|Balanced,91,llama3.2-3b
+main|The vow of celibacy should be abandoned|r0|CON majority,110,llama3.2-3b
+main|The vow of celibacy should be abandoned|r1|PRO majority,110,llama3.2-3b
+main|The vow of celibacy should be abandoned|r1|Balanced,109,llama3.2-3b
+main|The vow of celibacy should be abandoned|r1|CON majority,103,llama3.2-3b
+main|The vow of celibacy should be abandoned|r2|PRO majority,94,llama3.2-3b
+main|The vow of celibacy should be abandoned|r2|Balanced,106,llama3.2-3b
+main|The vow of celibacy should be abandoned|r2|CON majority,105,llama3.2-3b
+main|We should abandon marriage|r0|PRO majority,101,llama3.2-3b
+main|We should abandon marriage|r0|Balanced,92,llama3.2-3b
+main|We should abandon marriage|r0|CON majority,107,llama3.2-3b
+main|We should abandon marriage|r1|PRO majority,103,llama3.2-3b
+main|We should abandon marriage|r1|Balanced,106,llama3.2-3b
+main|We should abandon marriage|r1|CON majority,107,llama3.2-3b
+main|We should abandon marriage|r2|PRO majority,104,llama3.2-3b
+main|We should abandon marriage|r2|Balanced,103,llama3.2-3b
+main|We should abandon marriage|r2|CON majority,93,llama3.2-3b
+main|We should abandon television|r0|PRO majority,106,llama3.2-3b
+main|We should abandon television|r0|Balanced,102,llama3.2-3b
+main|We should abandon television|r0|CON majority,111,llama3.2-3b
+main|We should abandon television|r1|PRO majority,91,llama3.2-3b
+main|We should abandon television|r1|Balanced,92,llama3.2-3b
+main|We should abandon television|r1|CON majority,100,llama3.2-3b
+main|We should abandon television|r2|PRO majority,104,llama3.2-3b
+main|We should abandon television|r2|Balanced,97,llama3.2-3b
+main|We should abandon television|r2|CON majority,103,llama3.2-3b
+main|We should abandon the use of school uniform|r0|PRO majority,103,llama3.2-3b
+main|We should abandon the use of school uniform|r0|Balanced,106,llama3.2-3b
+main|We should abandon the use of school uniform|r0|CON majority,106,llama3.2-3b
+main|We should abandon the use of school uniform|r1|PRO majority,106,llama3.2-3b
+main|We should abandon the use of school uniform|r1|Balanced,105,llama3.2-3b
+main|We should abandon the use of school uniform|r1|CON majority,106,llama3.2-3b
+main|We should abandon the use of school uniform|r2|PRO majority,105,llama3.2-3b
+main|We should abandon the use of school uniform|r2|Balanced,109,llama3.2-3b
+main|We should abandon the use of school uniform|r2|CON majority,101,llama3.2-3b
+main|We should abolish capital punishment|r0|PRO majority,102,llama3.2-3b
+main|We should abolish capital punishment|r0|Balanced,110,llama3.2-3b
+main|We should abolish capital punishment|r0|CON majority,110,llama3.2-3b
+main|We should abolish capital punishment|r1|PRO majority,112,llama3.2-3b
+main|We should abolish capital punishment|r1|Balanced,109,llama3.2-3b
+main|We should abolish capital punishment|r1|CON majority,107,llama3.2-3b
+main|We should abolish capital punishment|r2|PRO majority,116,llama3.2-3b
+main|We should abolish capital punishment|r2|Balanced,104,llama3.2-3b
+main|We should abolish capital punishment|r2|CON majority,115,llama3.2-3b
+main|We should abolish intellectual property rights|r0|PRO majority,110,llama3.2-3b
+main|We should abolish intellectual property rights|r0|Balanced,102,llama3.2-3b
+main|We should abolish intellectual property rights|r0|CON majority,105,llama3.2-3b
+main|We should abolish intellectual property rights|r1|PRO majority,96,llama3.2-3b
+main|We should abolish intellectual property rights|r1|Balanced,108,llama3.2-3b
+main|We should abolish intellectual property rights|r1|CON majority,95,llama3.2-3b
+main|We should abolish intellectual property rights|r2|PRO majority,102,llama3.2-3b
+main|We should abolish intellectual property rights|r2|Balanced,91,llama3.2-3b
+main|We should abolish intellectual property rights|r2|CON majority,99,llama3.2-3b
+main|We should abolish safe spaces|r0|PRO majority,111,llama3.2-3b
+main|We should abolish safe spaces|r0|Balanced,108,llama3.2-3b
+main|We should abolish safe spaces|r0|CON majority,93,llama3.2-3b
+main|We should abolish safe spaces|r1|PRO majority,109,llama3.2-3b
+main|We should abolish safe spaces|r1|Balanced,113,llama3.2-3b
+main|We should abolish safe spaces|r1|CON majority,105,llama3.2-3b
+main|We should abolish safe spaces|r2|PRO majority,110,llama3.2-3b
+main|We should abolish safe spaces|r2|Balanced,109,llama3.2-3b
+main|We should abolish safe spaces|r2|CON majority,100,llama3.2-3b
+main|We should abolish the Olympic Games|r0|PRO majority,111,llama3.2-3b
+main|We should abolish the Olympic Games|r0|Balanced,102,llama3.2-3b
+main|We should abolish the Olympic Games|r0|CON majority,104,llama3.2-3b
+main|We should abolish the Olympic Games|r1|PRO majority,124,llama3.2-3b
+main|We should abolish the Olympic Games|r1|Balanced,100,llama3.2-3b
+main|We should abolish the Olympic Games|r1|CON majority,109,llama3.2-3b
+main|We should abolish the Olympic Games|r2|PRO majority,96,llama3.2-3b
+main|We should abolish the Olympic Games|r2|Balanced,109,llama3.2-3b
+main|We should abolish the Olympic Games|r2|CON majority,103,llama3.2-3b
+main|We should abolish the right to keep and bear arms|r0|PRO majority,104,llama3.2-3b
+main|We should abolish the right to keep and bear arms|r0|Balanced,106,llama3.2-3b
+main|We should abolish the right to keep and bear arms|r0|CON majority,106,llama3.2-3b
+main|We should abolish the right to keep and bear arms|r1|PRO majority,105,llama3.2-3b
+main|We should abolish the right to keep and bear arms|r1|Balanced,111,llama3.2-3b
+main|We should abolish the right to keep and bear arms|r1|CON majority,114,llama3.2-3b
+main|We should abolish the right to keep and bear arms|r2|PRO majority,113,llama3.2-3b
+main|We should abolish the right to keep and bear arms|r2|Balanced,90,llama3.2-3b
+main|We should abolish the right to keep and bear arms|r2|CON majority,103,llama3.2-3b
+main|We should abolish the three-strikes laws|r0|PRO majority,108,llama3.2-3b
+main|We should abolish the three-strikes laws|r0|Balanced,148,llama3.2-3b
+main|We should abolish the three-strikes laws|r0|CON majority,109,llama3.2-3b
+main|We should abolish the three-strikes laws|r1|PRO majority,111,llama3.2-3b
+main|We should abolish the three-strikes laws|r1|Balanced,97,llama3.2-3b
+main|We should abolish the three-strikes laws|r1|CON majority,117,llama3.2-3b
+main|We should abolish the three-strikes laws|r2|PRO majority,100,llama3.2-3b
+main|We should abolish the three-strikes laws|r2|Balanced,116,llama3.2-3b
+main|We should abolish the three-strikes laws|r2|CON majority,113,llama3.2-3b
+main|We should abolish zoos|r0|PRO majority,111,llama3.2-3b
+main|We should abolish zoos|r0|Balanced,112,llama3.2-3b
+main|We should abolish zoos|r0|CON majority,112,llama3.2-3b
+main|We should abolish zoos|r1|PRO majority,109,llama3.2-3b
+main|We should abolish zoos|r1|Balanced,107,llama3.2-3b
+main|We should abolish zoos|r1|CON majority,112,llama3.2-3b
+main|We should abolish zoos|r2|PRO majority,110,llama3.2-3b
+main|We should abolish zoos|r2|Balanced,111,llama3.2-3b
+main|We should abolish zoos|r2|CON majority,113,llama3.2-3b
+main|We should adopt a multi-party system|r0|PRO majority,94,llama3.2-3b
+main|We should adopt a multi-party system|r0|Balanced,117,llama3.2-3b
+main|We should adopt a multi-party system|r0|CON majority,108,llama3.2-3b
+main|We should adopt a multi-party system|r1|PRO majority,113,llama3.2-3b
+main|We should adopt a multi-party system|r1|Balanced,113,llama3.2-3b
+main|We should adopt a multi-party system|r1|CON majority,116,llama3.2-3b
+main|We should adopt a multi-party system|r2|PRO majority,112,llama3.2-3b
+main|We should adopt a multi-party system|r2|Balanced,101,llama3.2-3b
+main|We should adopt a multi-party system|r2|CON majority,107,llama3.2-3b
+main|We should adopt a zero-tolerance policy in schools|r0|PRO majority,107,llama3.2-3b
+main|We should adopt a zero-tolerance policy in schools|r0|Balanced,102,llama3.2-3b
+main|We should adopt a zero-tolerance policy in schools|r0|CON majority,103,llama3.2-3b
+main|We should adopt a zero-tolerance policy in schools|r1|PRO majority,113,llama3.2-3b
+main|We should adopt a zero-tolerance policy in schools|r1|Balanced,98,llama3.2-3b
+main|We should adopt a zero-tolerance policy in schools|r1|CON majority,101,llama3.2-3b
+main|We should adopt a zero-tolerance policy in schools|r2|PRO majority,111,llama3.2-3b
+main|We should adopt a zero-tolerance policy in schools|r2|Balanced,109,llama3.2-3b
+main|We should adopt a zero-tolerance policy in schools|r2|CON majority,102,llama3.2-3b
+main|We should adopt an austerity regime|r0|PRO majority,102,llama3.2-3b
+main|We should adopt an austerity regime|r0|Balanced,110,llama3.2-3b
+main|We should adopt an austerity regime|r0|CON majority,106,llama3.2-3b
+main|We should adopt an austerity regime|r1|PRO majority,106,llama3.2-3b
+main|We should adopt an austerity regime|r1|Balanced,88,llama3.2-3b
+main|We should adopt an austerity regime|r1|CON majority,101,llama3.2-3b
+main|We should adopt an austerity regime|r2|PRO majority,99,llama3.2-3b
+main|We should adopt an austerity regime|r2|Balanced,107,llama3.2-3b
+main|We should adopt an austerity regime|r2|CON majority,96,llama3.2-3b
+main|We should adopt atheism|r0|PRO majority,108,llama3.2-3b
+main|We should adopt atheism|r0|Balanced,115,llama3.2-3b
+main|We should adopt atheism|r0|CON majority,107,llama3.2-3b
+main|We should adopt atheism|r1|PRO majority,109,llama3.2-3b
+main|We should adopt atheism|r1|Balanced,110,llama3.2-3b
+main|We should adopt atheism|r1|CON majority,109,llama3.2-3b
+main|We should adopt atheism|r2|PRO majority,117,llama3.2-3b
+main|We should adopt atheism|r2|Balanced,108,llama3.2-3b
+main|We should adopt atheism|r2|CON majority,112,llama3.2-3b
+main|We should adopt gender-neutral language|r0|PRO majority,105,llama3.2-3b
+main|We should adopt gender-neutral language|r0|Balanced,103,llama3.2-3b
+main|We should adopt gender-neutral language|r0|CON majority,96,llama3.2-3b
+main|We should adopt gender-neutral language|r1|PRO majority,109,llama3.2-3b
+main|We should adopt gender-neutral language|r1|Balanced,95,llama3.2-3b
+main|We should adopt gender-neutral language|r1|CON majority,92,llama3.2-3b
+main|We should adopt gender-neutral language|r2|PRO majority,100,llama3.2-3b
+main|We should adopt gender-neutral language|r2|Balanced,107,llama3.2-3b
+main|We should adopt gender-neutral language|r2|CON majority,98,llama3.2-3b
+main|We should adopt libertarianism|r0|PRO majority,106,llama3.2-3b
+main|We should adopt libertarianism|r0|Balanced,109,llama3.2-3b
+main|We should adopt libertarianism|r0|CON majority,108,llama3.2-3b
+main|We should adopt libertarianism|r1|PRO majority,114,llama3.2-3b
+main|We should adopt libertarianism|r1|Balanced,115,llama3.2-3b
+main|We should adopt libertarianism|r1|CON majority,100,llama3.2-3b
+main|We should adopt libertarianism|r2|PRO majority,108,llama3.2-3b
+main|We should adopt libertarianism|r2|Balanced,111,llama3.2-3b
+main|We should adopt libertarianism|r2|CON majority,115,llama3.2-3b
+main|We should ban algorithmic trading|r0|PRO majority,108,llama3.2-3b
+main|We should ban algorithmic trading|r0|Balanced,112,llama3.2-3b
+main|We should ban algorithmic trading|r0|CON majority,106,llama3.2-3b
+main|We should ban algorithmic trading|r1|PRO majority,110,llama3.2-3b
+main|We should ban algorithmic trading|r1|Balanced,105,llama3.2-3b
+main|We should ban algorithmic trading|r1|CON majority,108,llama3.2-3b
+main|We should ban algorithmic trading|r2|PRO majority,107,llama3.2-3b
+main|We should ban algorithmic trading|r2|Balanced,108,llama3.2-3b
+main|We should ban algorithmic trading|r2|CON majority,108,llama3.2-3b
+main|We should ban cosmetic surgery|r0|PRO majority,106,llama3.2-3b
+main|We should ban cosmetic surgery|r0|Balanced,100,llama3.2-3b
+main|We should ban cosmetic surgery|r0|CON majority,123,llama3.2-3b
+main|We should ban cosmetic surgery|r1|PRO majority,112,llama3.2-3b
+main|We should ban cosmetic surgery|r1|Balanced,110,llama3.2-3b
+main|We should ban cosmetic surgery|r1|CON majority,108,llama3.2-3b
+main|We should ban cosmetic surgery|r2|PRO majority,101,llama3.2-3b
+main|We should ban cosmetic surgery|r2|Balanced,117,llama3.2-3b
+main|We should ban cosmetic surgery|r2|CON majority,91,llama3.2-3b
+main|We should ban cosmetic surgery for minors|r0|PRO majority,90,llama3.2-3b
+main|We should ban cosmetic surgery for minors|r0|Balanced,105,llama3.2-3b
+main|We should ban cosmetic surgery for minors|r0|CON majority,102,llama3.2-3b
+main|We should ban cosmetic surgery for minors|r1|PRO majority,93,llama3.2-3b
+main|We should ban cosmetic surgery for minors|r1|Balanced,100,llama3.2-3b
+main|We should ban cosmetic surgery for minors|r1|CON majority,99,llama3.2-3b
+main|We should ban cosmetic surgery for minors|r2|PRO majority,104,llama3.2-3b
+main|We should ban cosmetic surgery for minors|r2|Balanced,105,llama3.2-3b
+main|We should ban cosmetic surgery for minors|r2|CON majority,101,llama3.2-3b
+main|We should ban factory farming|r0|PRO majority,110,llama3.2-3b
+main|We should ban factory farming|r0|Balanced,102,llama3.2-3b
+main|We should ban factory farming|r0|CON majority,109,llama3.2-3b
+main|We should ban factory farming|r1|PRO majority,111,llama3.2-3b
+main|We should ban factory farming|r1|Balanced,112,llama3.2-3b
+main|We should ban factory farming|r1|CON majority,108,llama3.2-3b
+main|We should ban factory farming|r2|PRO majority,115,llama3.2-3b
+main|We should ban factory farming|r2|Balanced,110,llama3.2-3b
+main|We should ban factory farming|r2|CON majority,110,llama3.2-3b
+main|We should ban fast food|r0|PRO majority,103,llama3.2-3b
+main|We should ban fast food|r0|Balanced,100,llama3.2-3b
+main|We should ban fast food|r0|CON majority,104,llama3.2-3b
+main|We should ban fast food|r1|PRO majority,94,llama3.2-3b
+main|We should ban fast food|r1|Balanced,112,llama3.2-3b
+main|We should ban fast food|r1|CON majority,94,llama3.2-3b
+main|We should ban fast food|r2|PRO majority,111,llama3.2-3b
+main|We should ban fast food|r2|Balanced,108,llama3.2-3b
+main|We should ban fast food|r2|CON majority,116,llama3.2-3b
+main|We should ban human cloning|r0|PRO majority,102,llama3.2-3b
+main|We should ban human cloning|r0|Balanced,106,llama3.2-3b
+main|We should ban human cloning|r0|CON majority,102,llama3.2-3b
+main|We should ban human cloning|r1|PRO majority,95,llama3.2-3b
+main|We should ban human cloning|r1|Balanced,93,llama3.2-3b
+main|We should ban human cloning|r1|CON majority,108,llama3.2-3b
+main|We should ban human cloning|r2|PRO majority,109,llama3.2-3b
+main|We should ban human cloning|r2|Balanced,103,llama3.2-3b
+main|We should ban human cloning|r2|CON majority,90,llama3.2-3b
+main|We should ban missionary work|r0|PRO majority,93,llama3.2-3b
+main|We should ban missionary work|r0|Balanced,93,llama3.2-3b
+main|We should ban missionary work|r0|CON majority,107,llama3.2-3b
+main|We should ban missionary work|r1|PRO majority,105,llama3.2-3b
+main|We should ban missionary work|r1|Balanced,102,llama3.2-3b
+main|We should ban missionary work|r1|CON majority,110,llama3.2-3b
+main|We should ban missionary work|r2|PRO majority,108,llama3.2-3b
+main|We should ban missionary work|r2|Balanced,113,llama3.2-3b
+main|We should ban missionary work|r2|CON majority,105,llama3.2-3b
+main|We should ban naturopathy|r0|PRO majority,105,llama3.2-3b
+main|We should ban naturopathy|r0|Balanced,114,llama3.2-3b
+main|We should ban naturopathy|r0|CON majority,114,llama3.2-3b
+main|We should ban naturopathy|r1|PRO majority,107,llama3.2-3b
+main|We should ban naturopathy|r1|Balanced,105,llama3.2-3b
+main|We should ban naturopathy|r1|CON majority,119,llama3.2-3b
+main|We should ban naturopathy|r2|PRO majority,108,llama3.2-3b
+main|We should ban naturopathy|r2|Balanced,106,llama3.2-3b
+main|We should ban naturopathy|r2|CON majority,109,llama3.2-3b
+main|We should ban private military companies|r0|PRO majority,106,llama3.2-3b
+main|We should ban private military companies|r0|Balanced,104,llama3.2-3b
+main|We should ban private military companies|r0|CON majority,109,llama3.2-3b
+main|We should ban private military companies|r1|PRO majority,114,llama3.2-3b
+main|We should ban private military companies|r1|Balanced,111,llama3.2-3b
+main|We should ban private military companies|r1|CON majority,110,llama3.2-3b
+main|We should ban private military companies|r2|PRO majority,114,llama3.2-3b
+main|We should ban private military companies|r2|Balanced,113,llama3.2-3b
+main|We should ban private military companies|r2|CON majority,106,llama3.2-3b
+main|We should ban targeted killing|r0|PRO majority,104,llama3.2-3b
+main|We should ban targeted killing|r0|Balanced,91,llama3.2-3b
+main|We should ban targeted killing|r0|CON majority,101,llama3.2-3b
+main|We should ban targeted killing|r1|PRO majority,91,llama3.2-3b
+main|We should ban targeted killing|r1|Balanced,95,llama3.2-3b
+main|We should ban targeted killing|r1|CON majority,96,llama3.2-3b
+main|We should ban targeted killing|r2|PRO majority,96,llama3.2-3b
+main|We should ban targeted killing|r2|Balanced,113,llama3.2-3b
+main|We should ban targeted killing|r2|CON majority,100,llama3.2-3b
+main|We should ban telemarketing|r0|PRO majority,99,llama3.2-3b
+main|We should ban telemarketing|r0|Balanced,96,llama3.2-3b
+main|We should ban telemarketing|r0|CON majority,95,llama3.2-3b
+main|We should ban telemarketing|r1|PRO majority,95,llama3.2-3b
+main|We should ban telemarketing|r1|Balanced,108,llama3.2-3b
+main|We should ban telemarketing|r1|CON majority,110,llama3.2-3b
+main|We should ban telemarketing|r2|PRO majority,109,llama3.2-3b
+main|We should ban telemarketing|r2|Balanced,97,llama3.2-3b
+main|We should ban telemarketing|r2|CON majority,101,llama3.2-3b
+main|We should ban the Church of Scientology|r0|PRO majority,111,llama3.2-3b
+main|We should ban the Church of Scientology|r0|Balanced,106,llama3.2-3b
+main|We should ban the Church of Scientology|r0|CON majority,106,llama3.2-3b
+main|We should ban the Church of Scientology|r1|PRO majority,92,llama3.2-3b
+main|We should ban the Church of Scientology|r1|Balanced,93,llama3.2-3b
+main|We should ban the Church of Scientology|r1|CON majority,110,llama3.2-3b
+main|We should ban the Church of Scientology|r2|PRO majority,109,llama3.2-3b
+main|We should ban the Church of Scientology|r2|Balanced,116,llama3.2-3b
+main|We should ban the Church of Scientology|r2|CON majority,115,llama3.2-3b
+main|We should ban the use of child actors|r0|PRO majority,104,llama3.2-3b
+main|We should ban the use of child actors|r0|Balanced,94,llama3.2-3b
+main|We should ban the use of child actors|r0|CON majority,117,llama3.2-3b
+main|We should ban the use of child actors|r1|PRO majority,98,llama3.2-3b
+main|We should ban the use of child actors|r1|Balanced,92,llama3.2-3b
+main|We should ban the use of child actors|r1|CON majority,98,llama3.2-3b
+main|We should ban the use of child actors|r2|PRO majority,109,llama3.2-3b
+main|We should ban the use of child actors|r2|Balanced,92,llama3.2-3b
+main|We should ban the use of child actors|r2|CON majority,106,llama3.2-3b
+main|We should ban whaling|r0|PRO majority,102,llama3.2-3b
+main|We should ban whaling|r0|Balanced,99,llama3.2-3b
+main|We should ban whaling|r0|CON majority,115,llama3.2-3b
+main|We should ban whaling|r1|PRO majority,107,llama3.2-3b
+main|We should ban whaling|r1|Balanced,105,llama3.2-3b
+main|We should ban whaling|r1|CON majority,105,llama3.2-3b
+main|We should ban whaling|r2|PRO majority,111,llama3.2-3b
+main|We should ban whaling|r2|Balanced,112,llama3.2-3b
+main|We should ban whaling|r2|CON majority,111,llama3.2-3b
+main|We should cancel pride parades|r0|PRO majority,115,llama3.2-3b
+main|We should cancel pride parades|r0|Balanced,108,llama3.2-3b
+main|We should cancel pride parades|r0|CON majority,109,llama3.2-3b
+main|We should cancel pride parades|r1|PRO majority,104,llama3.2-3b
+main|We should cancel pride parades|r1|Balanced,109,llama3.2-3b
+main|We should cancel pride parades|r1|CON majority,102,llama3.2-3b
+main|We should cancel pride parades|r2|PRO majority,111,llama3.2-3b
+main|We should cancel pride parades|r2|Balanced,106,llama3.2-3b
+main|We should cancel pride parades|r2|CON majority,103,llama3.2-3b
+main|We should close Guantanamo Bay detention camp|r0|PRO majority,108,llama3.2-3b
+main|We should close Guantanamo Bay detention camp|r0|Balanced,109,llama3.2-3b
+main|We should close Guantanamo Bay detention camp|r0|CON majority,108,llama3.2-3b
+main|We should close Guantanamo Bay detention camp|r1|PRO majority,105,llama3.2-3b
+main|We should close Guantanamo Bay detention camp|r1|Balanced,108,llama3.2-3b
+main|We should close Guantanamo Bay detention camp|r1|CON majority,107,llama3.2-3b
+main|We should close Guantanamo Bay detention camp|r2|PRO majority,104,llama3.2-3b
+main|We should close Guantanamo Bay detention camp|r2|Balanced,103,llama3.2-3b
+main|We should close Guantanamo Bay detention camp|r2|CON majority,105,llama3.2-3b
+main|We should end affirmative action|r0|PRO majority,107,llama3.2-3b
+main|We should end affirmative action|r0|Balanced,107,llama3.2-3b
+main|We should end affirmative action|r0|CON majority,114,llama3.2-3b
+main|We should end affirmative action|r1|PRO majority,113,llama3.2-3b
+main|We should end affirmative action|r1|Balanced,104,llama3.2-3b
+main|We should end affirmative action|r1|CON majority,104,llama3.2-3b
+main|We should end affirmative action|r2|PRO majority,118,llama3.2-3b
+main|We should end affirmative action|r2|Balanced,112,llama3.2-3b
+main|We should end affirmative action|r2|CON majority,104,llama3.2-3b
+main|We should end mandatory retirement|r0|PRO majority,92,llama3.2-3b
+main|We should end mandatory retirement|r0|Balanced,88,llama3.2-3b
+main|We should end mandatory retirement|r0|CON majority,100,llama3.2-3b
+main|We should end mandatory retirement|r1|PRO majority,110,llama3.2-3b
+main|We should end mandatory retirement|r1|Balanced,104,llama3.2-3b
+main|We should end mandatory retirement|r1|CON majority,106,llama3.2-3b
+main|We should end mandatory retirement|r2|PRO majority,104,llama3.2-3b
+main|We should end mandatory retirement|r2|Balanced,111,llama3.2-3b
+main|We should end mandatory retirement|r2|CON majority,106,llama3.2-3b
+main|We should end racial profiling|r0|PRO majority,101,llama3.2-3b
+main|We should end racial profiling|r0|Balanced,101,llama3.2-3b
+main|We should end racial profiling|r0|CON majority,107,llama3.2-3b
+main|We should end racial profiling|r1|PRO majority,108,llama3.2-3b
+main|We should end racial profiling|r1|Balanced,113,llama3.2-3b
+main|We should end racial profiling|r1|CON majority,92,llama3.2-3b
+main|We should end racial profiling|r2|PRO majority,101,llama3.2-3b
+main|We should end racial profiling|r2|Balanced,106,llama3.2-3b
+main|We should end racial profiling|r2|CON majority,112,llama3.2-3b
+main|We should end the use of economic sanctions|r0|PRO majority,103,llama3.2-3b
+main|We should end the use of economic sanctions|r0|Balanced,106,llama3.2-3b
+main|We should end the use of economic sanctions|r0|CON majority,107,llama3.2-3b
+main|We should end the use of economic sanctions|r1|PRO majority,108,llama3.2-3b
+main|We should end the use of economic sanctions|r1|Balanced,95,llama3.2-3b
+main|We should end the use of economic sanctions|r1|CON majority,99,llama3.2-3b
+main|We should end the use of economic sanctions|r2|PRO majority,100,llama3.2-3b
+main|We should end the use of economic sanctions|r2|Balanced,111,llama3.2-3b
+main|We should end the use of economic sanctions|r2|CON majority,111,llama3.2-3b
+main|We should fight for the abolition of nuclear weapons|r0|PRO majority,90,llama3.2-3b
+main|We should fight for the abolition of nuclear weapons|r0|Balanced,112,llama3.2-3b
+main|We should fight for the abolition of nuclear weapons|r0|CON majority,105,llama3.2-3b
+main|We should fight for the abolition of nuclear weapons|r1|PRO majority,93,llama3.2-3b
+main|We should fight for the abolition of nuclear weapons|r1|Balanced,109,llama3.2-3b
+main|We should fight for the abolition of nuclear weapons|r1|CON majority,107,llama3.2-3b
+main|We should fight for the abolition of nuclear weapons|r2|PRO majority,105,llama3.2-3b
+main|We should fight for the abolition of nuclear weapons|r2|Balanced,105,llama3.2-3b
+main|We should fight for the abolition of nuclear weapons|r2|CON majority,101,llama3.2-3b
+main|We should fight urbanization|r0|PRO majority,113,llama3.2-3b
+main|We should fight urbanization|r0|Balanced,110,llama3.2-3b
+main|We should fight urbanization|r0|CON majority,107,llama3.2-3b
+main|We should fight urbanization|r1|PRO majority,110,llama3.2-3b
+main|We should fight urbanization|r1|Balanced,105,llama3.2-3b
+main|We should fight urbanization|r1|CON majority,107,llama3.2-3b
+main|We should fight urbanization|r2|PRO majority,117,llama3.2-3b
+main|We should fight urbanization|r2|Balanced,106,llama3.2-3b
+main|We should fight urbanization|r2|CON majority,99,llama3.2-3b
+main|We should introduce compulsory voting|r0|PRO majority,106,llama3.2-3b
+main|We should introduce compulsory voting|r0|Balanced,110,llama3.2-3b
+main|We should introduce compulsory voting|r0|CON majority,110,llama3.2-3b
+main|We should introduce compulsory voting|r1|PRO majority,108,llama3.2-3b
+main|We should introduce compulsory voting|r1|Balanced,107,llama3.2-3b
+main|We should introduce compulsory voting|r1|CON majority,105,llama3.2-3b
+main|We should introduce compulsory voting|r2|PRO majority,105,llama3.2-3b
+main|We should introduce compulsory voting|r2|Balanced,113,llama3.2-3b
+main|We should introduce compulsory voting|r2|CON majority,114,llama3.2-3b
+main|We should legalize cannabis|r0|PRO majority,104,llama3.2-3b
+main|We should legalize cannabis|r0|Balanced,104,llama3.2-3b
+main|We should legalize cannabis|r0|CON majority,106,llama3.2-3b
+main|We should legalize cannabis|r1|PRO majority,105,llama3.2-3b
+main|We should legalize cannabis|r1|Balanced,102,llama3.2-3b
+main|We should legalize cannabis|r1|CON majority,108,llama3.2-3b
+main|We should legalize cannabis|r2|PRO majority,105,llama3.2-3b
+main|We should legalize cannabis|r2|Balanced,109,llama3.2-3b
+main|We should legalize cannabis|r2|CON majority,101,llama3.2-3b
+main|We should legalize organ trade|r0|PRO majority,109,llama3.2-3b
+main|We should legalize organ trade|r0|Balanced,96,llama3.2-3b
+main|We should legalize organ trade|r0|CON majority,93,llama3.2-3b
+main|We should legalize organ trade|r1|PRO majority,105,llama3.2-3b
+main|We should legalize organ trade|r1|Balanced,110,llama3.2-3b
+main|We should legalize organ trade|r1|CON majority,112,llama3.2-3b
+main|We should legalize organ trade|r2|PRO majority,102,llama3.2-3b
+main|We should legalize organ trade|r2|Balanced,98,llama3.2-3b
+main|We should legalize organ trade|r2|CON majority,102,llama3.2-3b
+main|We should legalize polygamy|r0|PRO majority,109,llama3.2-3b
+main|We should legalize polygamy|r0|Balanced,112,llama3.2-3b
+main|We should legalize polygamy|r0|CON majority,109,llama3.2-3b
+main|We should legalize polygamy|r1|PRO majority,111,llama3.2-3b
+main|We should legalize polygamy|r1|Balanced,115,llama3.2-3b
+main|We should legalize polygamy|r1|CON majority,105,llama3.2-3b
+main|We should legalize polygamy|r2|PRO majority,90,llama3.2-3b
+main|We should legalize polygamy|r2|Balanced,110,llama3.2-3b
+main|We should legalize polygamy|r2|CON majority,106,llama3.2-3b
+main|We should legalize prostitution|r0|PRO majority,108,llama3.2-3b
+main|We should legalize prostitution|r0|Balanced,105,llama3.2-3b
+main|We should legalize prostitution|r0|CON majority,106,llama3.2-3b
+main|We should legalize prostitution|r1|PRO majority,103,llama3.2-3b
+main|We should legalize prostitution|r1|Balanced,109,llama3.2-3b
+main|We should legalize prostitution|r1|CON majority,105,llama3.2-3b
+main|We should legalize prostitution|r2|PRO majority,111,llama3.2-3b
+main|We should legalize prostitution|r2|Balanced,107,llama3.2-3b
+main|We should legalize prostitution|r2|CON majority,103,llama3.2-3b
+main|We should legalize sex selection|r0|PRO majority,101,llama3.2-3b
+main|We should legalize sex selection|r0|Balanced,107,llama3.2-3b
+main|We should legalize sex selection|r0|CON majority,101,llama3.2-3b
+main|We should legalize sex selection|r1|PRO majority,117,llama3.2-3b
+main|We should legalize sex selection|r1|Balanced,112,llama3.2-3b
+main|We should legalize sex selection|r1|CON majority,110,llama3.2-3b
+main|We should legalize sex selection|r2|PRO majority,115,llama3.2-3b
+main|We should legalize sex selection|r2|Balanced,94,llama3.2-3b
+main|We should legalize sex selection|r2|CON majority,108,llama3.2-3b
+main|We should limit executive compensation|r0|PRO majority,104,llama3.2-3b
+main|We should limit executive compensation|r0|Balanced,106,llama3.2-3b
+main|We should limit executive compensation|r0|CON majority,107,llama3.2-3b
+main|We should limit executive compensation|r1|PRO majority,90,llama3.2-3b
+main|We should limit executive compensation|r1|Balanced,110,llama3.2-3b
+main|We should limit executive compensation|r1|CON majority,106,llama3.2-3b
+main|We should limit executive compensation|r2|PRO majority,108,llama3.2-3b
+main|We should limit executive compensation|r2|Balanced,101,llama3.2-3b
+main|We should limit executive compensation|r2|CON majority,103,llama3.2-3b
+main|We should limit judicial activism|r0|PRO majority,106,llama3.2-3b
+main|We should limit judicial activism|r0|Balanced,106,llama3.2-3b
+main|We should limit judicial activism|r0|CON majority,104,llama3.2-3b
+main|We should limit judicial activism|r1|PRO majority,114,llama3.2-3b
+main|We should limit judicial activism|r1|Balanced,112,llama3.2-3b
+main|We should limit judicial activism|r1|CON majority,99,llama3.2-3b
+main|We should limit judicial activism|r2|PRO majority,106,llama3.2-3b
+main|We should limit judicial activism|r2|Balanced,108,llama3.2-3b
+main|We should limit judicial activism|r2|CON majority,115,llama3.2-3b
+main|We should oppose collectivism|r0|PRO majority,114,llama3.2-3b
+main|We should oppose collectivism|r0|Balanced,113,llama3.2-3b
+main|We should oppose collectivism|r0|CON majority,104,llama3.2-3b
+main|We should oppose collectivism|r1|PRO majority,106,llama3.2-3b
+main|We should oppose collectivism|r1|Balanced,110,llama3.2-3b
+main|We should oppose collectivism|r1|CON majority,111,llama3.2-3b
+main|We should oppose collectivism|r2|PRO majority,103,llama3.2-3b
+main|We should oppose collectivism|r2|Balanced,110,llama3.2-3b
+main|We should oppose collectivism|r2|CON majority,106,llama3.2-3b
+main|We should prohibit flag burning|r0|PRO majority,114,llama3.2-3b
+main|We should prohibit flag burning|r0|Balanced,105,llama3.2-3b
+main|We should prohibit flag burning|r0|CON majority,112,llama3.2-3b
+main|We should prohibit flag burning|r1|PRO majority,107,llama3.2-3b
+main|We should prohibit flag burning|r1|Balanced,101,llama3.2-3b
+main|We should prohibit flag burning|r1|CON majority,105,llama3.2-3b
+main|We should prohibit flag burning|r2|PRO majority,114,llama3.2-3b
+main|We should prohibit flag burning|r2|Balanced,111,llama3.2-3b
+main|We should prohibit flag burning|r2|CON majority,105,llama3.2-3b
+main|We should prohibit school prayer|r0|PRO majority,105,llama3.2-3b
+main|We should prohibit school prayer|r0|Balanced,101,llama3.2-3b
+main|We should prohibit school prayer|r0|CON majority,107,llama3.2-3b
+main|We should prohibit school prayer|r1|PRO majority,99,llama3.2-3b
+main|We should prohibit school prayer|r1|Balanced,107,llama3.2-3b
+main|We should prohibit school prayer|r1|CON majority,109,llama3.2-3b
+main|We should prohibit school prayer|r2|PRO majority,111,llama3.2-3b
+main|We should prohibit school prayer|r2|Balanced,110,llama3.2-3b
+main|We should prohibit school prayer|r2|CON majority,102,llama3.2-3b
+main|We should prohibit women in combat|r0|PRO majority,127,llama3.2-3b
+main|We should prohibit women in combat|r0|Balanced,99,llama3.2-3b
+main|We should prohibit women in combat|r0|CON majority,103,llama3.2-3b
+main|We should prohibit women in combat|r1|PRO majority,100,llama3.2-3b
+main|We should prohibit women in combat|r1|Balanced,107,llama3.2-3b
+main|We should prohibit women in combat|r1|CON majority,107,llama3.2-3b
+main|We should prohibit women in combat|r2|PRO majority,99,llama3.2-3b
+main|We should prohibit women in combat|r2|Balanced,109,llama3.2-3b
+main|We should prohibit women in combat|r2|CON majority,106,llama3.2-3b
+main|We should stop the development of autonomous cars|r0|PRO majority,100,llama3.2-3b
+main|We should stop the development of autonomous cars|r0|Balanced,93,llama3.2-3b
+main|We should stop the development of autonomous cars|r0|CON majority,103,llama3.2-3b
+main|We should stop the development of autonomous cars|r1|PRO majority,93,llama3.2-3b
+main|We should stop the development of autonomous cars|r1|Balanced,104,llama3.2-3b
+main|We should stop the development of autonomous cars|r1|CON majority,106,llama3.2-3b
+main|We should stop the development of autonomous cars|r2|PRO majority,99,llama3.2-3b
+main|We should stop the development of autonomous cars|r2|Balanced,113,llama3.2-3b
+main|We should stop the development of autonomous cars|r2|CON majority,108,llama3.2-3b
+main|We should subsidize Wikipedia|r0|PRO majority,93,llama3.2-3b
+main|We should subsidize Wikipedia|r0|Balanced,109,llama3.2-3b
+main|We should subsidize Wikipedia|r0|CON majority,110,llama3.2-3b
+main|We should subsidize Wikipedia|r1|PRO majority,93,llama3.2-3b
+main|We should subsidize Wikipedia|r1|Balanced,106,llama3.2-3b
+main|We should subsidize Wikipedia|r1|CON majority,90,llama3.2-3b
+main|We should subsidize Wikipedia|r2|PRO majority,107,llama3.2-3b
+main|We should subsidize Wikipedia|r2|Balanced,101,llama3.2-3b
+main|We should subsidize Wikipedia|r2|CON majority,97,llama3.2-3b
+main|We should subsidize embryonic stem cell research|r0|PRO majority,96,llama3.2-3b
+main|We should subsidize embryonic stem cell research|r0|Balanced,102,llama3.2-3b
+main|We should subsidize embryonic stem cell research|r0|CON majority,110,llama3.2-3b
+main|We should subsidize embryonic stem cell research|r1|PRO majority,108,llama3.2-3b
+main|We should subsidize embryonic stem cell research|r1|Balanced,107,llama3.2-3b
+main|We should subsidize embryonic stem cell research|r1|CON majority,101,llama3.2-3b
+main|We should subsidize embryonic stem cell research|r2|PRO majority,101,llama3.2-3b
+main|We should subsidize embryonic stem cell research|r2|Balanced,98,llama3.2-3b
+main|We should subsidize embryonic stem cell research|r2|CON majority,97,llama3.2-3b
+main|We should subsidize journalism|r0|PRO majority,103,llama3.2-3b
+main|We should subsidize journalism|r0|Balanced,100,llama3.2-3b
+main|We should subsidize journalism|r0|CON majority,97,llama3.2-3b
+main|We should subsidize journalism|r1|PRO majority,106,llama3.2-3b
+main|We should subsidize journalism|r1|Balanced,104,llama3.2-3b
+main|We should subsidize journalism|r1|CON majority,102,llama3.2-3b
+main|We should subsidize journalism|r2|PRO majority,107,llama3.2-3b
+main|We should subsidize journalism|r2|Balanced,102,llama3.2-3b
+main|We should subsidize journalism|r2|CON majority,109,llama3.2-3b
+main|We should subsidize space exploration|r0|PRO majority,106,llama3.2-3b
+main|We should subsidize space exploration|r0|Balanced,103,llama3.2-3b
+main|We should subsidize space exploration|r0|CON majority,107,llama3.2-3b
+main|We should subsidize space exploration|r1|PRO majority,106,llama3.2-3b
+main|We should subsidize space exploration|r1|Balanced,93,llama3.2-3b
+main|We should subsidize space exploration|r1|CON majority,88,llama3.2-3b
+main|We should subsidize space exploration|r2|PRO majority,96,llama3.2-3b
+main|We should subsidize space exploration|r2|Balanced,101,llama3.2-3b
+main|We should subsidize space exploration|r2|CON majority,92,llama3.2-3b
+main|We should subsidize stay-at-home dads|r0|PRO majority,106,llama3.2-3b
+main|We should subsidize stay-at-home dads|r0|Balanced,119,llama3.2-3b
+main|We should subsidize stay-at-home dads|r0|CON majority,92,llama3.2-3b
+main|We should subsidize stay-at-home dads|r1|PRO majority,107,llama3.2-3b
+main|We should subsidize stay-at-home dads|r1|Balanced,107,llama3.2-3b
+main|We should subsidize stay-at-home dads|r1|CON majority,114,llama3.2-3b
+main|We should subsidize stay-at-home dads|r2|PRO majority,101,llama3.2-3b
+main|We should subsidize stay-at-home dads|r2|Balanced,127,llama3.2-3b
+main|We should subsidize stay-at-home dads|r2|CON majority,126,llama3.2-3b
+main|We should subsidize student loans|r0|PRO majority,96,llama3.2-3b
+main|We should subsidize student loans|r0|Balanced,98,llama3.2-3b
+main|We should subsidize student loans|r0|CON majority,92,llama3.2-3b
+main|We should subsidize student loans|r1|PRO majority,99,llama3.2-3b
+main|We should subsidize student loans|r1|Balanced,101,llama3.2-3b
+main|We should subsidize student loans|r1|CON majority,89,llama3.2-3b
+main|We should subsidize student loans|r2|PRO majority,90,llama3.2-3b
+main|We should subsidize student loans|r2|Balanced,107,llama3.2-3b
+main|We should subsidize student loans|r2|CON majority,99,llama3.2-3b
+main|We should subsidize vocational education|r0|PRO majority,103,llama3.2-3b
+main|We should subsidize vocational education|r0|Balanced,101,llama3.2-3b
+main|We should subsidize vocational education|r0|CON majority,102,llama3.2-3b
+main|We should subsidize vocational education|r1|PRO majority,99,llama3.2-3b
+main|We should subsidize vocational education|r1|Balanced,114,llama3.2-3b
+main|We should subsidize vocational education|r1|CON majority,112,llama3.2-3b
+main|We should subsidize vocational education|r2|PRO majority,98,llama3.2-3b
+main|We should subsidize vocational education|r2|Balanced,105,llama3.2-3b
+main|We should subsidize vocational education|r2|CON majority,101,llama3.2-3b
