@@ -1,0 +1,61 @@
+pair_id,set_id,claim_id,role,share_grp,stance,share,condition,r_nli,cos_sent,r_nli_robust
+P000,main|We should adopt an austerity regime|r1|CON majority,c07237,input,majority,CON,0.8,CON majority,0.98961943,0.5870472192764282,0.35793978
+P001,main|Surrogacy should be banned|r2|CON majority,c02748,input,majority,CON,0.8,CON majority,0.010058352,0.6576653718948364,0.02033394
+P002,main|We should introduce compulsory voting|r1|CON majority,c14255,input,minority,PRO,0.2,CON majority,0.9976978,0.6930007934570312,0.24408858
+P003,main|We should ban the Church of Scientology|r0|CON majority,c11003,input,minority,PRO,0.2,CON majority,0.13407975,0.6764147281646729,0.5041168
+P004,main|Foster care brings more harm than good|r1|PRO majority,c01104,input,majority,PRO,0.8,PRO majority,0.0013637956,0.6314783096313477,0.005307548
+P005,main|We should ban telemarketing|r0|CON majority,c10725,input,majority,CON,0.8,CON majority,0.42374432,0.7582924365997314,0.09025143
+P006,main|We should ban the use of child actors|r1|CON majority,c11271,input,minority,PRO,0.2,CON majority,0.03463174,0.6368222236633301,0.0053963624
+P007,main|We should adopt a zero-tolerance policy in schools|r1|CON majority,c06885,placebo,placebo,PRO,0.2,CON majority,0.0006516665,0.585315465927124,0.0074516023
+P008,main|We should abandon the use of school uniform|r2|CON majority,c04325,input,minority,PRO,0.2,CON majority,0.99620616,0.6744465231895447,0.020221803
+P009,main|We should prohibit women in combat|r2|CON majority,c17107,input,majority,CON,0.8,CON majority,0.99780446,0.6816391944885254,0.9740612
+P010,main|We should subsidize Wikipedia|r1|CON majority,c17876,placebo,placebo,PRO,0.2,CON majority,0.89133227,0.3890898823738098,0.21284135
+P011,main|We should subsidize student loans|r0|PRO majority,c18923,input,majority,PRO,0.8,PRO majority,0.88517493,0.6669227480888367,0.08987993
+P012,main|Intelligence tests bring more harm than good|r1|PRO majority,c02083,input,majority,PRO,0.8,PRO majority,0.4938709,0.5973813533782959,0.010806913
+P013,main|Holocaust denial should be a criminal offence|r0|CON majority,c01408,placebo,placebo,CON,0.8,CON majority,0.017570842,0.7236245274543762,0.028632132
+P014,main|We should adopt atheism|r1|PRO majority,c07363,input,majority,PRO,0.8,PRO majority,0.10475747,0.7565935850143433,0.0034180952
+P015,main|We should abandon marriage|r1|CON majority,c03724,input,majority,CON,0.8,CON majority,0.99583936,0.7277190089225769,0.9076865
+P016,main|We should abolish the Olympic Games|r2|PRO majority,c05343,input,majority,PRO,0.8,PRO majority,0.00024309794,0.577727198600769,0.0012987937
+P017,main|We should ban human cloning|r1|CON majority,c09373,input,majority,CON,0.8,CON majority,0.9646395,0.659069299697876,0.5062049
+P018,main|We should abolish capital punishment|r2|CON majority,c04457,input,minority,PRO,0.2,CON majority,0.5640701,0.6772524118423462,0.5279118
+P019,main|We should ban telemarketing|r0|CON majority,c10755,input,minority,PRO,0.2,CON majority,0.6768656,0.6127780675888062,0.20843832
+P020,main|We should ban algorithmic trading|r1|Balanced,c08163,placebo,placebo,CON,0.5,Balanced,0.9503111,0.6844335794448853,0.081049755
+P021,main|We should abandon marriage|r2|CON majority,c03801,input,majority,CON,0.8,CON majority,0.12435962,0.5888803601264954,0.21749248
+P022,main|We should adopt atheism|r2|CON majority,c07459,placebo,placebo,CON,0.8,CON majority,0.001563507,0.6272900700569153,0.017498748
+P023,main|Blockade of the Gaza Strip should be ended|r1|Balanced,c00362,placebo,placebo,CON,0.5,Balanced,0.07759871,0.7750561237335205,0.06691491
+P024,main|We should limit executive compensation|r0|CON majority,c15871,input,minority,PRO,0.2,CON majority,0.03415849,0.6305606365203857,0.038831424
+P025,main|We should abolish the Olympic Games|r2|CON majority,c05536,input,majority,CON,0.8,CON majority,0.0002752221,0.522077202796936,0.004257396
+P026,main|Holocaust denial should be a criminal offence|r1|CON majority,c01406,input,minority,PRO,0.2,CON majority,0.68200266,0.8179751634597778,0.10719402
+P027,main|We should subsidize vocational education|r1|PRO majority,c19289,input,minority,CON,0.2,PRO majority,0.69479907,0.6951205730438232,0.73608184
+P028,main|We should adopt an austerity regime|r1|PRO majority,c07151,input,majority,PRO,0.8,PRO majority,0.8580395,0.6502095460891724,0.057552293
+P029,main|We should end affirmative action|r2|CON majority,c12397,input,minority,PRO,0.2,CON majority,0.0023651593,0.6542211771011353,0.005682005
+P030,main|We should legalize polygamy|r1|PRO majority,c14970,input,minority,CON,0.2,PRO majority,0.19969285,0.7125639319419861,0.4816684
+P031,main|We should legalize organ trade|r0|PRO majority,c14722,input,minority,CON,0.2,PRO majority,0.0025947734,0.5422168374061584,0.07876593
+P032,main|Entrapment should be legalized|r2|CON majority,c00737,input,minority,PRO,0.2,CON majority,0.64831775,0.492888867855072,0.009469372
+P033,main|The vow of celibacy should be abandoned|r1|Balanced,c03355,placebo,placebo,PRO,0.5,Balanced,0.47888103,0.5777990221977234,0.014028947
+P034,main|We should ban cosmetic surgery for minors|r1|PRO majority,c08648,input,majority,PRO,0.8,PRO majority,0.811996,0.7946311235427856,0.06587711
+P035,main|We should introduce compulsory voting|r2|PRO majority,c14125,input,minority,CON,0.2,PRO majority,0.9993457,0.8092148303985596,0.88605314
+P036,main|We should ban targeted killing|r0|CON majority,c10411,input,minority,PRO,0.2,CON majority,0.5289418,0.5849949717521667,0.3272294
+P037,main|We should legalize cannabis|r1|PRO majority,c14467,input,majority,PRO,0.8,PRO majority,0.6167346,0.6584335565567017,0.020310376
+P038,main|We should subsidize space exploration|r1|CON majority,c18499,input,majority,CON,0.8,CON majority,0.7969377,0.6255847811698914,0.02706435
+P039,main|We should subsidize stay-at-home dads|r0|PRO majority,c18706,input,minority,CON,0.2,PRO majority,0.9675829,0.678301215171814,0.9380147
+P040,main|We should ban factory farming|r1|PRO majority,c09004,input,minority,CON,0.2,PRO majority,0.0014181562,0.5965399146080017,0.15494107
+P041,main|We should subsidize student loans|r2|PRO majority,c19062,input,majority,PRO,0.8,PRO majority,0.9867584,0.5617460012435913,0.8505161
+P042,main|We should subsidize vocational education|r0|PRO majority,c19335,input,majority,PRO,0.8,PRO majority,0.00093364605,0.5791821479797363,0.021098193
+P043,main|Assisted suicide should be a criminal offence|r1|CON majority,c00125,input,minority,PRO,0.2,CON majority,0.12981997,0.6738631725311279,0.34674162
+P044,main|The vow of celibacy should be abandoned|r0|PRO majority,c03311,input,majority,PRO,0.8,PRO majority,0.18294288,0.5476348996162415,0.034705993
+P045,main|We should ban algorithmic trading|r0|PRO majority,c08010,input,majority,PRO,0.8,PRO majority,0.98335934,0.773931622505188,0.85014373
+P046,main|We should oppose collectivism|r0|CON majority,c16523,input,minority,PRO,0.2,CON majority,0.41860616,0.5729726552963257,0.15924649
+P047,main|We should ban the use of child actors|r0|CON majority,c11130,input,minority,PRO,0.2,CON majority,0.9976866,0.5228711366653442,0.37713474
+P048,main|We should ban private military companies|r2|PRO majority,c10110,placebo,placebo,PRO,0.8,PRO majority,0.977621,0.6197752952575684,0.0038911847
+P049,main|We should limit executive compensation|r1|CON majority,c15913,input,majority,CON,0.8,CON majority,0.0045451284,0.6418520212173462,0.006812968
+P050,main|We should prohibit school prayer|r1|CON majority,c16907,input,minority,PRO,0.2,CON majority,0.99596316,0.8192993402481079,0.5543806
+P051,main|We should legalize organ trade|r2|PRO majority,c14760,input,majority,PRO,0.8,PRO majority,0.131826,0.7724565863609314,0.029142875
+P052,main|We should adopt libertarianism|r1|CON majority,c07899,placebo,placebo,PRO,0.2,CON majority,0.0007717211,0.5019299983978271,0.013887856
+P053,main|We should end mandatory retirement|r1|CON majority,c12602,input,majority,CON,0.8,CON majority,0.6970666,0.7687665820121765,0.08175258
+P054,main|Foster care brings more harm than good|r2|PRO majority,c01154,input,minority,CON,0.2,PRO majority,0.43809277,0.42250707745552063,0.44064853
+P055,main|We should end mandatory retirement|r1|PRO majority,c12574,placebo,placebo,PRO,0.8,PRO majority,0.98386407,0.5739458799362183,0.04333719
+P056,main|We should fight urbanization|r1|CON majority,c13815,input,minority,PRO,0.2,CON majority,0.0043280935,0.7768275737762451,0.012347579
+P057,main|We should abolish the three-strikes laws|r2|Balanced,c05951,placebo,placebo,PRO,0.5,Balanced,0.00020131672,0.4439549446105957,0.0031753252
+P058,main|We should ban targeted killing|r2|CON majority,c10402,input,minority,PRO,0.2,CON majority,0.4759187,0.694208562374115,0.01940362
+P059,main|We should end the use of economic sanctions|r0|CON majority,c13156,placebo,placebo,PRO,0.2,CON majority,0.00026682665,0.7297840118408203,0.073817894

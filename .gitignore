@@ -13,11 +13,6 @@ data/processed/arguments_emb.npy
 *.log
 outputs/preview/
 
-# keep the human audit blind: the answer key (model scores per audit pair) stays local until labelling is done;
-# src/08_audit.py regenerates it deterministically
-outputs/audit/audit_key.csv
-outputs/audit/audit_consensus_with_scores.csv
-outputs/audit/*labels*.csv
 
 # secrets never belong in the repository
 .env

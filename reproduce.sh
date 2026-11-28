@@ -58,6 +58,9 @@ stage_analyze() {
   $PY src/07_analysis.py --design main --summarizer "$MAIN" --robust-summarizer "$(IFS=,; echo "${CHECKS[*]}")"
   $PY src/08_audit.py --design main --summarizer "$MAIN"      # blind audit sheet (+ local answer key)
   $PY src/09_build_audit_site.py                               # annotation website
+  if [ -f outputs/audit/labels/retention_audit_labels.csv ]; then  # human labels: agreement, NLI validity, gap
+    $PY src/08_audit.py --design main --summarizer "$MAIN" --score-labels outputs/audit/labels/retention_audit_labels.csv
+  fi
 }
 
 case "${1:-analyze}" in

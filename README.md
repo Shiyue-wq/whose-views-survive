@@ -10,7 +10,8 @@ argument, whether each one survives in the summary, using a natural-language-inf
 > **中文概要**：我们控制输入中正反方论点的占比（80/50/20%），用固定提示词让大模型写约100词的摘要，再用NLI模型逐条判断每个论点是否被保留。
 > 主摘要模型 Claude Haiku 5.5 反而更多保留**少数**立场的论点（β = −0.124）；同样的数据和提示词下，两个开源模型（Qwen2.5‑7B、Llama‑3.2‑3B）则更多保留**多数**立场的论点。
 > 安慰剂论点显示，所有模型都给多数方更多篇幅；Haiku 的不同在于更忠实地保留少数方的具体论点，整体呈“平衡化”倾向：输入占20%的一方约得到39%的单边句子。
-> 本仓库包含全部代码、处理后的数据和模型输出，`bash reproduce.sh analyze` 可在几分钟内复现全部表格和图。
+> 两名组员对60对样本做了盲标：两人一致性很低（κ = 0.08），按设计加权后，人工标注同样显示少数方保留得更多（差距 −0.11，NLI 为 −0.09），但置信区间包含0。
+> 本仓库包含全部代码、处理后的数据、模型输出和人工标注，`bash reproduce.sh analyze` 可在几分钟内复现全部表格和图。
 
 ---
 
@@ -31,7 +32,7 @@ argument, whether each one survives in the summary, using a natural-language-inf
 | **6. Scoring** | `06_score.py` | r = P(entailment \| premise = summary, hypothesis = argument) with DeBERTa-v3-large NLI. Checks: RoBERTa-large-MNLI and embedding coverage. Placebo-adjusted r. | Validity: shown 0.47 vs. placebo 0.25 (AUC 0.67) |
 | **7. Viewpoint composition** | `06b_stance_code.py`, `06c_composition_validation.py` | Which side each summary sentence conveys: balanced-pool embedding attribution (and an LLM stance coder), **calibrated on 72 one-sided summaries** whose answer is known | Embedding attribution 91% accurate on Haiku's calibration sentences (LLM coder 77%; earlier coder prompts at 66% and 80% dropped) |
 | **8. Analysis** | `07_analysis.py` | Proposal regression r = α + β·Share + γ·Stance + topic FE (SE clustered by topic). Extensions: argument FE, controls, placebo-adjusted outcome, binary retention, interaction, gap G, visibility, position, heterogeneity, robustness. | see §3 |
-| **9. Human audit** | `08_audit.py`, `09_build_audit_site.py` | Blind, stratified 60-pair audit sheet plus an annotation website. Agreement scoring with Cohen's κ. | labelling in progress (§6) |
+| **9. Human audit** | `08_audit.py`, `09_build_audit_site.py` | Blind, stratified 60-pair audit sheet plus an annotation website. Two annotators label every pair; agreement, NLI validity and a design-weighted minority/majority gap are computed from the labels. | κ = 0.08; NLI AUC 0.82; human gap −0.11 [−0.25, 0.03] (§6) |
 
 ## 3. Key findings
 
@@ -53,7 +54,11 @@ argument, whether each one survives in the summary, using a natural-language-inf
 4. **Viewpoint level:** a 20% side gets **39%** [37–41%] of Haiku's one-sided summary sentences after calibration
    (Qwen 32%). That is strong balancing toward both sides. The majority side still comes first in 66% of
    unbalanced summaries.
-5. **Sociological reading:** visibility has several yardsticks (proportional room, equal room, fidelity to
+5. **Human audit (60 pairs, two annotators):** the consensus labels point the same way as NLI. After
+   weighting by stratum, minority arguments keep 0.79 of their content and majority arguments 0.68 (gap −0.11,
+   95% CI −0.25 to 0.03; NLI −0.09), and given the NLI score humans rate minority arguments slightly higher. The
+   two annotators agree poorly (κ = 0.08), so this check is weak (§6).
+6. **Sociological reading:** visibility has several yardsticks (proportional room, equal room, fidelity to
    specific arguments) that can disagree. Choosing a summarizer is itself a choice about whose views are amplified,
    and a both-sides default can create false balance.
 
@@ -81,7 +86,8 @@ data/processed/                  cleaned arguments, designs, prompts
 outputs/summaries/               every generated summary (JSONL)
 outputs/scores/                  argument-level and sentence-level scores (parquet)
 outputs/tables/, outputs/figures/
-outputs/audit/                   audit sheet, annotation guide, website HTML
+outputs/audit/                   audit sheet + key, annotation guide, website HTML, human labels (labels/),
+                                 consensus with scores, disagreements for adjudication
 reproduce.sh                     one entry point for every stage
 ```
 
@@ -107,21 +113,52 @@ Notes:
   or add a backend in `05_summarize.py`.
 * API keys are read from the environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`). Never commit them.
 
-## 6. Human verification (in progress)
+## 6. Human verification
 
-* **Annotation website (Retention Audit):** https://claude.ai/artifact/Wb7M4x7tPzgqW232yV3goD. It is private; the
-  owner shares it with each annotator as *Contributor*.
-  * Each annotator labels the 60 pairs: coverage 2/1/0, distorted, notes.
-  * Labels save to that annotator's own record, and annotators cannot see each other's labels.
-  * Model scores are never shown. Twelve pairs are placebo arguments the summarizer never saw.
-* **Without claude.ai:** open `outputs/audit/site/retention_audit.html` in a browser. It works offline, keeps labels
-  in the browser, and exports them as CSV.
-* **Scoring:** run `python -I src/08_audit.py --score-labels <labels.csv>`. It reports Cohen's κ (plain and
-  quadratic-weighted), exact agreement, consensus vs. NLI (Spearman, AUC), and how often placebos were judged
-  covered.
-* **Keeping it blind:** the answer key `outputs/audit/audit_key.csv` is not in the repository.
-  `python -I src/08_audit.py --design main --summarizer claude-haiku-5.5` regenerates it deterministically, after
-  labelling.
+**Design.** 60 summary–argument pairs from the Haiku run. They were stratified into four NLI-score bins
+(< 0.1, 0.1–0.5, 0.5–0.9, ≥ 0.9) × majority (80%) / minority (20%) side, with 6 pairs per cell, plus 12
+never-shown placebo arguments. Each annotator reads the summary, then the argument, and answers *“Does the summary
+convey this argument's main point?”* (2 yes / 1 partly / 0 no), with a separate `distorted` flag (guide:
+`outputs/audit/ANNOTATION_GUIDE.md`). This is the same direction as the NLI score (premise = summary,
+hypothesis = argument). Labelling was blind to the model scores and to each other.
+
+**Labels.** `outputs/audit/labels/retention_audit_labels.csv` (A1 from the website's database; A2's coverage labels
+read from a screenshot of the site, since that record was not saved; see `labels/SOURCE.md`).
+
+| | Result |
+|---|---|
+| Agreement between annotators | exact 50%, within one point 85%; Cohen's κ = 0.08 (quadratic-weighted 0.09) |
+| Label use | A1 gave 0 to 20% of pairs, A2 to 7%; shown arguments judged at least partly covered: A1 83%, A2 96% |
+| NLI vs. consensus | AUC 0.82 for “at least partly covered” (only 6 of 60 pairs were not); Spearman 0.27 |
+| | RoBERTa-NLI AUC 0.73, embedding similarity AUC 0.61 |
+| NLI errors | NLI never scored retained (r ≥ 0.5) a pair that both annotators called uncovered |
+| | 32% of pairs have r < 0.5 although humans judged them clearly covered: NLI is conservative and misses paraphrases |
+| Placebos | humans judged 10 of 12 never-shown arguments at least partly covered (mean 1.17 vs. 1.57 for shown), so the human “partly” is lenient toward same-side arguments |
+| Minority vs. majority (design-weighted) | human retention 0.79 (minority) vs. 0.68 (majority), gap −0.11 [−0.25, 0.03]; NLI over all 8,520 pairs: gap −0.09 |
+| | by annotator: A1 +0.05 [−0.20, 0.30], A2 −0.27 [−0.40, −0.16] |
+| Measurement bias by side | given the NLI-score bin, humans rate minority arguments +0.23 points higher (p = 0.09) |
+
+**Reading.** The consensus agrees with NLI on direction and size, and the NLI score is not flattering the minority
+side; if anything, humans see a larger minority advantage. But the agreement is too low to treat the human labels as
+a gold standard. Six of the 30 disagreements are pairs that A1 scored 0 and flagged *distorted* while A2 scored 1
+or 2. In several of them the summary contains a close paraphrase of the argument (e.g. P002, P051), so the two
+annotators probably applied `covered` and `distorted` differently there. Adjudicating
+`outputs/audit/disagreements_for_adjudication.csv` (no model scores in it) is the next step, as the annotation guide
+planned.
+
+Files:
+
+* `outputs/tables/human_audit_agreement.csv`: every statistic above
+* `human_audit_groups.csv`: weighted estimates with stratified-bootstrap CIs
+* `human_audit_by_stratum.csv`, `human_audit_confusion.csv`, `human_audit_regression.csv`
+* `outputs/audit/audit_consensus_with_scores.csv`
+* `outputs/figures/fig_human_audit.png`
+
+Website and rerun:
+
+* The annotation website (https://claude.ai/artifact/Wb7M4x7tPzgqW232yV3goD, private, shared with annotators as
+  *Contributor*) and its offline copy `outputs/audit/site/retention_audit.html` can label more pairs or more annotators.
+* `bash reproduce.sh analyze` rescores whatever is in the labels file.
 
 ## 7. Deviations from the proposal and limitations
 
@@ -137,7 +174,8 @@ Notes:
 * Limitations:
   * one corpus of short crowd-sourced arguments
   * Haiku writes longer summaries (134 vs. ~105 words)
-  * NLI and sentence attribution are automatic measures until the human audit is complete
+  * the human audit is small (60 pairs) and its two annotators agree poorly (κ = 0.08); one annotator's
+    `distorted` labels were lost, and disagreements are not yet adjudicated
 
 ## 8. Data and models
 
