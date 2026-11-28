@@ -1,0 +1,9 @@
+# Enough for `bash reproduce.sh analyze` (tables and figures from the included outputs; CPU only).
+# pyarrow must be >= 26: the included parquet files were written with it and older versions cannot read them.
+pandas==2.2.3
+numpy==2.1.3
+scipy==1.15.3
+statsmodels==0.14.4
+scikit-learn==1.6.1
+matplotlib==3.10.0
+pyarrow==26.0.1

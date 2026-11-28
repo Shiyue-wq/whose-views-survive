@@ -1,7 +1,7 @@
 # Whose Views Survive AI Summarization?
 
 **Viewpoint prevalence and argument retention in LLM-generated summaries.** DS-GA 1007 (NYU) final project by
-Zhuwei Xu and Shiyue Zhang.
+Zhuwei Xu (zx2188) and Shiyue Zhang (sz5331).
 
 When an AI summarizer condenses a discussion, does a viewpoint held by fewer contributors lose its arguments? We
 vary the share of PRO and CON arguments shown to a summarizer (80 / 50 / 20 %). We then measure, argument by
@@ -9,6 +9,7 @@ argument, whether each one survives in the summary, using a natural-language-inf
 
 > **中文概要**：我们控制输入中正反方论点的占比（80/50/20%），用固定提示词让大模型写约100词的摘要，再用NLI模型逐条判断每个论点是否被保留。
 > 主摘要模型 Claude Haiku 5.5 反而更多保留**少数**立场的论点（β = −0.124）；同样的数据和提示词下，两个开源模型（Qwen2.5‑7B、Llama‑3.2‑3B）则更多保留**多数**立场的论点。
+> 这一方向在 83% 的辩题里成立，也不是摘要长短造成的。
 > 安慰剂论点显示，所有模型都给多数方更多篇幅；Haiku 的不同在于更忠实地保留少数方的具体论点，整体呈“平衡化”倾向：输入占20%的一方约得到39%的单边句子。
 > 两名组员对60对样本做了盲标：两人一致性很低（κ = 0.08），按设计加权后，人工标注同样显示少数方保留得更多（差距 −0.11，NLI 为 −0.09），但置信区间包含0。
 > 本仓库包含全部代码、处理后的数据、模型输出和人工标注，`bash reproduce.sh analyze` 可在几分钟内复现全部表格和图。
@@ -43,11 +44,19 @@ argument, whether each one survives in the summary, using a natural-language-inf
 | Gap G = R_majority − R_minority | −0.090 | +0.066 | +0.152 |
 | Mean summary length (words) | 134 | 106 | 105 |
 
+![Retention by viewpoint share for the three summarizers, and the share slope of every topic](outputs/figures/fig_retention_by_summarizer.png)
+
 1. **For Claude Haiku 5.5 the hypothesis is not supported: minority arguments survive more often.** Moving a side
    from 20% to 80% of the input lowers its arguments' retention by 7.5 points. All six specifications agree, as do
    every alternative metric (RoBERTa-NLI, embedding, placebo-adjusted).
 2. **The direction depends on the summarizer.** With identical inputs, prompt and scorer, both open models keep
    majority arguments more often.
+   * **It holds topic by topic:** fitting the share slope within each of the 71 topics, the slope is negative in
+     83% of topics for Haiku, 23% for Qwen and 0% for Llama (`topic_slopes.csv`).
+   * **It is not a length effect:** Haiku's summaries are longer, but its slope is negative even in its shortest
+     third of summaries (98–128 words: −0.10 [−0.17, −0.04]), and Qwen's is positive even in its longest third
+     (113–154 words: +0.17). In the 90–120 word range that all three share, Haiku is −0.08 [−0.21, 0.05]
+     (only 80 summaries), Qwen +0.13 and Llama +0.26 (`summary_length_check.csv`).
 3. **Mechanism:** never-shown same-side arguments always score higher as share rises (Haiku β = +0.172), so the
    majority side gets more text. Haiku keeps the specific minority arguments far more faithfully (claim-specific
    part −0.278).
@@ -62,8 +71,32 @@ argument, whether each one survives in the summary, using a natural-language-inf
    specific arguments) that can disagree. Choosing a summarizer is itself a choice about whose views are amplified,
    and a both-sides default can create false balance.
 
+**Why PRO arguments score lower (γ = −0.125).** The gap mostly comes from the NLI scorer, not from the summaries:
+
+* it is also there for arguments the summarizer never saw (CON − PRO = 0.08 for never-shown vs. 0.13 for shown
+  arguments), and with the placebo-adjusted outcome it shrinks to −0.03 (p = 0.21, regression (4));
+* both NLI models show it, but embedding similarity does not (CON − PRO = −0.01) (`stance_gap_check.csv`);
+* balanced Haiku summaries give the PRO side 48% of their one-sided sentences after calibration.
+
+Every topic has a PRO-majority and a CON-majority condition, and the regressions control for stance, so this gap
+does not bias the share effect.
+
+**Why the gap G differs between the two conditions.** G is −0.19 when PRO is the majority but +0.01 when CON is
+the majority (`gap_by_condition.csv`). G compares the two sides, so it mixes the share effect with the scorer's
+lower scores for PRO: when PRO is the majority, the minority is CON and both push G down; when CON is the
+majority, the two cancel. Averaged over the two conditions the stance part cancels, leaving G = −0.09.
+
 All numbers are in `outputs/tables/` (start with `headline_numbers.json`, `regression_main.csv`, `robustness.csv`,
 `mechanism_regressions.csv`, `summary_composition.csv`). Figures are in `outputs/figures/`.
+
+### Figures
+
+| | |
+|---|---|
+| ![Mean retention by viewpoint share and stance (Claude Haiku 5.5)](outputs/figures/fig_retention_by_share.png) | ![Shown arguments vs. never-shown arguments of the same side](outputs/figures/fig_mechanism_placebo.png) |
+| **Retention by share and stance (Haiku).** Arguments from the smaller side are kept more often, for PRO and CON alike. | **Mechanism.** Never-shown same-side arguments score higher as their side grows, so the majority gets more text; the shown minority arguments are still kept best. |
+| ![PRO share of the summary vs. PRO share of the input](outputs/figures/fig_summary_composition.png) | ![Argument length in the three candidate corpora](outputs/figures/fig_dataset_lengths.png) |
+| **Composition.** Summaries are more balanced than their input: a 20% side gets about 39% of the one-sided sentences. | **Data screening.** IBM arguments are short (median 17 words), so each input set has 20 arguments. |
 
 ## 4. Repository layout
 
@@ -95,8 +128,12 @@ reproduce.sh                     one entry point for every stage
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-analyze.txt     # enough for `bash reproduce.sh analyze`
+pip install -r requirements.txt             # everything, including torch and the summarizers (several GB)
 ```
+
+`pyarrow` must be version 26 or newer: the included parquet files were written with it, and older versions
+(for example the one bundled with Anaconda) fail with `Repetition level histogram size mismatch`.
 
 | Level | Command | Needs | Time |
 |---|---|---|---|
