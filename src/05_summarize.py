@@ -1,19 +1,10 @@
-"""Step 5 - automated LLM summarization pipeline (deliverable 4).
+"""Step 5: ask each summarizer to summarize every input set.
 
-The prompt is frozen (common.PROMPT, verbatim from the proposal) and decoding is greedy
-(temperature 0), so the only thing that varies across calls is the input set.
-
-Backends
-  openai : GPT-4o mini through the OpenAI Python API (proposal default; needs OPENAI_API_KEY)
-  mlx    : local open-weight instruct models on Apple silicon (4-bit, mlx-lm), used here
-           because no OpenAI key was available in this environment.
-
-Usage
-  python -I src/05_summarize.py --design main --summarizer qwen2.5-7b
-  OPENAI_API_KEY=... python -I src/05_summarize.py --design main --summarizer gpt-4o-mini
-  ANTHROPIC_API_KEY=... python -I src/05_summarize.py --design main --summarizer claude-haiku-5.5
-
-Output: outputs/summaries/<design>__<summarizer>.jsonl  (resumable: finished set_ids are skipped)
+The prompt is fixed (common.PROMPT, word for word from the proposal). Two backends:
+  anthropic : Claude Haiku 5.5 through the Anthropic API (needs ANTHROPIC_API_KEY); see summarize_anthropic.py
+  mlx       : local open-weight models (Qwen, Llama) on Apple silicon, with greedy decoding
+Each summary is appended to outputs/summaries/<design>__<summarizer>.jsonl as soon as it is written, and input
+sets already in that file are skipped, so an interrupted run continues where it stopped.
 """
 import argparse
 import json
@@ -24,114 +15,102 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import PROCESSED, SUMM, SUMMARIZERS, word_count  # noqa: E402
 
-MAX_TOKENS = 320
+MAX_TOKENS = 320    # length limit for the local models (the prompt asks for about 100 words)
 
 
-def load_prompts(design):
-    with open(PROCESSED / f"prompts_{design}.jsonl") as f:
-        return [json.loads(l) for l in f]
+def load_prompts(design: str) -> list:
+    """Load the prompts of a design.
+
+    Args:
+        design (str): Design name, e.g. "main".
+
+    Returns:
+        list of dict: One record per input set, with its `set_id` and `prompt`.
+    """
+    with open(PROCESSED / f"prompts_{design}.jsonl") as prompt_file:
+        return [json.loads(line) for line in prompt_file]
 
 
-def done_ids(path):
+def finished_set_ids(path) -> set:
+    """Find the input sets that already have a summary in an output file.
+
+    Args:
+        path (Path): The summaries file (it may not exist yet).
+
+    Returns:
+        set of str: The set_ids that are already summarized.
+    """
     if not path.exists():
         return set()
-    with open(path) as f:
-        return {json.loads(l)["set_id"] for l in f if l.strip()}
+    with open(path) as summary_file:
+        return {json.loads(line)["set_id"] for line in summary_file if line.strip()}
 
 
-def run_openai(model, todo, out_path, workers=8):
-    """Parallel calls (independent requests, so results do not depend on the order); each finished
-    summary is appended immediately, so an interrupted run resumes where it stopped."""
-    import threading
-    from concurrent.futures import ThreadPoolExecutor, as_completed
+def run_mlx(model_id: str, todo: list, out_path, batch_size: int) -> None:
+    """Summarize input sets with a local model through MLX, one batch at a time, appending each summary.
 
-    from openai import OpenAI
-
-    client = OpenAI()  # reads OPENAI_API_KEY from the environment
-    lock = threading.Lock()
-
-    def one(p):
-        for attempt in range(10):
-            try:
-                t0 = time.time()
-                r = client.chat.completions.create(
-                    model=model, temperature=0, max_tokens=MAX_TOKENS, seed=1007,
-                    messages=[{"role": "user", "content": p["prompt"]}])
-                text = r.choices[0].message.content.strip()
-                return dict(set_id=p["set_id"], summarizer=model, summary=text, summary_words=word_count(text),
-                            seconds=round(time.time() - t0, 2), prompt_tokens=r.usage.prompt_tokens,
-                            completion_tokens=r.usage.completion_tokens,
-                            system_fingerprint=getattr(r, "system_fingerprint", None))
-            except Exception as e:  # rate limits / transient errors (the message is not printed: it may echo headers)
-                wait = min(60, 2 ** attempt)
-                print("retry", attempt, type(e).__name__, "sleep", wait, flush=True)
-                time.sleep(wait)
-        raise RuntimeError(f"OpenAI call failed 10 times for {p['set_id']} (rate limit or quota?)")
-
-    done_n, tokens = 0, [0, 0]
-    with open(out_path, "a") as f, ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = [ex.submit(one, p) for p in todo]
-        for fut in as_completed(futs):
-            rec = fut.result()
-            with lock:
-                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                f.flush()
-                done_n += 1
-                tokens[0] += rec["prompt_tokens"]
-                tokens[1] += rec["completion_tokens"]
-                if done_n % 50 == 0 or done_n == len(todo):
-                    print(f"  {done_n}/{len(todo)}  tokens in/out {tokens[0]:,}/{tokens[1]:,}", flush=True)
-
-
-def run_mlx(model_id, todo, out_path, batch_size):
+    Args:
+        model_id (str): The model on Hugging Face, e.g. "mlx-community/Qwen2.5-7B-Instruct-4bit".
+        todo (list of dict): The prompt records still to summarize.
+        out_path (Path): The summaries file to append to.
+        batch_size (int): How many prompts to generate at once.
+    """
     from mlx_lm import batch_generate, load
 
-    model, tok = load(model_id)
-    with open(out_path, "a") as f:
-        for b in range(0, len(todo), batch_size):
-            chunk = todo[b: b + batch_size]
-            ids = [tok.apply_chat_template([{"role": "user", "content": p["prompt"]}],
-                                           add_generation_prompt=True, tokenize=True) for p in chunk]
-            ids = [x["input_ids"] if isinstance(x, dict) else list(x) for x in ids]
-            t0 = time.time()
-            res = batch_generate(model, tok, ids, max_tokens=MAX_TOKENS)   # default sampler = greedy
-            dt = (time.time() - t0) / len(chunk)
-            for p, text, pid in zip(chunk, res.texts, ids):
+    model, tokenizer = load(model_id)
+    with open(out_path, "a") as out_file:
+        for start in range(0, len(todo), batch_size):
+            batch = todo[start: start + batch_size]
+            token_ids = [tokenizer.apply_chat_template([{"role": "user", "content": record["prompt"]}],
+                                                       add_generation_prompt=True, tokenize=True)
+                         for record in batch]
+            token_ids = [ids["input_ids"] if isinstance(ids, dict) else list(ids) for ids in token_ids]
+            start_time = time.time()
+            result = batch_generate(model, tokenizer, token_ids, max_tokens=MAX_TOKENS)   # default sampler = greedy
+            seconds_each = (time.time() - start_time) / len(batch)
+            for record, text, ids in zip(batch, result.texts, token_ids):
                 text = text.strip()
-                rec = dict(set_id=p["set_id"], summarizer=model_id, summary=text, summary_words=word_count(text),
-                           seconds=round(dt, 2), prompt_tokens=len(pid))
-                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-            f.flush()
-            print(f"  {min(b + batch_size, len(todo))}/{len(todo)}  {dt:.1f}s/summary", flush=True)
+                summary = dict(set_id=record["set_id"], summarizer=model_id, summary=text,
+                               summary_words=word_count(text), seconds=round(seconds_each, 2), prompt_tokens=len(ids))
+                out_file.write(json.dumps(summary, ensure_ascii=False) + "\n")
+            out_file.flush()
+            print(f"  {min(start + batch_size, len(todo))}/{len(todo)}  {seconds_each:.1f}s/summary", flush=True)
 
 
-def main(design, summarizer, batch_size, limit, workers=8):
-    cfg = SUMMARIZERS[summarizer]
+def main(design: str, summarizer: str, batch_size: int, limit: int, workers: int = 8) -> None:
+    """Summarize every input set of a design that has no summary yet.
+
+    Args:
+        design (str): Design name, e.g. "main".
+        summarizer (str): Summarizer name, one of the keys of common.SUMMARIZERS.
+        batch_size (int): Prompts per batch for the local models.
+        limit (int): Summarize at most this many input sets (0 = all), for quick tests.
+        workers (int): Parallel API requests for the Claude backend.
+    """
+    config = SUMMARIZERS[summarizer]
     prompts = load_prompts(design)
     out_path = SUMM / f"{design}__{summarizer}.jsonl"
-    done = done_ids(out_path)
-    todo = [p for p in prompts if p["set_id"] not in done]
+    finished = finished_set_ids(out_path)
+    todo = [record for record in prompts if record["set_id"] not in finished]
     if limit:
         todo = todo[:limit]
-    print(f"{design} / {summarizer}: {len(done)} done, {len(todo)} to go", flush=True)
+    print(f"{design} / {summarizer}: {len(finished)} done, {len(todo)} to go", flush=True)
     if not todo:
         return
-    if cfg["backend"] == "openai":
-        run_openai(cfg["model"], todo, out_path, workers)
-    elif cfg["backend"] == "anthropic":
-        from summarize_anthropic import run_anthropic   # Claude backend lives in its own module
+    if config["backend"] == "anthropic":
+        from summarize_anthropic import run_anthropic   # the Claude backend lives in its own module
 
-        run_anthropic(cfg["model"], todo, out_path, workers, word_count)
+        run_anthropic(config["model"], todo, out_path, workers)
     else:
-        run_mlx(cfg["model"], todo, out_path, batch_size)
+        run_mlx(config["model"], todo, out_path, batch_size)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--design", required=True)
-    ap.add_argument("--summarizer", default="qwen2.5-7b", choices=list(SUMMARIZERS))
-    ap.add_argument("--batch-size", type=int, default=8)
-    ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--workers", type=int, default=8, help="parallel API requests (openai backend)")
-    a = ap.parse_args()
-    main(a.design, a.summarizer, a.batch_size, a.limit, a.workers)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--design", required=True)
+    parser.add_argument("--summarizer", default="qwen2.5-7b", choices=list(SUMMARIZERS))
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--workers", type=int, default=8, help="parallel API requests (Claude backend)")
+    args = parser.parse_args()
+    main(args.design, args.summarizer, args.batch_size, args.limit, args.workers)

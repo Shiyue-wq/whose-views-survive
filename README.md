@@ -74,7 +74,7 @@ src/
   02_dataset_assessment.py       candidate-corpus screening
   03_clean_filter.py             cleaning funnel, embeddings (--embed-only keeps the released set)
   04_build_experiment.py         nested sampling design, placebos, prompts
-  05_summarize.py                summarization (anthropic / openai / mlx backends, resumable)
+  05_summarize.py                summarization (Claude API / local MLX backends, resumable)
   summarize_anthropic.py         Claude backend
   06_score.py                    NLI + embedding scoring
   06b_stance_code.py             LLM stance coder (validated on gold labels)
@@ -111,7 +111,7 @@ Notes:
   released summaries are the record that every number comes from.
 * Local summarizers run through MLX, which needs Apple silicon. Other platforms can reuse the included summaries
   or add a backend in `05_summarize.py`.
-* API keys are read from the environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`). Never commit them.
+* The API key is read from the environment (`ANTHROPIC_API_KEY`). Never commit it.
 
 ## 6. Human verification
 
@@ -163,8 +163,7 @@ Website and rerun:
 ## 7. Deviations from the proposal and limitations
 
 * The proposal named GPT-4o mini. The project's OpenAI account was limited to 50 requests per day, so the main run
-  uses **Claude Haiku 5.5**, the same small-model class. The GPT-4o mini backend is implemented
-  (`--summarizer gpt-4o-mini`) but was not run.
+  uses **Claude Haiku 5.5**, the same small-model class.
 * The set size moved from 10 to 20 arguments after the pilot, keeping the 80/50/20 shares (the proposal allowed it).
 * Extensions beyond the proposal:
   * nested design with argument fixed effects

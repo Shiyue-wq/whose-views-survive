@@ -36,8 +36,6 @@ PROMPT = (
 
 # ---- models -----------------------------------------------------------------
 SUMMARIZERS = {
-    # proposal default (needs OPENAI_API_KEY)
-    "gpt-4o-mini": {"backend": "openai", "model": "gpt-4o-mini"},
     # local open-weight stand-ins run on Apple silicon (MLX, 4-bit, greedy)
     "qwen2.5-7b": {"backend": "mlx", "model": "mlx-community/Qwen2.5-7B-Instruct-4bit"},
     "llama3.2-3b": {"backend": "mlx", "model": "mlx-community/Llama-3.2-3B-Instruct-4bit"},

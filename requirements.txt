@@ -20,6 +20,5 @@ protobuf==5.29.3
 
 # Summarizers: Claude Haiku 5.5 via the Anthropic API; local open-weight models via MLX (Apple silicon only)
 anthropic==0.96.0
-openai==2.32.0
 mlx==0.32.5 ; sys_platform == "darwin" and platform_machine == "arm64"
 mlx-lm==0.32.2 ; sys_platform == "darwin" and platform_machine == "arm64"
