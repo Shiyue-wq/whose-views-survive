@@ -6,10 +6,8 @@ Main model (from the proposal):  r = a + b * Share + g * Stance + topic effect +
     other retention scores, a second NLI model, two more summarizers and the 10-argument pilot.
 Writes the tables to outputs/tables/ (headline_numbers.json has the main numbers) and three figures.
 """
-import argparse
 import os
 import shutil
-import sys
 from math import comb
 
 import numpy as np
@@ -17,8 +15,7 @@ import pandas as pd
 import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ATTRIBUTION_MARGIN, FIG, SCORES, SEED, TAB, C, dump_json  # noqa: E402
+from .common import ATTRIBUTION_MARGIN, FIG, SCORES, SEED, TAB, C, dump_json
 
 RNG = np.random.default_rng(SEED)   # one generator for every bootstrap, so the order of the steps matters
 N_BOOT = 1000                       # bootstrap draws for confidence intervals
@@ -202,8 +199,8 @@ def summary_gap(claims: pd.DataFrame, col: str = "r_nli") -> pd.DataFrame:
 def composition(sentences: pd.DataFrame, claims: pd.DataFrame, method: str) -> tuple:
     """Decide which side each summary sentence speaks for, and compute each summary's PRO share.
 
-    "embbal" compares the sentence with balanced PRO and CON reference arguments (06c); "llm" uses the
-    stance code of 06b (BOTH counts half). Sentences the method cannot place are left out.
+    "embbal" compares the sentence with balanced PRO and CON reference arguments (composition_calibration.py);
+    "llm" uses the stance code from stance_coding.py (BOTH counts half). Sentences the method cannot place are left out.
 
     Args:
         sentences (pd.DataFrame): Summary sentences with the attribution columns.
@@ -245,7 +242,7 @@ def composition(sentences: pd.DataFrame, claims: pd.DataFrame, method: str) -> t
 
 
 def calibrate(observed_pro_share: pd.Series, method: str, summarizer: str):
-    """Correct observed PRO shares with the one-sided calibration of the same summarizer (06c).
+    """Correct observed PRO shares with the one-sided calibration of the same summarizer.
 
     Args:
         observed_pro_share (pd.Series): The PRO share of attributed sentences in each summary.
@@ -858,16 +855,3 @@ def summarizer_figure(summarizer: str, slopes: pd.DataFrame, title_style: dict) 
     fig.tight_layout()
     fig.subplots_adjust(right=0.86)
     fig.savefig(FIG / "fig_retention_by_summarizer.png")
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--pilot", action="store_true")
-    parser.add_argument("--design", default="main")
-    parser.add_argument("--summarizer", default="qwen2.5-7b")
-    parser.add_argument("--robust-summarizer", default="")
-    args = parser.parse_args()
-    if args.pilot:
-        pilot(args.summarizer)
-    else:
-        main(args.design, args.summarizer, args.robust_summarizer)

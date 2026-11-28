@@ -12,7 +12,7 @@ argument, whether each one survives in the summary, using a natural-language-inf
 > 这一方向在 83% 的辩题里成立，也不是摘要长短造成的。
 > 安慰剂论点显示，所有模型都给多数方更多篇幅；Haiku 的不同在于更忠实地保留少数方的具体论点，整体呈“平衡化”倾向：输入占20%的一方约得到39%的单边句子。
 > 两名组员对60对样本做了盲标：两人一致性很低（κ = 0.08），按设计加权后，人工标注同样显示少数方保留得更多（差距 −0.11，NLI 为 −0.09），但置信区间包含0。
-> 本仓库包含全部代码、处理后的数据、模型输出和人工标注，`bash reproduce.sh analyze` 可在几分钟内复现全部表格和图。
+> 本仓库包含全部代码、处理后的数据、模型输出和人工标注，`python main.py` 约一分钟复现全部表格和图。
 
 ---
 
@@ -25,15 +25,15 @@ argument, whether each one survives in the summary, using a natural-language-inf
 
 | Stage | Script | What happens | Key numbers / decisions |
 |---|---|---|---|
-| **1. Data screening** | `01_download.py`, `02_dataset_assessment.py` | Download the three candidate corpora and score them on stance segmentation, text length, text quality and compression feasibility | Only **IBM ArgQ-30K** labels every argument PRO/CON relative to its topic (10 raters; 93% with confidence ≥ 0.8; 71/71 topics usable). CreateDebate: 249/578 debates usable, 73% replies. Kialo (open release): no argument-level claims. |
-| **2. Cleaning** | `03_clean_filter.py` | Normalise text; drop exact duplicates; stance confidence ≥ 0.8; quality ≥ 0.5; 8–45 words; near-duplicates (embedding cosine ≥ 0.90) | 30,497 → **19,357** arguments; all 71 topics kept (≥ 84 PRO / ≥ 91 CON per topic) |
-| **3. Pilot** | `04_build_experiment.py`, `05_summarize.py`, `07_analysis.py --pilot` | Compare 10 vs. 20 arguments per input set on 12 topics | 20 arguments: compression 3.6× (vs. 2.2×), so the frozen design is 16/4, 10/10 and 4/16 |
-| **4. Design** | `04_build_experiment.py` | Per topic and replicate, draw a diverse pool of 16 PRO + 16 CON. Conditions take **nested** prefixes, so the same argument appears at 20%, 50% and 80% share. Order is shuffled and recorded. 3 never-shown **placebo** arguments per side. | 71 topics × 3 replicates × 3 conditions = **639 summaries**, 12,780 argument–summary pairs + 3,834 placebo pairs |
-| **5. Summarization** | `05_summarize.py`, `summarize_anthropic.py` | Frozen proposal prompt (“Summarize the main arguments … in approximately 100 words …”) | Main: **Claude Haiku 5.5** (API, thinking off). Checks: **Qwen2.5-7B-Instruct**, **Llama-3.2-3B-Instruct** (local, MLX 4-bit, greedy). |
-| **6. Scoring** | `06_score.py` | r = P(entailment \| premise = summary, hypothesis = argument) with DeBERTa-v3-large NLI. Checks: RoBERTa-large-MNLI and embedding coverage. Placebo-adjusted r. | Validity: shown 0.47 vs. placebo 0.25 (AUC 0.67) |
-| **7. Viewpoint composition** | `06b_stance_code.py`, `06c_composition_validation.py` | Which side each summary sentence conveys: balanced-pool embedding attribution (and an LLM stance coder), **calibrated on 72 one-sided summaries** whose answer is known | Embedding attribution 91% accurate on Haiku's calibration sentences (LLM coder 77%; earlier coder prompts at 66% and 80% dropped) |
-| **8. Analysis** | `07_analysis.py` | Proposal regression r = α + β·Share + γ·Stance + topic FE (SE clustered by topic). Extensions: argument FE, controls, placebo-adjusted outcome, binary retention, interaction, gap G, visibility, position, heterogeneity, robustness. | see §3 |
-| **9. Human audit** | `08_audit.py`, `09_build_audit_site.py` | Blind, stratified 60-pair audit sheet plus an annotation website. Two annotators label every pair; agreement, NLI validity and a design-weighted minority/majority gap are computed from the labels. | κ = 0.08; NLI AUC 0.82; human gap −0.11 [−0.25, 0.03] (§6) |
+| **1. Data screening** | `download.py`, `dataset_screening.py` | Download the three candidate corpora and score them on stance segmentation, text length, text quality and compression feasibility | Only **IBM ArgQ-30K** labels every argument PRO/CON relative to its topic (10 raters; 93% with confidence ≥ 0.8; 71/71 topics usable). CreateDebate: 249/578 debates usable, 73% replies. Kialo (open release): no argument-level claims. |
+| **2. Cleaning** | `cleaning.py` | Normalise text; drop exact duplicates; stance confidence ≥ 0.8; quality ≥ 0.5; 8–45 words; near-duplicates (embedding cosine ≥ 0.90) | 30,497 → **19,357** arguments; all 71 topics kept (≥ 84 PRO / ≥ 91 CON per topic) |
+| **3. Pilot** | `design.py`, `summarize.py`, `analysis.py` (`pilot`) | Compare 10 vs. 20 arguments per input set on 12 topics | 20 arguments: compression 3.6× (vs. 2.2×), so the frozen design is 16/4, 10/10 and 4/16 |
+| **4. Design** | `design.py` | Per topic and replicate, draw a diverse pool of 16 PRO + 16 CON. Conditions take **nested** prefixes, so the same argument appears at 20%, 50% and 80% share. Order is shuffled and recorded. 3 never-shown **placebo** arguments per side. | 71 topics × 3 replicates × 3 conditions = **639 summaries**, 12,780 argument–summary pairs + 3,834 placebo pairs |
+| **5. Summarization** | `summarize.py`, `summarize_claude.py` | Frozen proposal prompt (“Summarize the main arguments … in approximately 100 words …”) | Main: **Claude Haiku 5.5** (API, thinking off). Checks: **Qwen2.5-7B-Instruct**, **Llama-3.2-3B-Instruct** (local, MLX 4-bit, greedy). |
+| **6. Scoring** | `scoring.py` | r = P(entailment \| premise = summary, hypothesis = argument) with DeBERTa-v3-large NLI. Checks: RoBERTa-large-MNLI and embedding coverage. Placebo-adjusted r. | Validity: shown 0.47 vs. placebo 0.25 (AUC 0.67) |
+| **7. Viewpoint composition** | `stance_coding.py`, `composition_calibration.py` | Which side each summary sentence conveys: balanced-pool embedding attribution (and an LLM stance coder), **calibrated on 72 one-sided summaries** whose answer is known | Embedding attribution 91% accurate on Haiku's calibration sentences (LLM coder 77%; earlier coder prompts at 66% and 80% dropped) |
+| **8. Analysis** | `analysis.py` | Proposal regression r = α + β·Share + γ·Stance + topic FE (SE clustered by topic). Extensions: argument FE, controls, placebo-adjusted outcome, binary retention, interaction, gap G, visibility, position, heterogeneity, robustness. | see §3 |
+| **9. Human audit** | `audit.py`, `audit_site.py` | Blind, stratified 60-pair audit sheet plus an annotation website. Two annotators label every pair; agreement, NLI validity and a design-weighted minority/majority gap are computed from the labels. | κ = 0.08; NLI AUC 0.82; human gap −0.11 [−0.25, 0.03] (§6) |
 
 ## 3. Key findings
 
@@ -101,34 +101,34 @@ All numbers are in `outputs/tables/` (start with `headline_numbers.json`, `regre
 ## 4. Repository layout
 
 ```
+main.py                          runs the whole pipeline in order (the only entry point)
 src/
-  common.py                      paths, frozen prompt, model ids
-  01_download.py                 corpora + model weights
-  02_dataset_assessment.py       candidate-corpus screening
-  03_clean_filter.py             cleaning funnel, embeddings (--embed-only keeps the released set)
-  04_build_experiment.py         nested sampling design, placebos, prompts
-  05_summarize.py                summarization (Claude API / local MLX backends, resumable)
-  summarize_anthropic.py         Claude backend
-  06_score.py                    NLI + embedding scoring
-  06b_stance_code.py             LLM stance coder (validated on gold labels)
-  06c_composition_validation.py  one-sided calibration, balanced-pool attribution
-  07_analysis.py                 regressions, bootstrap CIs, figures
-  08_audit.py                    blind audit sheet, error analysis, label scoring (kappa)
-  09_build_audit_site.py         annotation website
+  common.py                      paths, frozen prompt, model ids, shared helpers
+  download.py                    corpora + model weights
+  dataset_screening.py           candidate-corpus screening
+  cleaning.py                    cleaning funnel, embeddings (embed_only() keeps the released set)
+  design.py                      nested sampling design, placebos, prompts
+  summarize.py                   summarization (Claude API / local MLX backends, resumable)
+  summarize_claude.py            Claude backend
+  scoring.py                     NLI + embedding scoring
+  stance_coding.py               LLM stance coder (validated on gold labels)
+  composition_calibration.py     one-sided calibration, balanced-pool attribution
+  analysis.py                    regressions, bootstrap CIs, figures
+  audit.py                       blind audit sheet, error analysis, label scoring (kappa)
+  audit_site.py                  annotation website
 data/processed/                  cleaned arguments, designs, prompts
 outputs/summaries/               every generated summary (JSONL)
 outputs/scores/                  argument-level and sentence-level scores (parquet)
 outputs/tables/, outputs/figures/
 outputs/audit/                   audit sheet + key, annotation guide, website HTML, human labels (labels/),
                                  consensus with scores, disagreements for adjudication
-reproduce.sh                     one entry point for every stage
 ```
 
 ## 5. Reproduce
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements-analyze.txt     # enough for `bash reproduce.sh analyze`
+pip install -r requirements-analyze.txt     # enough for `python main.py` (analyze)
 pip install -r requirements.txt             # everything, including torch and the summarizers (several GB)
 ```
 
@@ -137,17 +137,17 @@ pip install -r requirements.txt             # everything, including torch and th
 
 | Level | Command | Needs | Time |
 |---|---|---|---|
-| Tables and figures from the included outputs | `bash reproduce.sh analyze` | CPU only | minutes |
-| Re-score the included summaries | `bash reproduce.sh data` then `bash reproduce.sh score` | GPU or Apple MPS (downloads NLI/embedding models) | ~1.5 h on an Apple M4 |
-| Everything from scratch | `bash reproduce.sh all` | `ANTHROPIC_API_KEY` (≈ US$0.15 for Haiku), Apple silicon for the local models | ~4 h |
+| Tables and figures from the included outputs | `python main.py` | CPU only | about a minute |
+| Re-score the included summaries | `python main.py data` then `python main.py score` | GPU or Apple MPS (downloads NLI/embedding models) | ~1.5 h on an Apple M4 |
+| Everything from scratch | `python main.py all` | `ANTHROPIC_API_KEY` (≈ US$0.15 for Haiku), Apple silicon for the local models | ~4 h |
 
 Notes:
 
-* `PYTHON=.venv/bin/python bash reproduce.sh analyze` selects the interpreter.
+* `python main.py data`, `design`, `summarize`, `score` or `analyze` runs one stage; `python main.py -h` lists them.
 * Claude 5.x models accept no temperature setting, so regenerated Haiku summaries will differ slightly. The
   released summaries are the record that every number comes from.
 * Local summarizers run through MLX, which needs Apple silicon. Other platforms can reuse the included summaries
-  or add a backend in `05_summarize.py`.
+  or add a backend in `summarize.py`.
 * The API key is read from the environment (`ANTHROPIC_API_KEY`). Never commit it.
 
 ## 6. Human verification
@@ -195,7 +195,7 @@ Website and rerun:
 
 * The annotation website (https://claude.ai/artifact/Wb7M4x7tPzgqW232yV3goD, private, shared with annotators as
   *Contributor*) and its offline copy `outputs/audit/site/retention_audit.html` can label more pairs or more annotators.
-* `bash reproduce.sh analyze` rescores whatever is in the labels file.
+* `python main.py` rescores whatever is in the labels file (`python main.py analyze --labels <file>` for another one).
 
 ## 7. Deviations from the proposal and limitations
 

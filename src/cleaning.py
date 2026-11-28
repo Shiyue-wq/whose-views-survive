@@ -10,15 +10,11 @@ The cleaning is a funnel; the number of arguments left after each step is saved:
 Writes data/processed/arguments_clean.parquet and arguments_emb.npy,
 and outputs/tables/filter_funnel.csv and clean_topic_counts.csv.
 """
-import argparse
-import os
-import sys
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import EMBEDDER, PROCESSED, RAW, TAB, device, normalize_text, word_count  # noqa: E402
+from .common import EMBEDDER, PROCESSED, RAW, TAB, device, normalize_text, word_count
 
 STANCE_CONF = 0.8               # minimum annotator confidence in the stance label
 MIN_QUALITY = 0.5               # minimum crowd quality score (WA)
@@ -186,16 +182,3 @@ def embed_only() -> None:
     embeddings = embed(load_model(), arguments["text"])
     np.save(PROCESSED / "arguments_emb.npy", embeddings.astype(np.float32))
     print(f"embeddings for {len(arguments)} arguments -> {PROCESSED / 'arguments_emb.npy'}")
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    # 3 replicates x (16 pool + 3 placebo) = 57 per side for the 20-argument design
-    parser.add_argument("--per-side-needed", type=int, default=57)
-    parser.add_argument("--embed-only", action="store_true",
-                        help="only recompute embeddings for the included cleaned set")
-    args = parser.parse_args()
-    if args.embed_only:
-        embed_only()
-    else:
-        main(args.per_side_needed)

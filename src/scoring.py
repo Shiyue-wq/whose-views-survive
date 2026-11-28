@@ -8,17 +8,13 @@ For every (summary, argument) pair, covering the input arguments and the never-s
 Each summary sentence is also matched to its closest input argument (used for the summary's composition).
 Writes outputs/scores/<design>__<summarizer>__{claims,sentences,summaries}.parquet.
 """
-import argparse
 import json
-import os
-import sys
 import time
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import EMBEDDER, NLI_PRIMARY, NLI_ROBUST, PROCESSED, SCORES, SUMM, device, split_sentences  # noqa: E402
+from .common import EMBEDDER, NLI_PRIMARY, NLI_ROBUST, PROCESSED, SCORES, SUMM, device, split_sentences
 
 SET_COLUMNS = ["design", "topic", "rep", "condition", "n_set", "share_pro"]   # copied into the summary table
 
@@ -229,13 +225,3 @@ def main(design: str, summarizer: str, robust: bool, light: bool = False) -> Non
     score_columns = [column for column in ["r_nli", "cos_sent", "r_nli_robust"] if column in claims]
     print(claims.groupby("role")[score_columns].mean().round(3).to_string())
     print(f"done in {time.time() - start_time:.0f}s")
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--design", required=True)
-    parser.add_argument("--summarizer", default="qwen2.5-7b")
-    parser.add_argument("--no-robust", action="store_true")
-    parser.add_argument("--light", action="store_true", help="whole-summary NLI + embeddings only (third summarizer)")
-    args = parser.parse_args()
-    main(args.design, args.summarizer, not args.no_robust, args.light)

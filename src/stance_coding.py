@@ -6,16 +6,12 @@ held-out arguments whose stance is known.
 Writes outputs/scores/<design>__<summarizer>__sentences_stance.parquet and
 outputs/tables/stance_coder_validation.csv and stance_coder_confusion.csv.
 """
-import argparse
-import os
-import sys
 import zlib
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ATTRIBUTION_MARGIN, PROCESSED, SCORES, SEED, SUMMARIZERS, TAB  # noqa: E402
+from .common import ATTRIBUTION_MARGIN, PROCESSED, SCORES, SEED, SUMMARIZERS, TAB
 
 CODER = "qwen2.5-7b"
 
@@ -247,15 +243,3 @@ def code_summaries(design: str, summarizer: str) -> None:
     sentences["stance_code"] = Coder()(sentences["topic"].tolist(), sentences["sentence"].tolist())
     sentences.to_parquet(SCORES / f"{design}__{summarizer}__sentences_stance.parquet", index=False)
     print(sentences["stance_code"].value_counts(normalize=True).round(3).to_string())
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--validate", action="store_true")
-    parser.add_argument("--design", default="main")
-    parser.add_argument("--summarizer", default="qwen2.5-7b")
-    args = parser.parse_args()
-    if args.validate:
-        validate()
-    else:
-        code_summaries(args.design, args.summarizer)

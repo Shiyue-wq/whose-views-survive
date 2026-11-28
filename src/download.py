@@ -1,10 +1,6 @@
 """Step 1: download the three candidate datasets and the models from Hugging Face."""
-import argparse
-import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import EMBEDDER, NLI_PRIMARY, NLI_ROBUST, RAW, SUMMARIZERS  # noqa: E402
+from .common import EMBEDDER, NLI_PRIMARY, NLI_ROBUST, RAW, SUMMARIZERS
 
 CORPORA = {
     # IBM Debater - Argument Quality Ranking 30k (Gretz et al., AAAI 2020)
@@ -54,17 +50,3 @@ def get_models(include_llm: bool = True) -> None:
             raise RuntimeError(f"Could not download the model {repo}. "
                                "Check the internet connection and run this step again.") from error
         print("   done", repo, flush=True)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data", action="store_true")
-    parser.add_argument("--models", action="store_true")
-    parser.add_argument("--no-llm", action="store_true", help="skip the local summarizer weights")
-    args = parser.parse_args()
-    if not (args.data or args.models):
-        args.data = args.models = True
-    if args.data:
-        get_data()
-    if args.models:
-        get_models(include_llm=not args.no_llm)

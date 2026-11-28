@@ -5,22 +5,18 @@ pools) are summarized with the same prompt. Every sentence of such a summary can
 the PRO share a method finds in all-PRO and in all-CON summaries gives two anchors:
     observed PRO share q = q_CON-only + p * (q_PRO-only - q_CON-only),  so  p = (q - q_CON-only) / slope
 Methods:
-  llm     the LLM coder of step 6b: FOR = 1, AGAINST = 0, BOTH = 0.5, NEITHER left out
+  llm     the LLM coder of stance_coding.py: FOR = 1, AGAINST = 0, BOTH = 0.5, NEITHER left out
   embbal  nearest argument in a BALANCED reference pool of the topic (16 PRO + 16 CON arguments that were not in
           the summarized set), so the side with more input arguments gets no head start
 """
-import argparse
-import importlib.util
 import json
-import os
-import sys
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (ATTRIBUTION_MARGIN, EMBEDDER, PROCESSED, SCORES, SEED, SUMM, TAB,  # noqa: E402
-                    build_prompt, split_sentences)
+from .common import (ATTRIBUTION_MARGIN, EMBEDDER, PROCESSED, SCORES, SEED, SUMM, TAB,
+                     build_prompt, split_sentences)
+from .stance_coding import Coder
 
 N_TOPICS = 36          # topics that get a pair of one-sided sets
 POOL_PER_SIDE = 16     # arguments per one-sided set, and reference arguments per side
@@ -170,14 +166,8 @@ def score(summarizer: str = "qwen2.5-7b") -> None:
     Args:
         summarizer (str): Summarizer name, e.g. "qwen2.5-7b".
     """
-    # The LLM coder lives in 06b; its file name starts with a digit, so it is loaded by path.
-    spec = importlib.util.spec_from_file_location("stance", os.path.join(os.path.dirname(__file__),
-                                                                         "06b_stance_code.py"))
-    stance = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(stance)
-
     sentences, design = onesided_sentences(summarizer)
-    sentences["stance_code"] = stance.Coder()(sentences["topic"].tolist(), sentences["sentence"].tolist())
+    sentences["stance_code"] = Coder()(sentences["topic"].tolist(), sentences["sentence"].tolist())
     excluded = design.groupby("set_id")["claim_id"].apply(set).to_dict()
     topic_of_set = design.drop_duplicates("set_id").set_index("set_id")["topic"].to_dict()
     sentences = embbal_attribution(sentences, balanced_pools(excluded, topic_of_set))
@@ -203,19 +193,3 @@ def embbal_main(design: str, summarizer: str) -> None:
     scored = embbal_attribution(sentences[["set_id", "sent_idx", "sentence"]], balanced_pools(excluded, topic_of_set))
     scored.to_parquet(SCORES / f"{design}__{summarizer}__sentences_embbal.parquet", index=False)
     print("balanced-pool attribution saved:", len(scored), "sentences")
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--build", action="store_true")
-    parser.add_argument("--score", action="store_true")
-    parser.add_argument("--embbal", action="store_true")
-    parser.add_argument("--design", default="main")
-    parser.add_argument("--summarizer", default="qwen2.5-7b")
-    args = parser.parse_args()
-    if args.build:
-        build()
-    if args.score:
-        score(args.summarizer)
-    if args.embbal:
-        embbal_main(args.design, args.summarizer)

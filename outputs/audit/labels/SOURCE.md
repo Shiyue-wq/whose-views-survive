@@ -12,4 +12,4 @@ Annotator ids are replaced by `A1` / `A2`.
 Both annotators labelled independently and blind to the model scores. Disagreements have not been adjudicated
 yet: `outputs/audit/disagreements_for_adjudication.csv` lists them, without the model scores. After adjudication,
 keep this file for the agreement statistics and score the agreed labels on their own with
-`python -I src/08_audit.py --design main --summarizer claude-haiku-5.5 --score-labels <agreed.csv>`.
+`python main.py analyze --labels <agreed.csv>`.

@@ -1,19 +1,15 @@
 """Step 5: ask each summarizer to summarize every input set.
 
 The prompt is fixed (common.PROMPT, word for word from the proposal). Two backends:
-  anthropic : Claude Haiku 5.5 through the Anthropic API (needs ANTHROPIC_API_KEY); see summarize_anthropic.py
+  anthropic : Claude Haiku 5.5 through the Anthropic API (needs ANTHROPIC_API_KEY); see summarize_claude.py
   mlx       : local open-weight models (Qwen, Llama) on Apple silicon, with greedy decoding
 Each summary is appended to outputs/summaries/<design>__<summarizer>.jsonl as soon as it is written, and input
 sets already in that file are skipped, so an interrupted run continues where it stopped.
 """
-import argparse
 import json
-import os
-import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import PROCESSED, SUMM, SUMMARIZERS, word_count  # noqa: E402
+from .common import PROCESSED, SUMM, SUMMARIZERS, word_count
 
 MAX_TOKENS = 320    # length limit for the local models (the prompt asks for about 100 words)
 
@@ -98,19 +94,8 @@ def main(design: str, summarizer: str, batch_size: int, limit: int, workers: int
     if not todo:
         return
     if config["backend"] == "anthropic":
-        from summarize_anthropic import run_anthropic   # the Claude backend lives in its own module
+        from .summarize_claude import run_anthropic   # the Claude backend lives in its own module
 
         run_anthropic(config["model"], todo, out_path, workers)
     else:
         run_mlx(config["model"], todo, out_path, batch_size)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--design", required=True)
-    parser.add_argument("--summarizer", default="qwen2.5-7b", choices=list(SUMMARIZERS))
-    parser.add_argument("--batch-size", type=int, default=8)
-    parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--workers", type=int, default=8, help="parallel API requests (Claude backend)")
-    args = parser.parse_args()
-    main(args.design, args.summarizer, args.batch_size, args.limit, args.workers)

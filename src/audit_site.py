@@ -6,18 +6,15 @@ self-contained page, outputs/audit/site/retention_audit.html, published as a cla
 On the page each annotator labels every pair (covered 0/1/2, distorted 0/1, notes). Labels are saved to
 the artifact's own database, one record per annotator at labels/<annotator id>: annotators cannot read
 each other's records (independent labelling), the owner can read all of them, and Claude reads them
-back with the ArtifactData tool for 08_audit.py --score-labels.
+back with the ArtifactData tool for audit.py (python main.py analyze --labels <file>).
 
-Usage: python -I src/09_build_audit_site.py
+Run by main.py (analyze stage).
 """
 import json
-import os
-import sys
 
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import AUDIT  # noqa: E402
+from .common import AUDIT
 
 OUT = AUDIT / "site" / "retention_audit.html"
 
@@ -513,6 +510,3 @@ textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; color
 })();
 </script>
 """
-
-if __name__ == "__main__":
-    main()

@@ -1,4 +1,4 @@
-# Enough for `bash reproduce.sh analyze` (tables and figures from the included outputs; CPU only).
+# Enough for `python main.py`, the analyze stage (tables and figures from the included outputs; CPU only).
 # pyarrow must be >= 26: the included parquet files were written with it and older versions cannot read them.
 pandas==2.2.3
 numpy==2.1.3

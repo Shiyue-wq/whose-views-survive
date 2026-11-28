@@ -11,16 +11,12 @@ For every topic and replicate:
   * shuffle each input set and record every argument's position.
 Writes data/processed/design_<name>.parquet and prompts_<name>.jsonl.
 """
-import argparse
 import json
-import os
-import sys
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import PROCESSED, SEED, build_prompt  # noqa: E402
+from .common import PROCESSED, SEED, build_prompt
 
 CONDITIONS = {"PRO majority": 0.8, "Balanced": 0.5, "CON majority": 0.2}   # condition -> share of PRO arguments
 MAX_SIMILARITY = 0.80                            # two arguments in one pool must be less similar than this
@@ -237,15 +233,3 @@ def main(name: str, n_set: int, reps: int, n_topics: int, n_placebo: int, seed: 
           f"median input words {np.median([p['input_words'] for p in prompts]):.0f}; "
           f"draws needing a relaxed diversity threshold: {len(relaxed)} {sorted(set(relaxed))}")
     print(prompts[0]["prompt"][:900])
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--name", required=True)
-    parser.add_argument("--n-set", type=int, default=20)
-    parser.add_argument("--reps", type=int, default=3)
-    parser.add_argument("--topics", type=int, default=0, help="0 = all eligible topics")
-    parser.add_argument("--placebo", type=int, default=3)
-    parser.add_argument("--seed", type=int, default=None, help="default: 1007 + n_set (pilots); main run uses 1201")
-    args = parser.parse_args()
-    main(args.name, args.n_set, args.reps, args.topics, args.placebo, args.seed)

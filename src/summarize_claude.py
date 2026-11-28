@@ -1,4 +1,4 @@
-"""Claude Haiku 5.5 backend for 05_summarize.py (Anthropic API).
+"""Claude Haiku 5.5 backend for summarize.py (Anthropic API).
 
 Settings, fixed for the whole run:
   * model claude-haiku-5-5, the small, fast Claude model;
@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import anthropic
 
-from common import word_count
+from .common import word_count
 
 MAX_TOKENS = 1024
 

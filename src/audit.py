@@ -10,23 +10,19 @@ Outputs
   outputs/audit/ANNOTATION_GUIDE.md
   outputs/tables/error_examples.csv    illustrative disagreement cases
   outputs/tables/error_rates.csv
-After labelling, run:  python -I src/08_audit.py --design main --summarizer claude-haiku-5.5 --score-labels
+After labelling, run:  python main.py analyze --labels <labels file>
   outputs/tables/human_audit_agreement.csv   kappa, NLI validity (Spearman, AUC), placebo check, gap
   outputs/tables/human_audit_groups.csv      design-weighted human vs. NLI retention, minority vs. majority
   outputs/tables/human_audit_by_stratum.csv, human_audit_confusion.csv, human_audit_regression.csv
   outputs/audit/audit_consensus_with_scores.csv, disagreements_for_adjudication.csv
   outputs/figures/fig_human_audit.png
 """
-import argparse
 import json
-import os
-import sys
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import AUDIT, FIG, SCORES, SEED, SUMM, TAB, C  # noqa: E402
+from .common import AUDIT, FIG, SCORES, SEED, SUMM, TAB, C
 
 LABELS = AUDIT / "labels" / "retention_audit_labels.csv"   # both annotators' labels, once labelling is done
 R_BINS = [-0.01, 0.1, 0.5, 0.9, 1.0]
@@ -373,18 +369,22 @@ def score_labels():
     print(pd.Series(out).round(3).to_string())
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--design", default="main")
-    ap.add_argument("--summarizer", default="qwen2.5-7b")
-    ap.add_argument("--n-per-cell", type=int, default=6)
-    ap.add_argument("--score-labels", nargs="?", const="", default=None,
-                    help="score human labels: a CSV exported from the Retention Audit site, or a folder of label "
-                         "records saved with ArtifactData; without a path, outputs/audit/labels/"
-                         "retention_audit_labels.csv (or the filled-in audit_sheet.csv)")
-    a = ap.parse_args()
-    if a.score_labels is not None:
-        path = a.score_labels or (LABELS if LABELS.exists() else "")
-        score_site_labels(path, a.design, a.summarizer) if path else score_labels()
+def main(design: str, summarizer: str, n_per_cell: int = 6, labels_path: str = None) -> None:
+    """Build the blind audit sheet, or score the human labels.
+
+    Args:
+        design (str): Design name, e.g. "main".
+        summarizer (str): The summarizer whose summaries are audited.
+        n_per_cell (int): Pairs per stratum in the audit sheet.
+        labels_path (str or None): None builds the sheet. Otherwise the labels to score: a CSV exported from the
+            annotation site or a folder of label records; "" uses outputs/audit/labels/retention_audit_labels.csv
+            if it exists (or else the filled-in audit_sheet.csv).
+    """
+    if labels_path is None:
+        build(design, summarizer, n_per_cell)
+        return
+    path = labels_path or (LABELS if LABELS.exists() else "")
+    if path:
+        score_site_labels(path, design, summarizer)
     else:
-        build(a.design, a.summarizer, a.n_per_cell)
+        score_labels()

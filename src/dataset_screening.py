@@ -5,15 +5,12 @@ text quality, and whether 10 arguments can be summarised in about 100 words.
 Writes three tables to outputs/tables/ and one figure to outputs/figures/.
 """
 import json
-import os
 import re
-import sys
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import FIG, RAW, TAB, C, word_count  # noqa: E402
+from .common import FIG, RAW, TAB, C, word_count
 
 # Settings from the proposal, used when the corpora were screened (before the pilot moved to 20 arguments).
 SET_SIZE = 10          # arguments per input set
@@ -270,7 +267,3 @@ def main() -> None:
     side_depth.to_csv(TAB / "dataset_side_depth.csv", index=False)
 
     length_figure(hist)
-
-
-if __name__ == "__main__":
-    main()

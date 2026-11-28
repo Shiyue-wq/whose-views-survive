@@ -35,7 +35,7 @@ PROMPT = (
 )
 
 # A summary sentence is given to the side whose reference arguments it is closer to, but only if the two
-# sides' similarities differ by at least this much (used in 06b, 06c and 07).
+# sides' similarities differ by at least this much (used in stance_coding, composition_calibration and analysis).
 ATTRIBUTION_MARGIN = 0.03
 
 # ---- models -----------------------------------------------------------------
@@ -43,7 +43,7 @@ SUMMARIZERS = {
     # local open-weight stand-ins run on Apple silicon (MLX, 4-bit, greedy)
     "qwen2.5-7b": {"backend": "mlx", "model": "mlx-community/Qwen2.5-7B-Instruct-4bit"},
     "llama3.2-3b": {"backend": "mlx", "model": "mlx-community/Llama-3.2-3B-Instruct-4bit"},
-    # Claude Haiku 5.5 through the Anthropic API (needs ANTHROPIC_API_KEY); see src/summarize_anthropic.py
+    # Claude Haiku 5.5 through the Anthropic API (needs ANTHROPIC_API_KEY); see src/summarize_claude.py
     "claude-haiku-5.5": {"backend": "anthropic", "model": "claude-haiku-5-5"},
 }
 NLI_PRIMARY = "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"
