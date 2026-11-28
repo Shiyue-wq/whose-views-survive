@@ -435,7 +435,7 @@ def robustness_rows(label: str, shown: pd.DataFrame, y: str) -> list:
     return rows
 
 
-def robustness(shown: pd.DataFrame, design: str, summarizer: str, other_summarizers: list, headline: dict) -> None:
+def robustness(shown: pd.DataFrame, design: str, summarizer: str, other_summarizers: list, headline: dict) -> dict:
     """Step 5: the share effect with other scores, other summarizers and the 10-argument pilot.
 
     Args:
@@ -444,6 +444,9 @@ def robustness(shown: pd.DataFrame, design: str, summarizer: str, other_summariz
         summarizer (str): The main summarizer.
         other_summarizers (list of str): The summarizers used as robustness checks.
         headline (dict): The headline numbers (the other summarizers' gap and length are added).
+
+    Returns:
+        dict: summarizer name -> (claims, summaries) for each of the other summarizers.
     """
     rows = robustness_rows("Main: NLI whole summary (DeBERTa-v3)", shown, "r_nli")
     if "r_nli_robust" in shown:
@@ -451,9 +454,10 @@ def robustness(shown: pd.DataFrame, design: str, summarizer: str, other_summariz
     rows += robustness_rows("Embedding cosine (all-mpnet)", shown, "cos_sent")
     rows += robustness_rows("Placebo-adjusted NLI", shown, "r_nli_adj")
 
-    by_summarizer = []
+    by_summarizer, loaded = [], {}
     for other in other_summarizers:
         other_claims, _, other_summaries = load(design, other)
+        loaded[other] = (other_claims, other_summaries)
         other_shown = other_claims[other_claims.role == "input"].copy()
         rows += robustness_rows(f"Summarizer: {other}", other_shown, "r_nli")
         by_summarizer.append(boot_mean(other_shown, "r_nli", ["share"]).assign(summarizer=other))
@@ -474,6 +478,7 @@ def robustness(shown: pd.DataFrame, design: str, summarizer: str, other_summariz
     table = pd.DataFrame(rows)
     table.to_csv(TAB / "robustness.csv", index=False)
     print("\n[robustness: share coefficient]\n", table.round(4).to_string(index=False))
+    return loaded
 
 
 def composition_tables(sentences: pd.DataFrame, claims: pd.DataFrame, design: str, summarizer: str,
@@ -629,6 +634,79 @@ def headline_numbers(design: str, summarizer: str, claims: pd.DataFrame, shown: 
     print("\n[headline]\n", pd.Series(headline).to_string())
 
 
+# ----------------------------------------------------------------------------- follow-up checks
+def summary_length_check(all_runs: dict) -> None:
+    """Check whether the direction of the share effect comes from summary length.
+
+    Haiku writes longer summaries (about 134 words, the others about 105). The share coefficient is estimated
+    within each third of summary length, and within the 90-120 word range that all summarizers share.
+
+    Args:
+        all_runs (dict): summarizer name -> (claims, summaries).
+    """
+    rows = []
+    for name, (claims, summaries) in all_runs.items():
+        shown = claims[claims.role == "input"].merge(summaries[["set_id", "summary_words"]], on="set_id")
+        shown["length_third"] = pd.qcut(shown["summary_words"], 3,
+                                        labels=["Shortest third", "Middle third", "Longest third"])
+        subsets = [(str(third), sub) for third, sub in shown.groupby("length_third", observed=True)]
+        subsets.append(("90-120 words", shown[shown.summary_words.between(90, 120)]))
+        for label, sub in subsets:
+            coef = share_coef(sub, "r_nli", ["share", "pro"], "topic")
+            rows.append(dict(summarizer=name, subset=label, words_min=int(sub.summary_words.min()),
+                             words_max=int(sub.summary_words.max()), summaries=sub.set_id.nunique(),
+                             coef=coef.coef, lo=coef.lo, hi=coef.hi, p=coef.p, n=coef.n))
+    table = pd.DataFrame(rows)
+    table.to_csv(TAB / "summary_length_check.csv", index=False)
+    print("\n[share effect by summary length]\n", table.round(3).to_string(index=False))
+
+
+def stance_gap_check(claims: pd.DataFrame) -> None:
+    """Check why PRO arguments score lower than CON arguments (the negative stance coefficient).
+
+    If the gap also shows up for never-shown arguments, and only with the NLI scores, it comes from the
+    scorer rather than from the summaries.
+
+    Args:
+        claims (pd.DataFrame): The main summarizer's summary-argument pairs.
+    """
+    scores = [("r_nli", "NLI, DeBERTa-v3 (main)"), ("r_nli_robust", "NLI, RoBERTa-MNLI"),
+              ("cos_sent", "Embedding cosine")]
+    rows = []
+    for col, label in [(c, lab) for c, lab in scores if c in claims]:
+        means = claims.groupby(["role", "stance"])[col].mean().unstack("stance")
+        spread = claims.loc[claims.role == "input", col].std()
+        for role, role_label in (("input", "Shown"), ("placebo", "Never shown")):
+            gap = means.loc[role, "CON"] - means.loc[role, "PRO"]
+            rows.append(dict(score=label, arguments=role_label, mean_con=means.loc[role, "CON"],
+                             mean_pro=means.loc[role, "PRO"], con_minus_pro=gap, con_minus_pro_sd=gap / spread))
+    table = pd.DataFrame(rows)
+    table.to_csv(TAB / "stance_gap_check.csv", index=False)
+    print("\n[CON - PRO gap by score]\n", table.round(3).to_string(index=False))
+
+
+def topic_slopes(all_runs: dict) -> pd.DataFrame:
+    """Fit the share slope separately in every topic (r = a + b * share + c * stance), for every summarizer.
+
+    Args:
+        all_runs (dict): summarizer name -> (claims, summaries).
+
+    Returns:
+        pd.DataFrame: One row per summarizer and topic with the slope (also saved as topic_slopes.csv).
+    """
+    rows = []
+    for name, (claims, _) in all_runs.items():
+        for topic, sub in claims[claims.role == "input"].groupby("topic"):
+            design_matrix = sm.add_constant(sub[["share", "pro"]].astype(float))
+            slope = sm.OLS(sub["r_nli"], design_matrix).fit().params["share"]
+            rows.append(dict(summarizer=name, topic=topic, slope=slope))
+    table = pd.DataFrame(rows)
+    table.to_csv(TAB / "topic_slopes.csv", index=False)
+    negative = table.assign(negative=table.slope < 0).groupby("summarizer")["negative"].mean()
+    print("\n[share of topics with a negative slope]\n", negative.round(3).to_string())
+    return table
+
+
 def main(design: str, summarizer: str, robust_summarizer: str) -> None:
     """Run every analysis step for one design and main summarizer, then draw the figures.
 
@@ -651,21 +729,28 @@ def main(design: str, summarizer: str, robust_summarizer: str) -> None:
     retention_tables(claims, shown)
     gaps = gap_table(claims, headline)
     reg = regressions(shown)
-    robustness(shown, design, summarizer, other_summarizers, headline)
+    other_runs = robustness(shown, design, summarizer, other_summarizers, headline)
     composition_tables(sentences, claims, design, summarizer, headline)
     visibility(shown, headline)
     position_curve(shown)
     heterogeneity(shown)
     headline_numbers(design, summarizer, claims, shown, summaries, reg, gaps, validity, headline)
-    figures(summarizer)
+
+    # Follow-up checks (no random numbers, so they do not change the tables above).
+    all_runs = {summarizer: (claims, summaries), **other_runs}
+    summary_length_check(all_runs)
+    stance_gap_check(claims)
+    slopes = topic_slopes(all_runs)
+    figures(summarizer, slopes)
 
 
 # ----------------------------------------------------------------------------- figures
-def figures(summarizer: str) -> None:
-    """Draw the three report figures from the saved tables into outputs/figures/.
+def figures(summarizer: str, slopes: pd.DataFrame) -> None:
+    """Draw the four report figures from the saved tables into outputs/figures/.
 
     Args:
         summarizer (str): The main summarizer (named in the first figure's title).
+        slopes (pd.DataFrame): The per-topic slopes from topic_slopes().
     """
     import matplotlib.pyplot as plt
 
@@ -719,7 +804,60 @@ def figures(summarizer: str) -> None:
     ax.legend(frameon=False)
     fig.tight_layout()
     fig.savefig(FIG / "fig_mechanism_placebo.png")
+
+    summarizer_figure(summarizer, slopes, title_style)
     print("figures saved to", FIG)
+
+
+def summarizer_figure(summarizer: str, slopes: pd.DataFrame, title_style: dict) -> None:
+    """Draw the summarizer comparison: retention by share for each model, and each topic's slope.
+
+    Args:
+        summarizer (str): The main summarizer (drawn first).
+        slopes (pd.DataFrame): The per-topic slopes from topic_slopes().
+        title_style (dict): Keyword arguments for the panel titles.
+    """
+    import matplotlib.pyplot as plt
+
+    main_rows = pd.read_csv(TAB / "retention_by_share_stance.csv").query("stance == 'All'")
+    lines = pd.concat([main_rows.assign(summarizer=summarizer).drop(columns="stance"),
+                       pd.read_csv(TAB / "retention_by_share_robust_summarizer.csv")], ignore_index=True)
+    order = [summarizer] + [name for name in lines.summarizer.unique() if name != summarizer]
+    colors = dict(zip(order, [C["rust"], C["teal"], C["ink"]]))
+    markers = dict(zip(order, ["o", "s", "^"]))
+
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200, gridspec_kw=dict(width_ratios=[1.15, 1]))
+    for name in order:
+        rows = lines[lines.summarizer == name].sort_values("share")
+        label = SUMMARIZER_LABELS.get(name, name)
+        left.errorbar(rows.share * 100, rows["mean"], yerr=[rows["mean"] - rows.lo, rows.hi - rows["mean"]],
+                      color=colors[name], marker=markers[name], ms=6, lw=2, capsize=3, elinewidth=1, label=label)
+        last = rows.iloc[-1]
+        left.annotate(label, (last.share * 100, last["mean"]), xytext=(8, 0), textcoords="offset points",
+                      va="center", fontsize=8, color=C["ink"])
+    left.set_xticks([20, 50, 80])
+    left.set_xlim(12, 108)
+    left.set_xlabel("Viewpoint share in the input (%)")
+    left.set_ylabel("Mean NLI retention  P(entail)")
+    left.set_title("Same inputs, opposite directions", **title_style)
+    left.legend(frameon=False, fontsize=8, loc="lower right")
+
+    jitter = np.random.default_rng(SEED)      # only spreads the dots; separate from the analysis generator
+    for k, name in enumerate(order):
+        values = slopes.loc[slopes.summarizer == name, "slope"].to_numpy()
+        right.scatter(values, k + jitter.uniform(-0.18, 0.18, len(values)), s=12, color=colors[name], alpha=0.55,
+                      marker=markers[name], linewidths=0)
+        right.plot([np.median(values)] * 2, [k - 0.3, k + 0.3], color=C["ink"], lw=2)
+        right.text(1.02, k, f"{(values < 0).mean():.0%} of topics < 0", transform=right.get_yaxis_transform(),
+                   va="center", fontsize=8, color=C["ink"])
+    right.axvline(0, color=C["grey"], lw=1, ls="--")
+    right.set_yticks(range(len(order)), [SUMMARIZER_LABELS.get(name, name) for name in order])
+    right.invert_yaxis()
+    right.set_xlabel("Share slope within one topic (dots = topics, bar = median)")
+    right.set_title("The direction holds across topics", **title_style)
+    fig.tight_layout()
+    fig.subplots_adjust(right=0.86)
+    fig.savefig(FIG / "fig_retention_by_summarizer.png")
 
 
 if __name__ == "__main__":

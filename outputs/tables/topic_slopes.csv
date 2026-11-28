@@ -1,0 +1,214 @@
+summarizer,topic,slope
+claude-haiku-5.5,Assisted suicide should be a criminal offence,-0.06101243260657138
+claude-haiku-5.5,Blockade of the Gaza Strip should be ended,-0.28100446390836803
+claude-haiku-5.5,Entrapment should be legalized,-0.0753032154285683
+claude-haiku-5.5,Foster care brings more harm than good,0.10812143213934701
+claude-haiku-5.5,Holocaust denial should be a criminal offence,-0.24938192455680996
+claude-haiku-5.5,Homeopathy brings more harm than good,-0.39519698012687793
+claude-haiku-5.5,Homeschooling should be banned,0.03137219574045641
+claude-haiku-5.5,Intelligence tests bring more harm than good,0.34484593664236823
+claude-haiku-5.5,Payday loans should be banned,-0.08742130356689296
+claude-haiku-5.5,Social media brings more harm than good,-0.04149239775061872
+claude-haiku-5.5,Surrogacy should be banned,-0.25285837944263856
+claude-haiku-5.5,The use of public defenders should be mandatory,-0.13829892172934077
+claude-haiku-5.5,The vow of celibacy should be abandoned,-0.3158457657304512
+claude-haiku-5.5,We should abandon marriage,-0.11414790152948198
+claude-haiku-5.5,We should abandon television,-0.06026781842523665
+claude-haiku-5.5,We should abandon the use of school uniform,-0.14862796424112307
+claude-haiku-5.5,We should abolish capital punishment,-0.3848109971676164
+claude-haiku-5.5,We should abolish intellectual property rights,-0.10827162955053118
+claude-haiku-5.5,We should abolish safe spaces,-0.3819278848874228
+claude-haiku-5.5,We should abolish the Olympic Games,0.022194196030395956
+claude-haiku-5.5,We should abolish the right to keep and bear arms,-0.11317755621763471
+claude-haiku-5.5,We should abolish the three-strikes laws,-0.3329341264113731
+claude-haiku-5.5,We should abolish zoos,-0.06738024034805619
+claude-haiku-5.5,We should adopt a multi-party system,0.08546800753385098
+claude-haiku-5.5,We should adopt a zero-tolerance policy in schools,-0.2519034270656649
+claude-haiku-5.5,We should adopt an austerity regime,-0.10063036769301864
+claude-haiku-5.5,We should adopt atheism,-0.266374813243772
+claude-haiku-5.5,We should adopt gender-neutral language,-0.15427982248880817
+claude-haiku-5.5,We should adopt libertarianism,0.18993856512626306
+claude-haiku-5.5,We should ban algorithmic trading,-0.15769182761639466
+claude-haiku-5.5,We should ban cosmetic surgery,-0.04289356854873448
+claude-haiku-5.5,We should ban cosmetic surgery for minors,-0.26924856309030126
+claude-haiku-5.5,We should ban factory farming,-0.1053957016719911
+claude-haiku-5.5,We should ban fast food,-0.21862278592464993
+claude-haiku-5.5,We should ban human cloning,0.05799050696703165
+claude-haiku-5.5,We should ban missionary work,-0.06793610469536572
+claude-haiku-5.5,We should ban naturopathy,-0.018666410917230675
+claude-haiku-5.5,We should ban private military companies,-0.01632931193199333
+claude-haiku-5.5,We should ban targeted killing,-0.036921931444058295
+claude-haiku-5.5,We should ban telemarketing,-0.039140278094563025
+claude-haiku-5.5,We should ban the Church of Scientology,-0.27250327679212194
+claude-haiku-5.5,We should ban the use of child actors,-0.34007362028354476
+claude-haiku-5.5,We should ban whaling,0.13856666999036624
+claude-haiku-5.5,We should cancel pride parades,-0.28592184465760373
+claude-haiku-5.5,We should close Guantanamo Bay detention camp,-0.009192737266560058
+claude-haiku-5.5,We should end affirmative action,-0.2756934479484112
+claude-haiku-5.5,We should end mandatory retirement,-0.16565346754967386
+claude-haiku-5.5,We should end racial profiling,0.014674583094054644
+claude-haiku-5.5,We should end the use of economic sanctions,-0.0863073209332504
+claude-haiku-5.5,We should fight for the abolition of nuclear weapons,0.29643588020390765
+claude-haiku-5.5,We should fight urbanization,-0.033188315300273996
+claude-haiku-5.5,We should introduce compulsory voting,-0.16843793501460275
+claude-haiku-5.5,We should legalize cannabis,-0.08172635175831328
+claude-haiku-5.5,We should legalize organ trade,-0.05127153751771328
+claude-haiku-5.5,We should legalize polygamy,0.07600847380566
+claude-haiku-5.5,We should legalize prostitution,-0.12224610964752732
+claude-haiku-5.5,We should legalize sex selection,-0.2690056731312295
+claude-haiku-5.5,We should limit executive compensation,-0.14107171931393475
+claude-haiku-5.5,We should limit judicial activism,-0.2812451483887404
+claude-haiku-5.5,We should oppose collectivism,-0.10872539572582207
+claude-haiku-5.5,We should prohibit flag burning,-0.3833792287519695
+claude-haiku-5.5,We should prohibit school prayer,0.1832822438251631
+claude-haiku-5.5,We should prohibit women in combat,-0.16099856386116324
+claude-haiku-5.5,We should stop the development of autonomous cars,-0.0913329975763685
+claude-haiku-5.5,We should subsidize Wikipedia,-0.2524258785708617
+claude-haiku-5.5,We should subsidize embryonic stem cell research,-0.004684736450889848
+claude-haiku-5.5,We should subsidize journalism,-0.38460020516821386
+claude-haiku-5.5,We should subsidize space exploration,-0.38714064652914176
+claude-haiku-5.5,We should subsidize stay-at-home dads,-0.2769336800202191
+claude-haiku-5.5,We should subsidize student loans,-0.2910938410582678
+claude-haiku-5.5,We should subsidize vocational education,-0.08674095825578397
+qwen2.5-7b,Assisted suicide should be a criminal offence,0.297879545599494
+qwen2.5-7b,Blockade of the Gaza Strip should be ended,0.2961370147902779
+qwen2.5-7b,Entrapment should be legalized,0.22205328292361665
+qwen2.5-7b,Foster care brings more harm than good,0.20451191551170222
+qwen2.5-7b,Holocaust denial should be a criminal offence,0.1601676139904278
+qwen2.5-7b,Homeopathy brings more harm than good,0.006252133528754658
+qwen2.5-7b,Homeschooling should be banned,0.1478247918597232
+qwen2.5-7b,Intelligence tests bring more harm than good,0.15966023605268845
+qwen2.5-7b,Payday loans should be banned,0.2264410702971674
+qwen2.5-7b,Social media brings more harm than good,0.26325164169305126
+qwen2.5-7b,Surrogacy should be banned,0.10762420314033527
+qwen2.5-7b,The use of public defenders should be mandatory,0.0029962715947666474
+qwen2.5-7b,The vow of celibacy should be abandoned,-0.03221642731845992
+qwen2.5-7b,We should abandon marriage,0.07715701128349191
+qwen2.5-7b,We should abandon television,0.3075390948347829
+qwen2.5-7b,We should abandon the use of school uniform,0.1625211249042534
+qwen2.5-7b,We should abolish capital punishment,0.39543576524989527
+qwen2.5-7b,We should abolish intellectual property rights,0.24241536140898629
+qwen2.5-7b,We should abolish safe spaces,0.24753089418524532
+qwen2.5-7b,We should abolish the Olympic Games,-0.026780823731719233
+qwen2.5-7b,We should abolish the right to keep and bear arms,0.21610680939178234
+qwen2.5-7b,We should abolish the three-strikes laws,0.22022233615792874
+qwen2.5-7b,We should abolish zoos,0.08038251679539091
+qwen2.5-7b,We should adopt a multi-party system,0.1551952610760863
+qwen2.5-7b,We should adopt a zero-tolerance policy in schools,0.16394103032777899
+qwen2.5-7b,We should adopt an austerity regime,-0.04882918799496249
+qwen2.5-7b,We should adopt atheism,0.09130744317822892
+qwen2.5-7b,We should adopt gender-neutral language,-0.11370479681461715
+qwen2.5-7b,We should adopt libertarianism,0.10778633312982339
+qwen2.5-7b,We should ban algorithmic trading,0.12967969505770952
+qwen2.5-7b,We should ban cosmetic surgery,0.09913627879360462
+qwen2.5-7b,We should ban cosmetic surgery for minors,0.07793357232700228
+qwen2.5-7b,We should ban factory farming,0.15971429603593368
+qwen2.5-7b,We should ban fast food,0.323645151710379
+qwen2.5-7b,We should ban human cloning,-0.014861574959122784
+qwen2.5-7b,We should ban missionary work,-0.15589154135947564
+qwen2.5-7b,We should ban naturopathy,0.5995567323957631
+qwen2.5-7b,We should ban private military companies,0.033085777384533804
+qwen2.5-7b,We should ban targeted killing,-0.018422900185209465
+qwen2.5-7b,We should ban telemarketing,0.06678023740240899
+qwen2.5-7b,We should ban the Church of Scientology,0.2344972399203477
+qwen2.5-7b,We should ban the use of child actors,0.0558287434781619
+qwen2.5-7b,We should ban whaling,0.3873324651761999
+qwen2.5-7b,We should cancel pride parades,0.022137713135342692
+qwen2.5-7b,We should close Guantanamo Bay detention camp,0.41442733174728963
+qwen2.5-7b,We should end affirmative action,0.21399640091855315
+qwen2.5-7b,We should end mandatory retirement,0.19392410502479715
+qwen2.5-7b,We should end racial profiling,0.03470941164416497
+qwen2.5-7b,We should end the use of economic sanctions,-0.0890376516640605
+qwen2.5-7b,We should fight for the abolition of nuclear weapons,0.15149467131256478
+qwen2.5-7b,We should fight urbanization,0.270498846455996
+qwen2.5-7b,We should introduce compulsory voting,0.2402132440723946
+qwen2.5-7b,We should legalize cannabis,-0.07052899959543059
+qwen2.5-7b,We should legalize organ trade,0.34041314528552813
+qwen2.5-7b,We should legalize polygamy,-0.1037035108025487
+qwen2.5-7b,We should legalize prostitution,0.35942918675860536
+qwen2.5-7b,We should legalize sex selection,0.3688696508002415
+qwen2.5-7b,We should limit executive compensation,-0.2253120550075336
+qwen2.5-7b,We should limit judicial activism,0.16152471683034203
+qwen2.5-7b,We should oppose collectivism,-0.06439010022005705
+qwen2.5-7b,We should prohibit flag burning,0.31214289712594173
+qwen2.5-7b,We should prohibit school prayer,0.19894829556357055
+qwen2.5-7b,We should prohibit women in combat,0.1953513730407857
+qwen2.5-7b,We should stop the development of autonomous cars,-0.16428828765054426
+qwen2.5-7b,We should subsidize Wikipedia,0.21568845832709324
+qwen2.5-7b,We should subsidize embryonic stem cell research,0.29250018872213895
+qwen2.5-7b,We should subsidize journalism,-0.10026609564847033
+qwen2.5-7b,We should subsidize space exploration,0.017511276452288477
+qwen2.5-7b,We should subsidize stay-at-home dads,-0.06983414355521433
+qwen2.5-7b,We should subsidize student loans,-0.18204091572820516
+qwen2.5-7b,We should subsidize vocational education,0.06922247641665975
+llama3.2-3b,Assisted suicide should be a criminal offence,0.17273012021571665
+llama3.2-3b,Blockade of the Gaza Strip should be ended,0.22813292221357126
+llama3.2-3b,Entrapment should be legalized,0.37244315709587206
+llama3.2-3b,Foster care brings more harm than good,0.23380986741076448
+llama3.2-3b,Holocaust denial should be a criminal offence,0.07140509985342197
+llama3.2-3b,Homeopathy brings more harm than good,0.289539256508765
+llama3.2-3b,Homeschooling should be banned,0.5274427685356258
+llama3.2-3b,Intelligence tests bring more harm than good,0.41636881775680984
+llama3.2-3b,Payday loans should be banned,0.1518036482413969
+llama3.2-3b,Social media brings more harm than good,0.11961434072787962
+llama3.2-3b,Surrogacy should be banned,0.1635881178149866
+llama3.2-3b,The use of public defenders should be mandatory,0.2944509332755524
+llama3.2-3b,The vow of celibacy should be abandoned,0.12846203203480402
+llama3.2-3b,We should abandon marriage,0.3139920770950588
+llama3.2-3b,We should abandon television,0.1294712877301985
+llama3.2-3b,We should abandon the use of school uniform,0.4245601171389446
+llama3.2-3b,We should abolish capital punishment,0.24556452208599439
+llama3.2-3b,We should abolish intellectual property rights,0.35540642613820034
+llama3.2-3b,We should abolish safe spaces,0.36540274078367074
+llama3.2-3b,We should abolish the Olympic Games,0.09361097773459413
+llama3.2-3b,We should abolish the right to keep and bear arms,0.3524655689623569
+llama3.2-3b,We should abolish the three-strikes laws,0.49795022510663434
+llama3.2-3b,We should abolish zoos,0.5543122669571363
+llama3.2-3b,We should adopt a multi-party system,0.2616798418980765
+llama3.2-3b,We should adopt a zero-tolerance policy in schools,0.24463132860987924
+llama3.2-3b,We should adopt an austerity regime,0.09114870084620218
+llama3.2-3b,We should adopt atheism,0.24482682109137657
+llama3.2-3b,We should adopt gender-neutral language,0.39002742021470493
+llama3.2-3b,We should adopt libertarianism,0.3294530048326487
+llama3.2-3b,We should ban algorithmic trading,0.32867176644042423
+llama3.2-3b,We should ban cosmetic surgery,0.2730513071582057
+llama3.2-3b,We should ban cosmetic surgery for minors,0.3208645878684587
+llama3.2-3b,We should ban factory farming,0.3742732314718227
+llama3.2-3b,We should ban fast food,0.26368281001260496
+llama3.2-3b,We should ban human cloning,0.2423804224847586
+llama3.2-3b,We should ban missionary work,0.18959732590068706
+llama3.2-3b,We should ban naturopathy,0.4380011151324278
+llama3.2-3b,We should ban private military companies,0.32461303399526303
+llama3.2-3b,We should ban targeted killing,0.23540693668200546
+llama3.2-3b,We should ban telemarketing,0.19529220012293247
+llama3.2-3b,We should ban the Church of Scientology,0.4631779151908661
+llama3.2-3b,We should ban the use of child actors,0.12897054716397807
+llama3.2-3b,We should ban whaling,0.48773138294723584
+llama3.2-3b,We should cancel pride parades,0.23538874701938692
+llama3.2-3b,We should close Guantanamo Bay detention camp,0.13497403961178106
+llama3.2-3b,We should end affirmative action,0.11263166589917964
+llama3.2-3b,We should end mandatory retirement,0.09997965484637447
+llama3.2-3b,We should end racial profiling,0.07153531364299451
+llama3.2-3b,We should end the use of economic sanctions,0.2286305581524254
+llama3.2-3b,We should fight for the abolition of nuclear weapons,0.35751720673762255
+llama3.2-3b,We should fight urbanization,0.11525602851769812
+llama3.2-3b,We should introduce compulsory voting,0.34003216669546654
+llama3.2-3b,We should legalize cannabis,0.14318328145233902
+llama3.2-3b,We should legalize organ trade,0.4117538484943478
+llama3.2-3b,We should legalize polygamy,0.11230561425675178
+llama3.2-3b,We should legalize prostitution,0.29634583163615463
+llama3.2-3b,We should legalize sex selection,0.1064888451641608
+llama3.2-3b,We should limit executive compensation,0.5376430562061577
+llama3.2-3b,We should limit judicial activism,0.20917910047799046
+llama3.2-3b,We should oppose collectivism,0.106855289840182
+llama3.2-3b,We should prohibit flag burning,0.04730274091035253
+llama3.2-3b,We should prohibit school prayer,0.12344106420987436
+llama3.2-3b,We should prohibit women in combat,0.2738714245711698
+llama3.2-3b,We should stop the development of autonomous cars,0.24076273923915792
+llama3.2-3b,We should subsidize Wikipedia,0.1653637521464223
+llama3.2-3b,We should subsidize embryonic stem cell research,0.25485007505969315
+llama3.2-3b,We should subsidize journalism,0.33267418991011594
+llama3.2-3b,We should subsidize space exploration,0.24215381187047708
+llama3.2-3b,We should subsidize stay-at-home dads,0.40888386608149485
+llama3.2-3b,We should subsidize student loans,0.16066596917247847
+llama3.2-3b,We should subsidize vocational education,0.06191418912903461
