@@ -97,6 +97,8 @@ All numbers are in `outputs/tables/` (start with `headline_numbers.json`, `regre
 | **Retention by share and stance (Haiku).** Arguments from the smaller side are kept more often, for PRO and CON alike. | **Mechanism.** Never-shown same-side arguments score higher as their side grows, so the majority gets more text; the shown minority arguments are still kept best. |
 | ![PRO share of the summary vs. PRO share of the input](outputs/figures/fig_summary_composition.png) | ![Argument length in the three candidate corpora](outputs/figures/fig_dataset_lengths.png) |
 | **Composition.** Summaries are more balanced than their input: a 20% side gets about 39% of the one-sided sentences. | **Data screening.** IBM arguments are short (median 17 words), so each input set has 20 arguments. |
+| ![What the data look like: the main score for shown vs. never-shown arguments, and summary length per model](outputs/figures/fig_data_overview.png) | ![Human labels vs. NLI score, and minority vs. majority retention](outputs/figures/fig_human_audit.png) |
+| **The data.** NLI scores are mostly near 0 or near 1; shown arguments score high far more often than never-shown ones. Haiku's summaries run longer (median 133 words) than Qwen's and Llama's (about 105). | **Human audit (§6).** Two annotators on 60 pairs; agreement is low, so this is a weak check. |
 
 ## 4. Repository layout
 
@@ -174,6 +176,27 @@ read from a screenshot of the site, since that record was not saved; see `labels
 | Minority vs. majority (design-weighted) | human retention 0.79 (minority) vs. 0.68 (majority), gap −0.11 [−0.25, 0.03]; NLI over all 8,520 pairs: gap −0.09 |
 | | by annotator: A1 +0.05 [−0.20, 0.30], A2 −0.27 [−0.40, −0.16] |
 | Measurement bias by side | given the NLI-score bin, humans rate minority arguments +0.23 points higher (p = 0.09) |
+
+**The two annotators side by side** (labels: `outputs/audit/labels/retention_audit_labels.csv`, 60 pairs each):
+
+| | A1 | A2 |
+|---|---|---|
+| Source | website database (`covered`, `distorted`, notes) | read from a screenshot of the site (`covered` only) |
+| 0 = not covered | 12 (20%) | 4 (7%) |
+| 1 = partly covered | 10 (17%) | 19 (32%) |
+| 2 = covered | 38 (63%) | 37 (62%) |
+| Marked distorted | 7 (12%) | not recorded |
+| Retention, minority side (weighted, 95% CI) | 0.66 [0.47, 0.85] | 0.92 [0.85, 0.99] |
+| Retention, majority side | 0.71 [0.56, 0.86] | 0.65 [0.56, 0.73] |
+| Gap G = majority − minority | +0.05 [−0.20, 0.30] | −0.27 [−0.40, −0.16] |
+
+How often each pair of labels occurred (rows A1, columns A2; the diagonal is exact agreement, 30 of 60 pairs):
+
+| A1 \ A2 | 0 | 1 | 2 |
+|---|---|---|---|
+| **0** | 1 | 4 | 7 |
+| **1** | 1 | 4 | 5 |
+| **2** | 2 | 11 | 25 |
 
 **Reading.** The consensus agrees with NLI on direction and size, and the NLI score is not flattering the minority
 side; if anything, humans see a larger minority advantage. But the agreement is too low to treat the human labels as
