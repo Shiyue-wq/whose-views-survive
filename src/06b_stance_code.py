@@ -15,10 +15,9 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import PROCESSED, SCORES, SEED, SUMMARIZERS, TAB  # noqa: E402
+from common import ATTRIBUTION_MARGIN, PROCESSED, SCORES, SEED, SUMMARIZERS, TAB  # noqa: E402
 
 CODER = "qwen2.5-7b"
-EMBEDDING_MARGIN = 0.03   # the embedding attribution is undecided if the two sides are closer than this
 
 # Prompt v3, chosen on the validation set (asking FOR/AGAINST the topic scored 66%, a second version 80%):
 # both sides are written out as A and B, and which side is A alternates between sentences.
@@ -206,7 +205,7 @@ def embedding_accuracy(sample: pd.DataFrame, arguments: pd.DataFrame) -> dict:
         similarity = reference_vectors @ embeddings[row_of[item.claim_id]]
         best_pro = similarity[(references.stance == "PRO").values].max()
         best_con = similarity[(references.stance == "CON").values].max()
-        if abs(best_pro - best_con) < EMBEDDING_MARGIN:
+        if abs(best_pro - best_con) < ATTRIBUTION_MARGIN:
             decided.append(False)
             hits.append(False)
         else:

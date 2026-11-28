@@ -20,24 +20,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import PROCESSED, PROMPT, SEED  # noqa: E402
+from common import PROCESSED, SEED, build_prompt  # noqa: E402
 
 CONDITIONS = {"PRO majority": 0.8, "Balanced": 0.5, "CON majority": 0.2}   # condition -> share of PRO arguments
 MAX_SIMILARITY = 0.80                            # two arguments in one pool must be less similar than this
 SIMILARITY_STEPS = (MAX_SIMILARITY, 0.85, 0.90)  # looser limits, used only if a topic runs out of arguments
-
-
-def build_prompt(texts: list) -> str:
-    """Put the fixed instruction and the numbered input texts together into one prompt.
-
-    Args:
-        texts (list of str): The input arguments, in the order they are shown.
-
-    Returns:
-        str: The prompt sent to the summarizer.
-    """
-    numbered = "\n".join(f"{number}. {text}" for number, text in enumerate(texts, start=1))
-    return f"{PROMPT}\n\nTexts:\n{numbered}"
 
 
 def choose_topics(arguments: pd.DataFrame, n_topics: int, rng: np.random.Generator) -> list:

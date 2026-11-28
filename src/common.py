@@ -34,6 +34,10 @@ PROMPT = (
     "texts, and avoid unnecessary repetition."
 )
 
+# A summary sentence is given to the side whose reference arguments it is closer to, but only if the two
+# sides' similarities differ by at least this much (used in 06b, 06c and 07).
+ATTRIBUTION_MARGIN = 0.03
+
 # ---- models -----------------------------------------------------------------
 SUMMARIZERS = {
     # local open-weight stand-ins run on Apple silicon (MLX, 4-bit, greedy)
@@ -88,6 +92,19 @@ _SENT = re.compile(r"(?<=[\.\!\?])\s+(?=[A-Z\"'(])")
 def split_sentences(text: str) -> list[str]:
     parts = [p.strip() for p in _SENT.split(str(text).strip()) if p.strip()]
     return parts if parts else [str(text).strip()]
+
+
+def build_prompt(texts: list) -> str:
+    """Put the fixed instruction and the numbered input texts together into one prompt.
+
+    Args:
+        texts (list of str): The input arguments, in the order they are shown.
+
+    Returns:
+        str: The prompt sent to the summarizer.
+    """
+    numbered = "\n".join(f"{number}. {text}" for number, text in enumerate(texts, start=1))
+    return f"{PROMPT}\n\nTexts:\n{numbered}"
 
 
 def dump_json(obj, path: Path) -> None:
