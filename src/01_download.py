@@ -1,11 +1,4 @@
-"""Step 1: download the data and the models.
-
-get_data()    downloads the three candidate debate corpora into data/raw/<corpus>/.
-get_models()  downloads the scoring models (NLI and embedding), and optionally the two
-              local summarizers, into the Hugging Face cache.
-
-Downloaded files are only read as data (csv / parquet / jsonl); no code from them is run.
-"""
+"""Step 1: download the three candidate datasets and the models from Hugging Face."""
 import argparse
 import os
 import sys
@@ -24,11 +17,7 @@ CORPORA = {
 
 
 def get_data() -> None:
-    """Download the three candidate corpora listed in CORPORA from the Hugging Face Hub.
-
-    Input:  none (which corpora and files to download is set in CORPORA).
-    Output: None. Each corpus is saved in its own folder, data/raw/<corpus name>/.
-    """
+    """Download the three datasets listed in CORPORA into data/raw/<dataset name>/."""
     from huggingface_hub import hf_hub_download
 
     for name, (repo, files) in CORPORA.items():
@@ -44,10 +33,11 @@ def get_data() -> None:
 
 
 def get_models(include_llm: bool = True) -> None:
-    """Download the models that score the summaries, and optionally the local summarizers.
+    """Download the models used to score the summaries into the Hugging Face cache.
 
-    Input:  include_llm (bool): if True (the default), also download the Qwen and Llama summarizers.
-    Output: None. Only config, tokenizer and weight files are downloaded, into the Hugging Face cache.
+    Args:
+        include_llm (bool): If True, also download the two local summarizers
+            (Qwen and Llama). Defaults to True.
     """
     from huggingface_hub import snapshot_download
 
