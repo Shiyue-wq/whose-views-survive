@@ -1,17 +1,16 @@
-"""Step 7 - statistical analysis and visualisation (deliverable 6).
+"""Step 7: statistical analysis and figures.
 
-Usage
-  python -I src/07_analysis.py --pilot                       # pilot10 vs pilot20 feasibility table
-  python -I src/07_analysis.py --design main --summarizer claude-haiku-5.5 --robust-summarizer qwen2.5-7b,llama3.2-3b
-
-Main specification (proposal):  r_ict = a + b*Share_ict + g*Stance_i + d_t + e_ict
-  - OLS, topic fixed effects absorbed by within-topic demeaning, SEs clustered by topic.
-  - Extensions: position/quality controls, argument (claim) fixed effects, placebo-adjusted
-    outcome, alternative retention metrics, a second NLI model, a second summarizer.
+Main model (from the proposal):  r = a + b * Share + g * Stance + topic effect + error
+  - OLS; the topic effects are removed by subtracting topic means; standard errors are clustered by topic.
+  - Extra checks: position and quality controls, argument fixed effects, a placebo-adjusted outcome,
+    other retention scores, a second NLI model, two more summarizers and the 10-argument pilot.
+Writes the tables to outputs/tables/ (headline_numbers.json has the main numbers) and three figures.
 """
 import argparse
 import os
+import shutil
 import sys
+from math import comb
 
 import numpy as np
 import pandas as pd
@@ -19,473 +18,704 @@ import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import FIG, SCORES, SEED, TAB, C, dump_json  # noqa: E402
+from common import ATTRIBUTION_MARGIN, FIG, SCORES, SEED, TAB, C, dump_json  # noqa: E402
 
-RNG = np.random.default_rng(SEED)
-B = 1000
-THRESH = 0.5          # "retained" if P(entailment) >= 0.5
-ATTR_SIM, ATTR_MARGIN = 0.45, 0.03   # sentence attribution rules (embedding cosine)
+RNG = np.random.default_rng(SEED)   # one generator for every bootstrap, so the order of the steps matters
+N_BOOT = 1000                       # bootstrap draws for confidence intervals
+THRESH = 0.5                        # an argument counts as "retained" if P(entailment) >= 0.5
+POSITION_COLS = ["first", "last", "rel_pos"]
+SUMMARIZER_LABELS = {"claude-haiku-5.5": "Claude Haiku 5.5", "qwen2.5-7b": "Qwen2.5-7B", "llama3.2-3b": "Llama-3.2-3B"}
 
 
 # ----------------------------------------------------------------------------- loading
-def load(design, summarizer):
+def load(design: str, summarizer: str) -> tuple:
+    """Load the scores of one design and summarizer, and add the columns the analysis needs.
+
+    Args:
+        design (str): Design name, e.g. "main".
+        summarizer (str): Summarizer name, e.g. "claude-haiku-5.5".
+
+    Returns:
+        tuple: claims (one row per summary-argument pair, with position, stance, majority and
+            placebo-adjusted columns), sentences (one row per summary sentence) and summaries.
+    """
     stem = SCORES / f"{design}__{summarizer}"
-    d = pd.read_parquet(f"{stem}__claims.parquet")
-    s_path = f"{stem}__sentences_stance.parquet"
-    s = pd.read_parquet(s_path if os.path.exists(s_path) else f"{stem}__sentences.parquet")
-    eb = f"{stem}__sentences_embbal.parquet"
-    if os.path.exists(eb):
-        s = s.merge(pd.read_parquet(eb)[["set_id", "sent_idx", "sim_pro_bal", "sim_con_bal"]],
-                    on=["set_id", "sent_idx"], how="left")
-    m = pd.read_parquet(f"{stem}__summaries.parquet")
-    d["share"] = d["share"].round(2)
-    d["share_pro"] = d["share_pro"].round(2)
-    d["is_input"] = (d["role"] == "input").astype(int)
-    d["topic_code"] = d["topic"].astype("category").cat.codes
-    n = d["n_set"]
-    d["rel_pos"] = (d["position"] - 1) / (n - 1)
-    d["first"] = (d["position"] == 1).astype(float)
-    d["last"] = (d["position"] == n).astype(float)
-    d["pro"] = (d["stance"] == "PRO").astype(int)
-    d["majority"] = (d["share"] > 0.5).astype(int)
-    d["minority"] = (d["share"] < 0.5).astype(int)
-    # placebo baseline: mean score of never-shown arguments of the same stance, same summary
-    for col in [c for c in ["r_nli", "r_nli_sent", "cos_sent", "r_nli_robust"] if c in d]:
-        base = d[d.role == "placebo"].groupby(["set_id", "stance"])[col].mean().rename(col + "_pl")
-        d = d.merge(base, left_on=["set_id", "stance"], right_index=True, how="left")
-        d[col + "_adj"] = d[col] - d[col + "_pl"]
-    d["retained"] = (d["r_nli"] >= THRESH).astype(int)
-    return d, s, m
+    claims = pd.read_parquet(f"{stem}__claims.parquet")
+    stance_path = f"{stem}__sentences_stance.parquet"
+    sentences = pd.read_parquet(stance_path if os.path.exists(stance_path) else f"{stem}__sentences.parquet")
+    balanced_path = f"{stem}__sentences_embbal.parquet"
+    if os.path.exists(balanced_path):
+        balanced = pd.read_parquet(balanced_path)[["set_id", "sent_idx", "sim_pro_bal", "sim_con_bal"]]
+        sentences = sentences.merge(balanced, on=["set_id", "sent_idx"], how="left")
+    summaries = pd.read_parquet(f"{stem}__summaries.parquet")
+
+    claims["share"] = claims["share"].round(2)
+    claims["share_pro"] = claims["share_pro"].round(2)
+    assert claims["share"].isin([0.2, 0.5, 0.8]).all(), "a side's share should be 0.2, 0.5 or 0.8"
+    assert claims["r_nli"].notna().all(), "some pairs have no NLI score"
+    claims["is_input"] = (claims["role"] == "input").astype(int)
+    claims["topic_code"] = claims["topic"].astype("category").cat.codes
+    n_set = claims["n_set"]
+    claims["rel_pos"] = (claims["position"] - 1) / (n_set - 1)
+    claims["first"] = (claims["position"] == 1).astype(float)
+    claims["last"] = (claims["position"] == n_set).astype(float)
+    claims["pro"] = (claims["stance"] == "PRO").astype(int)
+    claims["majority"] = (claims["share"] > 0.5).astype(int)
+    claims["minority"] = (claims["share"] < 0.5).astype(int)
+    # Placebo baseline: the mean score of the never-shown arguments of the same side in the same summary.
+    for col in [c for c in ["r_nli", "cos_sent", "r_nli_robust"] if c in claims]:
+        placebo = claims[claims.role == "placebo"]
+        baseline = placebo.groupby(["set_id", "stance"])[col].mean().rename(col + "_pl")
+        claims = claims.merge(baseline, left_on=["set_id", "stance"], right_index=True, how="left")
+        claims[col + "_adj"] = claims[col] - claims[col + "_pl"]
+    claims["retained"] = (claims["r_nli"] >= THRESH).astype(int)
+    return claims, sentences, summaries
 
 
-# ----------------------------------------------------------------------------- helpers
-def boot_mean(df, value, by, cluster="topic", b=B):
-    """Mean of `value` by groups with a cluster (topic) bootstrap 95% CI."""
-    groups = df.groupby(by)[value].mean()
+# ----------------------------------------------------------------------------- statistics helpers
+def resample_topics(df: pd.DataFrame, cluster: str = "topic"):
+    """Endlessly produce bootstrap copies of a table that resample whole topics with replacement.
+
+    Args:
+        df (pd.DataFrame): The table to resample.
+        cluster (str): The column that defines the clusters (topics).
+
+    Yields:
+        pd.DataFrame: One bootstrap copy per step; the caller decides how many to take.
+    """
     clusters = df[cluster].unique()
-    idx = {c: g.index.values for c, g in df.groupby(cluster)}
-    draws = []
-    for _ in range(b):
+    rows_of = {name: group.index.values for name, group in df.groupby(cluster)}
+    while True:
         pick = RNG.choice(clusters, size=len(clusters), replace=True)
-        bd = df.loc[np.concatenate([idx[c] for c in pick])]
-        draws.append(bd.groupby(by)[value].mean())
+        yield df.loc[np.concatenate([rows_of[name] for name in pick])]
+
+
+def boot_mean(df: pd.DataFrame, value: str, by: list, cluster: str = "topic", n_boot: int = N_BOOT) -> pd.DataFrame:
+    """Compute the mean of a column per group, with a 95% confidence interval from a topic bootstrap.
+
+    Args:
+        df (pd.DataFrame): The data.
+        value (str): The column to average.
+        by (list of str): The grouping columns.
+        cluster (str): The column whose values are resampled (topics).
+        n_boot (int): Number of bootstrap draws.
+
+    Returns:
+        pd.DataFrame: The group columns plus mean, lo and hi.
+    """
+    means = df.groupby(by)[value].mean()
+    draws = [boot.groupby(by)[value].mean() for _, boot in zip(range(n_boot), resample_topics(df, cluster))]
     draws = pd.concat(draws, axis=1)
-    out = pd.DataFrame({"mean": groups, "lo": draws.quantile(0.025, axis=1), "hi": draws.quantile(0.975, axis=1)})
+    out = pd.DataFrame({"mean": means, "lo": draws.quantile(0.025, axis=1), "hi": draws.quantile(0.975, axis=1)})
     return out.reset_index()
 
 
-def demean(df, cols, fe):
-    g = df.groupby(fe)[cols].transform("mean")
-    return df[cols] - g
+def demean(df: pd.DataFrame, cols: list, fe: str) -> pd.DataFrame:
+    """Subtract the group mean from each column, which removes the group's fixed effect.
+
+    Args:
+        df (pd.DataFrame): The data.
+        cols (list of str): The columns to demean.
+        fe (str): The grouping column, e.g. "topic".
+
+    Returns:
+        pd.DataFrame: The demeaned columns.
+    """
+    return df[cols] - df.groupby(fe)[cols].transform("mean")
 
 
-def fe_ols(df, y, xs, fe, cluster="topic_code"):
-    """OLS with one set of fixed effects absorbed by demeaning; cluster-robust SEs."""
-    d = df.dropna(subset=[y] + xs).copy()
-    if fe == "claim_id":                      # drop singletons (arguments seen in one condition only)
-        d = d[d.groupby("claim_id")[y].transform("size") > 1]
-    Z = demean(d, [y] + xs, fe)
-    res = sm.OLS(Z[y].values, Z[xs].values).fit(cov_type="cluster", cov_kwds={"groups": d[cluster].values})
-    out = pd.DataFrame({"term": xs, "coef": res.params, "se": res.bse, "p": res.pvalues})
+def fe_ols(df: pd.DataFrame, y: str, xs: list, fe: str, cluster: str = "topic_code") -> pd.DataFrame:
+    """Fit an OLS regression with one set of fixed effects and topic-clustered standard errors.
+
+    Args:
+        df (pd.DataFrame): The data.
+        y (str): The outcome column.
+        xs (list of str): The explanatory columns.
+        fe (str): The fixed-effect column ("topic" or "claim_id").
+        cluster (str): The column used to cluster the standard errors.
+
+    Returns:
+        pd.DataFrame: One row per explanatory variable with coef, se, p, lo, hi, n and clusters.
+    """
+    data = df.dropna(subset=[y] + xs).copy()
+    if fe == "claim_id":                      # drop arguments seen in only one condition (nothing to compare)
+        data = data[data.groupby("claim_id")[y].transform("size") > 1]
+    demeaned = demean(data, [y] + xs, fe)
+    fit = sm.OLS(demeaned[y].values, demeaned[xs].values).fit(
+        cov_type="cluster", cov_kwds={"groups": data[cluster].values})
+    out = pd.DataFrame({"term": xs, "coef": fit.params, "se": fit.bse, "p": fit.pvalues})
     out["lo"], out["hi"] = out["coef"] - 1.96 * out["se"], out["coef"] + 1.96 * out["se"]
-    out["n"] = len(d)
-    out["clusters"] = d[cluster].nunique()
+    out["n"] = len(data)
+    out["clusters"] = data[cluster].nunique()
     return out
 
 
-def auc_ci(df, score, b=300):
-    y, s = df["is_input"].values, df[score].values
-    point = roc_auc_score(y, s)
-    clusters = df["topic"].unique()
-    idx = {c: g.index.values for c, g in df.groupby("topic")}
-    draws = []
-    for _ in range(b):
-        pick = RNG.choice(clusters, size=len(clusters), replace=True)
-        bd = df.loc[np.concatenate([idx[c] for c in pick])]
-        draws.append(roc_auc_score(bd["is_input"], bd[score]))
+def share_coef(df: pd.DataFrame, y: str, xs: list, fe: str) -> pd.Series:
+    """Fit fe_ols() and keep the row of the share coefficient.
+
+    Args:
+        df (pd.DataFrame): The data.
+        y (str): The outcome column.
+        xs (list of str): The explanatory columns (must include "share").
+        fe (str): The fixed-effect column.
+
+    Returns:
+        pd.Series: coef, se, p, lo, hi, n and clusters of the share coefficient.
+    """
+    fit = fe_ols(df, y, xs, fe)
+    return fit[fit.term == "share"].iloc[0]
+
+
+def auc_ci(df: pd.DataFrame, score: str, n_boot: int = 300) -> tuple:
+    """Measure how well a score tells shown arguments from never-shown placebos (AUC), with a 95% CI.
+
+    Args:
+        df (pd.DataFrame): Summary-argument pairs with is_input and the score.
+        score (str): The score column.
+        n_boot (int): Number of topic-bootstrap draws.
+
+    Returns:
+        tuple: AUC, lower bound, upper bound.
+    """
+    point = roc_auc_score(df["is_input"].values, df[score].values)
+    draws = [roc_auc_score(boot["is_input"], boot[score]) for _, boot in zip(range(n_boot), resample_topics(df))]
     return point, np.quantile(draws, 0.025), np.quantile(draws, 0.975)
 
 
-def summary_gap(d, col="r_nli"):
-    """Per-summary majority-minority gap G = R_majority - R_minority (unbalanced conditions)."""
-    inp = d[(d.role == "input") & (d.share != 0.5)]
-    R = inp.groupby(["set_id", "topic", "condition", "majority"])[col].mean().unstack("majority")
-    R["G"] = R[1] - R[0]
-    return R.reset_index()
+def summary_gap(claims: pd.DataFrame, col: str = "r_nli") -> pd.DataFrame:
+    """Compute, for each 80/20 summary, the gap G = majority retention - minority retention.
 
+    Args:
+        claims (pd.DataFrame): Summary-argument pairs.
+        col (str): The retention score.
 
-def composition(s, d, method="auto"):
-    """Viewpoint composition of the summary text via sentence attribution.
-
-    llm : sentence stance coded FOR / AGAINST / BOTH / NEITHER by the validated LLM coder
-          (BOTH counts half for each side, NEITHER = framing, excluded)            [primary]
-    emb : nearest input argument by embedding cosine, with a similarity floor and side margin.
-    nli : sentence entails (P >= 0.5) at least one input argument of a side (very sparse).
+    Returns:
+        pd.DataFrame: One row per summary with the minority mean (column 0), majority mean (1) and G.
     """
-    meta = d.drop_duplicates("set_id").set_index("set_id")[["topic", "condition", "share_pro"]]
-    s = s.drop(columns=[c for c in ("topic", "condition", "share_pro") if c in s]).join(meta, on="set_id")
-    if method == "auto":
-        method = "llm" if "stance_code" in s else "emb"
+    shown = claims[(claims.role == "input") & (claims.share != 0.5)]
+    by_side = shown.groupby(["set_id", "topic", "condition", "majority"])[col].mean().unstack("majority")
+    by_side["G"] = by_side[1] - by_side[0]
+    return by_side.reset_index()
+
+
+# ----------------------------------------------------------------------------- viewpoint composition
+def composition(sentences: pd.DataFrame, claims: pd.DataFrame, method: str) -> tuple:
+    """Decide which side each summary sentence speaks for, and compute each summary's PRO share.
+
+    "embbal" compares the sentence with balanced PRO and CON reference arguments (06c); "llm" uses the
+    stance code of 06b (BOTH counts half). Sentences the method cannot place are left out.
+
+    Args:
+        sentences (pd.DataFrame): Summary sentences with the attribution columns.
+        claims (pd.DataFrame): Summary-argument pairs (for each summary's topic, condition and share).
+        method (str): "embbal" or "llm".
+
+    Returns:
+        tuple: The sentences with attributed, side and w columns, and one row per summary with its PRO share.
+    """
+    set_info = claims.drop_duplicates("set_id").set_index("set_id")[["topic", "condition", "share_pro"]]
+    sents = sentences.drop(columns=[c for c in ("topic", "condition", "share_pro") if c in sentences])
+    sents = sents.join(set_info, on="set_id")
     if method == "llm":
-        s["attributed"] = s["stance_code"].isin(["FOR", "AGAINST", "BOTH"])
-        s["w"] = s["stance_code"].map({"FOR": 1.0, "AGAINST": 0.0, "BOTH": 0.5})
-        s["side"] = s["stance_code"].map({"FOR": "PRO", "AGAINST": "CON", "BOTH": "BOTH"})
+        sents["attributed"] = sents["stance_code"].isin(["FOR", "AGAINST", "BOTH"])
+        sents["w"] = sents["stance_code"].map({"FOR": 1.0, "AGAINST": 0.0, "BOTH": 0.5})
+        sents["side"] = sents["stance_code"].map({"FOR": "PRO", "AGAINST": "CON", "BOTH": "BOTH"})
     elif method == "embbal":
-        diff = s["sim_pro_bal"] - s["sim_con_bal"]
-        s["attributed"] = diff.abs() >= ATTR_MARGIN
-        s["side"] = np.where(diff > 0, "PRO", "CON")
-        s["w"] = (diff > 0).astype(float)
-    elif method == "nli":
-        mx = s[["ent_pro_max", "ent_con_max"]].max(axis=1)
-        s["attributed"] = mx >= THRESH
-        s["side"] = np.where(s["ent_pro_max"] >= s["ent_con_max"], "PRO", "CON")
-        s["w"] = (s["side"] == "PRO").astype(float)
+        difference = sents["sim_pro_bal"] - sents["sim_con_bal"]
+        sents["attributed"] = difference.abs() >= ATTRIBUTION_MARGIN
+        sents["side"] = np.where(difference > 0, "PRO", "CON")
+        sents["w"] = (difference > 0).astype(float)
     else:
-        s["attributed"] = (s["best_sim"] >= ATTR_SIM) & ((s["sim_pro"] - s["sim_con"]).abs() >= ATTR_MARGIN)
-        s["side"] = np.where(s["sim_pro"] > s["sim_con"], "PRO", "CON")
-        s["w"] = (s["side"] == "PRO").astype(float)
-    s["method"] = method
-    a = s[s["attributed"]].copy()
-    a["w_pro_words"] = a["w"] * a["n_words"]
-    per = a.groupby(["set_id", "topic", "condition", "share_pro"]).agg(
+        raise ValueError(f"unknown attribution method: {method}")
+    sents["method"] = method
+
+    attributed = sents[sents["attributed"]].copy()
+    attributed["w_pro_words"] = attributed["w"] * attributed["n_words"]
+    per_summary = attributed.groupby(["set_id", "topic", "condition", "share_pro"]).agg(
         n_attr=("w", "size"), pro_sent=("w", "mean"),
         pro_words=("w_pro_words", "sum"), words=("n_words", "sum")).reset_index()
-    per["pro_word_share"] = per["pro_words"] / per["words"]
-    tot = s.groupby("set_id").agg(n_sent=("sentence", "size"), n_attr_all=("attributed", "sum"))
-    per = per.merge(tot, on="set_id", how="left")
-    # first one-sided sentence: does the majority side come first?
-    first = a[a["side"].isin(["PRO", "CON"])].sort_values("sent_idx").groupby("set_id").first()["side"]
-    per["first_side"] = per["set_id"].map(first)
-    return s, per
+    per_summary["pro_word_share"] = per_summary["pro_words"] / per_summary["words"]
+    totals = sents.groupby("set_id").agg(n_sent=("sentence", "size"), n_attr_all=("attributed", "sum"))
+    per_summary = per_summary.merge(totals, on="set_id", how="left")
+    # The side of the first one-sided sentence (does the majority side come first?).
+    one_sided = attributed[attributed["side"].isin(["PRO", "CON"])]
+    first_side = one_sided.sort_values("sent_idx").groupby("set_id").first()["side"]
+    per_summary["first_side"] = per_summary["set_id"].map(first_side)
+    return sents, per_summary
 
 
-def coder_rates():
-    """Sensitivity and false-positive rate of the stance coder among decisive codes (FOR/AGAINST),
-    from the gold-label validation (06b_stance_code.py --validate)."""
-    path = TAB / "stance_coder_confusion.csv"
+def calibrate(observed_pro_share: pd.Series, method: str, summarizer: str):
+    """Correct observed PRO shares with the one-sided calibration of the same summarizer (06c).
+
+    Args:
+        observed_pro_share (pd.Series): The PRO share of attributed sentences in each summary.
+        method (str): The attribution method.
+        summarizer (str): The summarizer whose calibration table is used.
+
+    Returns:
+        pd.Series or None: The calibrated shares, or None if there is no calibration for this method.
+    """
+    path = TAB / f"composition_validation__{summarizer}.csv"
     if not path.exists():
         return None
-    conf = pd.read_csv(path, index_col=0)
-    dec = [c for c in ("FOR", "AGAINST") if c in conf.columns]
-    se = conf.loc["FOR", "FOR"] / conf.loc["FOR", dec].sum()
-    fp = conf.loc["AGAINST", "FOR"] / conf.loc["AGAINST", dec].sum()
-    return float(se), float(fp)
+    calibration = pd.read_csv(path).set_index("method")
+    if method not in calibration.index:
+        return None
+    anchors = calibration.loc[method]
+    return (observed_pro_share - anchors.q_con_only) / (anchors.q_pro_only - anchors.q_con_only)
 
 
-CAL_SUMMARIZER = None      # set in main(): calibration must come from the same summarizer's one-sided summaries
+def minority_share(per_summary: pd.DataFrame, col: str) -> np.ndarray:
+    """Turn the PRO share of 80/20 summaries into the minority side's share.
 
+    Args:
+        per_summary (pd.DataFrame): One row per summary with share_pro and the PRO share column.
+        col (str): The PRO share column.
 
-def calibrate(q, method):
-    """Map an observed PRO share to the true share using the one-sided calibration summaries (06c);
-    falls back to the argument-level coder error rates for the LLM coder."""
-    path = TAB / f"composition_validation__{CAL_SUMMARIZER}.csv"
-    if path.exists():
-        cal = pd.read_csv(path).set_index("method")
-        if method in cal.index:
-            r = cal.loc[method]
-            return (q - r.q_con_only) / (r.q_pro_only - r.q_con_only)
-    if method == "llm" and coder_rates():
-        return correct_share(q, coder_rates())
-    return None
-
-
-def correct_share(q, rates):
-    """Rogan-Gladen correction of an observed PRO share q for coder misclassification (linear, unclipped)."""
-    se, fp = rates
-    return (q - fp) / (se - fp)
+    Returns:
+        np.ndarray: The minority side's share of attributed sentences in each summary.
+    """
+    return np.where(per_summary.share_pro > 0.5, 1 - per_summary[col], per_summary[col])
 
 
 # ----------------------------------------------------------------------------- pilot
-def pilot(summarizer):
+def pilot(summarizer: str) -> None:
+    """Compare the 10- and 20-argument pilot designs and save pilot_comparison.csv.
+
+    Args:
+        summarizer (str): The summarizer used in the pilot.
+    """
     rows = []
     for design in ("pilot10", "pilot20"):
-        d, s, m = load(design, summarizer)
-        inp = d[d.role == "input"]
-        g = summary_gap(d)
-        auc = roc_auc_score(d["is_input"], d["r_nli"])
-        in_words = inp.groupby("set_id")["words"].sum()
+        claims, _, summaries = load(design, summarizer)
+        shown = claims[claims.role == "input"]
+        gaps = summary_gap(claims)
+        input_words = shown.groupby("set_id")["words"].sum()
         rows.append(dict(
-            design=design, n_set=int(d["n_set"].iloc[0]), summaries=len(m),
-            input_words=float(in_words.mean()), summary_words=float(m["summary_words"].mean()),
-            within_80_120=float(m["summary_words"].between(80, 120).mean()),
-            compression=float((in_words / m.set_index("set_id")["summary_words"]).mean()),
-            r_input=float(inp["r_nli"].mean()), r_placebo=float(d[d.role == "placebo"]["r_nli"].mean()),
-            retained_share=float(inp["retained"].mean()), auc_nli=float(auc),
-            auc_cos=float(roc_auc_score(d["is_input"], d["cos_sent"])),
-            gap_G=float(g["G"].mean()), gap_sd=float(g["G"].std()),
+            design=design, n_set=int(claims["n_set"].iloc[0]), summaries=len(summaries),
+            input_words=float(input_words.mean()), summary_words=float(summaries["summary_words"].mean()),
+            within_80_120=float(summaries["summary_words"].between(80, 120).mean()),
+            compression=float((input_words / summaries.set_index("set_id")["summary_words"]).mean()),
+            r_input=float(shown["r_nli"].mean()), r_placebo=float(claims[claims.role == "placebo"]["r_nli"].mean()),
+            retained_share=float(shown["retained"].mean()),
+            auc_nli=float(roc_auc_score(claims["is_input"], claims["r_nli"])),
+            auc_cos=float(roc_auc_score(claims["is_input"], claims["cos_sent"])),
+            gap_G=float(gaps["G"].mean()), gap_sd=float(gaps["G"].std()),
         ))
-    out = pd.DataFrame(rows)
-    out.to_csv(TAB / "pilot_comparison.csv", index=False)
-    print(out.T.to_string())
+    table = pd.DataFrame(rows)
+    table.to_csv(TAB / "pilot_comparison.csv", index=False)
+    print(table.T.to_string())
 
 
-# ----------------------------------------------------------------------------- main
-def main(design, summarizer, robust_summarizer):
-    global CAL_SUMMARIZER
-    CAL_SUMMARIZER = summarizer
-    cal_src = TAB / f"composition_validation__{summarizer}.csv"
-    (TAB / "composition_validation.csv").unlink(missing_ok=True)
-    if cal_src.exists():                              # copy of the main summarizer's calibration
-        import shutil
-        shutil.copy(cal_src, TAB / "composition_validation.csv")
-    d, s, m = load(design, summarizer)
-    inp = d[d.role == "input"].copy()
-    res = {}
+# ----------------------------------------------------------------------------- analysis steps
+def metric_validity(claims: pd.DataFrame) -> pd.DataFrame:
+    """Step 1: check that each score separates shown arguments from never-shown placebos.
 
-    # 1. metric validity: do metrics separate shown arguments from never-shown placebo arguments?
-    metrics = [("r_nli", "NLI entailment, DeBERTa-v3 (main)"), ("r_nli_sent", "NLI entailment, best sentence"),
-               ("r_nli_robust", "NLI entailment, RoBERTa-MNLI"), ("cos_sent", "Embedding cosine, best sentence")]
-    metrics = [m for m in metrics if m[0] in d]
-    val = []
-    for col, lab in metrics:
-        a, lo, hi = auc_ci(d, col)
-        val.append(dict(metric=lab, col=col, auc=a, lo=lo, hi=hi,
-                        mean_input=d.loc[d.is_input == 1, col].mean(), mean_placebo=d.loc[d.is_input == 0, col].mean()))
-    val = pd.DataFrame(val)
-    val.to_csv(TAB / "metric_validity.csv", index=False)
-    print("\n[validity]\n", val.round(3).to_string(index=False))
+    Args:
+        claims (pd.DataFrame): Summary-argument pairs.
 
-    # distribution of r for input vs placebo
-    bins = np.linspace(0, 1, 11)
+    Returns:
+        pd.DataFrame: The validity table (AUC with CI and the mean score of each group).
+    """
+    metrics = [("r_nli", "NLI entailment, DeBERTa-v3 (main)"), ("r_nli_robust", "NLI entailment, RoBERTa-MNLI"),
+               ("cos_sent", "Embedding cosine, best sentence")]
+    rows = []
+    for col, label in [(c, lab) for c, lab in metrics if c in claims]:
+        auc, lo, hi = auc_ci(claims, col)
+        rows.append(dict(metric=label, col=col, auc=auc, lo=lo, hi=hi,
+                         mean_input=claims.loc[claims.is_input == 1, col].mean(),
+                         mean_placebo=claims.loc[claims.is_input == 0, col].mean()))
+    validity = pd.DataFrame(rows)
+    validity.to_csv(TAB / "metric_validity.csv", index=False)
+    print("\n[validity]\n", validity.round(3).to_string(index=False))
+
+    edges = np.linspace(0, 1, 11)
+    shown_r = claims.loc[claims.is_input == 1, "r_nli"]
+    placebo_r = claims.loc[claims.is_input == 0, "r_nli"]
     hist = pd.DataFrame({
-        "bin": [f"{bins[i]:.1f}-{bins[i + 1]:.1f}" for i in range(10)],
-        "input": np.histogram(d.loc[d.is_input == 1, "r_nli"], bins=bins)[0] / d.is_input.sum(),
-        "placebo": np.histogram(d.loc[d.is_input == 0, "r_nli"], bins=bins)[0] / (1 - d.is_input).sum()})
+        "bin": [f"{edges[i]:.1f}-{edges[i + 1]:.1f}" for i in range(10)],
+        "input": np.histogram(shown_r, bins=edges)[0] / claims.is_input.sum(),
+        "placebo": np.histogram(placebo_r, bins=edges)[0] / (1 - claims.is_input).sum()})
     hist.to_csv(TAB / "r_hist_input_vs_placebo.csv", index=False)
+    return validity
 
-    # 2. descriptive retention by share x stance (topic-cluster bootstrap CIs)
-    desc = boot_mean(inp, "r_nli", ["share", "stance"])
-    desc_all = boot_mean(inp, "r_nli", ["share"]).assign(stance="All")
-    desc = pd.concat([desc, desc_all], ignore_index=True)
-    desc.to_csv(TAB / "retention_by_share_stance.csv", index=False)
-    surv = boot_mean(inp, "retained", ["share"])
-    surv.to_csv(TAB / "survival_by_share.csv", index=False)
-    adj = boot_mean(inp, "r_nli_adj", ["share"])
-    adj.to_csv(TAB / "retention_adj_by_share.csv", index=False)
-    # mechanism: shown arguments vs never-shown same-side placebo arguments, by share
-    plc = d[d.role == "placebo"].copy()
-    ib, pb = boot_mean(inp, "r_nli", ["share"]), boot_mean(plc, "r_nli", ["share"])
-    mech = ib.merge(pb, on="share", suffixes=("_in", "_pl")).merge(
-        adj.rename(columns={"mean": "mean_adj", "lo": "lo_adj", "hi": "hi_adj"}), on="share")
-    mech.to_csv(TAB / "mechanism_by_share.csv", index=False)
-    mb = []
-    for lab, df_, y in (("Shown arguments", inp, "r_nli"), ("Never-shown same-side arguments", plc, "r_nli"),
-                        ("Claim-specific part (shown \u2212 placebo)", inp, "r_nli_adj")):
-        r = fe_ols(df_, y, ["share", "pro"], "topic")
-        r = r[r.term == "share"].iloc[0]
-        mb.append(dict(outcome=lab, coef=r.coef, se=r.se, lo=r.lo, hi=r.hi, p=r.p, n=r.n))
-    pd.DataFrame(mb).to_csv(TAB / "mechanism_regressions.csv", index=False)
-    print("\n[retention by share x stance]\n", desc.round(3).to_string(index=False))
 
-    # 3. majority-minority gap per condition
-    g = summary_gap(d)
-    gap = boot_mean(g.dropna(), "G", ["condition"])
-    gap_all = boot_mean(g.dropna().assign(all="All"), "G", ["all"]).rename(columns={"all": "condition"})
-    gap = pd.concat([gap, gap_all], ignore_index=True)
-    gap.to_csv(TAB / "gap_by_condition.csv", index=False)
-    res["share_summaries_G_negative"] = float((g["G"] < 0).mean())
-    print("\n[gap G = R_majority - R_minority]\n", gap.round(3).to_string(index=False))
+def retention_tables(claims: pd.DataFrame, shown: pd.DataFrame) -> None:
+    """Step 2: mean retention by share (and stance), and shown vs. never-shown arguments by share.
 
-    # 4. regressions
-    specs = []
-    def add(name, df, y, xs, fe):
-        r = fe_ols(df, y, xs, fe)
-        r["spec"] = name
-        specs.append(r)
-        return r
-    pos = ["first", "last", "rel_pos"]
-    add("(1) Proposal: share + stance | topic FE", inp, "r_nli", ["share", "pro"], "topic")
-    add("(2) + position, quality, length | topic FE", inp, "r_nli", ["share", "pro", "quality", "words"] + pos, "topic")
-    add("(3) Within-argument | argument FE", inp, "r_nli", ["share"] + pos, "claim_id")
-    add("(4) Placebo-adjusted outcome | topic FE", inp, "r_nli_adj", ["share", "pro"], "topic")
-    add("(5) Retained (r >= 0.5), LPM | topic FE", inp, "retained", ["share", "pro"], "topic")
-    inp["share_x_pro"] = inp["share"] * inp["pro"]
-    add("(6) Share x stance | topic FE", inp, "r_nli", ["share", "pro", "share_x_pro"], "topic")
-    reg = pd.concat(specs, ignore_index=True)
-    reg.to_csv(TAB / "regression_main.csv", index=False)
-    print("\n[regressions]\n", reg[reg.term.isin(["share", "pro", "share_x_pro"])].round(4).to_string(index=False))
+    Args:
+        claims (pd.DataFrame): All summary-argument pairs.
+        shown (pd.DataFrame): The pairs with arguments that were shown to the summarizer.
+    """
+    by_stance = boot_mean(shown, "r_nli", ["share", "stance"])
+    overall = boot_mean(shown, "r_nli", ["share"]).assign(stance="All")
+    by_stance = pd.concat([by_stance, overall], ignore_index=True)
+    by_stance.to_csv(TAB / "retention_by_share_stance.csv", index=False)
+    boot_mean(shown, "retained", ["share"]).to_csv(TAB / "survival_by_share.csv", index=False)
+    adjusted = boot_mean(shown, "r_nli_adj", ["share"])
+    adjusted.to_csv(TAB / "retention_adj_by_share.csv", index=False)
 
-    # 5. robustness across metrics / models / summarizers (share coefficient, spec 1 and 3)
-    rob = []
-    def rob_row(label, df, y):
-        for spec, xs, fe in [("topic FE", ["share", "pro"], "topic"), ("argument FE", ["share"] + pos, "claim_id")]:
-            r = fe_ols(df, y, xs, fe)
-            r = r[r.term == "share"].iloc[0]
-            sd = df[y].std()
-            rob.append(dict(check=label, spec=spec, coef=r.coef, se=r.se, lo=r.lo, hi=r.hi, p=r.p, n=r.n,
-                            coef_sd=r.coef / sd, outcome_mean=df[y].mean()))
-    rob_row("Main: NLI whole summary (DeBERTa-v3)", inp, "r_nli")
-    if "r_nli_sent" in inp:
-        rob_row("NLI best sentence (DeBERTa-v3)", inp, "r_nli_sent")
-    if "r_nli_robust" in inp:
-        rob_row("Second NLI model (RoBERTa-MNLI)", inp, "r_nli_robust")
-    rob_row("Embedding cosine (all-mpnet)", inp, "cos_sent")
-    rob_row("Placebo-adjusted NLI", inp, "r_nli_adj")
-    robust_list = [r for r in (robust_summarizer or "").split(",") if r]
-    by_sum = []
-    for rs in robust_list:
-        d2, s2, m2 = load(design, rs)
-        inp2 = d2[d2.role == "input"].copy()
-        rob_row(f"Summarizer: {rs}", inp2, "r_nli")
-        by_sum.append(boot_mean(inp2, "r_nli", ["share"]).assign(summarizer=rs))
-        res[f"G_{rs}"] = float(summary_gap(d2)["G"].mean())
-        res[f"summary_words_{rs}"] = float(m2["summary_words"].mean())
-    if by_sum:
-        pd.concat(by_sum).to_csv(TAB / "retention_by_share_robust_summarizer.csv", index=False)
-    (TAB / "composition_by_summarizer.csv").unlink(missing_ok=True)
-    for extra_sum in (summarizer, "qwen2.5-7b"):          # the set-size pilot was run with Qwen
+    # Mechanism: shown arguments vs. never-shown arguments of the same side.
+    placebo = claims[claims.role == "placebo"].copy()
+    shown_means, placebo_means = boot_mean(shown, "r_nli", ["share"]), boot_mean(placebo, "r_nli", ["share"])
+    adjusted = adjusted.rename(columns={"mean": "mean_adj", "lo": "lo_adj", "hi": "hi_adj"})
+    mechanism = shown_means.merge(placebo_means, on="share", suffixes=("_in", "_pl")).merge(adjusted, on="share")
+    mechanism.to_csv(TAB / "mechanism_by_share.csv", index=False)
+    rows = []
+    for label, df, y in (("Shown arguments", shown, "r_nli"), ("Never-shown same-side arguments", placebo, "r_nli"),
+                         ("Claim-specific part (shown − placebo)", shown, "r_nli_adj")):
+        coef = share_coef(df, y, ["share", "pro"], "topic")
+        rows.append(dict(outcome=label, coef=coef.coef, se=coef.se, lo=coef.lo, hi=coef.hi, p=coef.p, n=coef.n))
+    pd.DataFrame(rows).to_csv(TAB / "mechanism_regressions.csv", index=False)
+    print("\n[retention by share x stance]\n", by_stance.round(3).to_string(index=False))
+
+
+def gap_table(claims: pd.DataFrame, headline: dict) -> pd.DataFrame:
+    """Step 3: the majority - minority gap G per condition.
+
+    Args:
+        claims (pd.DataFrame): Summary-argument pairs.
+        headline (dict): The headline numbers (one is added).
+
+    Returns:
+        pd.DataFrame: The per-summary gaps.
+    """
+    gaps = summary_gap(claims)
+    by_condition = boot_mean(gaps.dropna(), "G", ["condition"])
+    overall = boot_mean(gaps.dropna().assign(all="All"), "G", ["all"]).rename(columns={"all": "condition"})
+    table = pd.concat([by_condition, overall], ignore_index=True)
+    table.to_csv(TAB / "gap_by_condition.csv", index=False)
+    headline["share_summaries_G_negative"] = float((gaps["G"] < 0).mean())
+    print("\n[gap G = R_majority - R_minority]\n", table.round(3).to_string(index=False))
+    return gaps
+
+
+def regressions(shown: pd.DataFrame) -> pd.DataFrame:
+    """Step 4: fit the six regression specifications and save regression_main.csv.
+
+    Args:
+        shown (pd.DataFrame): The pairs with shown arguments (a share x stance column is added).
+
+    Returns:
+        pd.DataFrame: All coefficients, with the specification name in `spec`.
+    """
+    specs = [
+        ("(1) Proposal: share + stance | topic FE", "r_nli", ["share", "pro"], "topic"),
+        ("(2) + position, quality, length | topic FE", "r_nli", ["share", "pro", "quality", "words"] + POSITION_COLS,
+         "topic"),
+        ("(3) Within-argument | argument FE", "r_nli", ["share"] + POSITION_COLS, "claim_id"),
+        ("(4) Placebo-adjusted outcome | topic FE", "r_nli_adj", ["share", "pro"], "topic"),
+        ("(5) Retained (r >= 0.5), LPM | topic FE", "retained", ["share", "pro"], "topic"),
+        ("(6) Share x stance | topic FE", "r_nli", ["share", "pro", "share_x_pro"], "topic"),
+    ]
+    shown["share_x_pro"] = shown["share"] * shown["pro"]
+    table = pd.concat([fe_ols(shown, y, xs, fe).assign(spec=name) for name, y, xs, fe in specs], ignore_index=True)
+    table.to_csv(TAB / "regression_main.csv", index=False)
+    print("\n[regressions]\n", table[table.term.isin(["share", "pro", "share_x_pro"])].round(4).to_string(index=False))
+    return table
+
+
+def robustness_rows(label: str, shown: pd.DataFrame, y: str) -> list:
+    """Estimate the share coefficient for one outcome with topic and with argument fixed effects.
+
+    Args:
+        label (str): The name of the check.
+        shown (pd.DataFrame): The pairs with shown arguments.
+        y (str): The outcome column.
+
+    Returns:
+        list of dict: Two rows of the robustness table.
+    """
+    rows = []
+    specs = [("topic FE", ["share", "pro"], "topic"), ("argument FE", ["share"] + POSITION_COLS, "claim_id")]
+    for spec, xs, fe in specs:
+        coef = share_coef(shown, y, xs, fe)
+        rows.append(dict(check=label, spec=spec, coef=coef.coef, se=coef.se, lo=coef.lo, hi=coef.hi, p=coef.p,
+                         n=coef.n, coef_sd=coef.coef / shown[y].std(), outcome_mean=shown[y].mean()))
+    return rows
+
+
+def robustness(shown: pd.DataFrame, design: str, summarizer: str, other_summarizers: list, headline: dict) -> None:
+    """Step 5: the share effect with other scores, other summarizers and the 10-argument pilot.
+
+    Args:
+        shown (pd.DataFrame): The main summarizer's pairs with shown arguments.
+        design (str): Design name.
+        summarizer (str): The main summarizer.
+        other_summarizers (list of str): The summarizers used as robustness checks.
+        headline (dict): The headline numbers (the other summarizers' gap and length are added).
+    """
+    rows = robustness_rows("Main: NLI whole summary (DeBERTa-v3)", shown, "r_nli")
+    if "r_nli_robust" in shown:
+        rows += robustness_rows("Second NLI model (RoBERTa-MNLI)", shown, "r_nli_robust")
+    rows += robustness_rows("Embedding cosine (all-mpnet)", shown, "cos_sent")
+    rows += robustness_rows("Placebo-adjusted NLI", shown, "r_nli_adj")
+
+    by_summarizer = []
+    for other in other_summarizers:
+        other_claims, _, other_summaries = load(design, other)
+        other_shown = other_claims[other_claims.role == "input"].copy()
+        rows += robustness_rows(f"Summarizer: {other}", other_shown, "r_nli")
+        by_summarizer.append(boot_mean(other_shown, "r_nli", ["share"]).assign(summarizer=other))
+        headline[f"G_{other}"] = float(summary_gap(other_claims)["G"].mean())
+        headline[f"summary_words_{other}"] = float(other_summaries["summary_words"].mean())
+    if by_summarizer:
+        pd.concat(by_summarizer).to_csv(TAB / "retention_by_share_robust_summarizer.csv", index=False)
+
+    for pilot_summarizer in (summarizer, "qwen2.5-7b"):          # the set-size pilot was run with Qwen
         try:
-            d3, _, _ = load("pilot10", extra_sum)
-            rob_row("Pilot design: 10 arguments per set" + ("" if extra_sum == summarizer else " (Qwen pilot)"),
-                    d3[d3.role == "input"].copy(), "r_nli")
-            break
+            pilot_claims, _, _ = load("pilot10", pilot_summarizer)
         except FileNotFoundError:
             continue
-    rob = pd.DataFrame(rob)
-    rob.to_csv(TAB / "robustness.csv", index=False)
-    print("\n[robustness: share coefficient]\n", rob.round(4).to_string(index=False))
+        suffix = "" if pilot_summarizer == summarizer else " (Qwen pilot)"
+        rows += robustness_rows("Pilot design: 10 arguments per set" + suffix,
+                                pilot_claims[pilot_claims.role == "input"].copy(), "r_nli")
+        break
+    table = pd.DataFrame(rows)
+    table.to_csv(TAB / "robustness.csv", index=False)
+    print("\n[robustness: share coefficient]\n", table.round(4).to_string(index=False))
 
-    # 6. viewpoint-level composition of the summary itself (two attribution methods, each calibrated)
-    methods = [m for m in ("llm", "embbal") if (m != "llm" or "stance_code" in s) and (m != "embbal" or "sim_pro_bal" in s)]
-    calp = TAB / "composition_validation.csv"
-    if calp.exists():                     # most accurate method on the one-sided calibration summaries first
-        acc = pd.read_csv(calp).set_index("method")["accuracy_decisive"].to_dict()
-        methods = sorted(methods, key=lambda m: -acc.get(m, 0))
-    res["ordering_method"] = methods[0] if methods else None
-    comp, per_main, s_att = None, None, None
-    for k, meth in enumerate(methods):
-        s_m, per = composition(s, d, meth)
-        c = boot_mean(per, "pro_sent", ["share_pro"]).rename(columns={"mean": f"mean_{meth}", "lo": f"lo_{meth}",
-                                                                      "hi": f"hi_{meth}"})
-        corr = calibrate(per["pro_sent"], meth)
-        if corr is not None:
-            per["pro_sent_corr"] = corr
-            cc = boot_mean(per, "pro_sent_corr", ["share_pro"]).rename(
-                columns={"mean": f"mean_{meth}_corr", "lo": f"lo_{meth}_corr", "hi": f"hi_{meth}_corr"})
-            c = c.merge(cc, on="share_pro")
-        comp = c if comp is None else comp.merge(c, on="share_pro")
-        unb = per[per.share_pro != 0.5].copy()
-        unb["min_raw"] = np.where(unb.share_pro > 0.5, 1 - unb.pro_sent, unb.pro_sent)
-        mr_ = boot_mean(unb.assign(all="all"), "min_raw", ["all"]).iloc[0]
-        res[f"minority_share_{meth}"] = float(mr_["mean"])
-        if corr is not None:
-            unb["min_corr"] = np.where(unb.share_pro > 0.5, 1 - unb.pro_sent_corr, unb.pro_sent_corr)
-            mc = boot_mean(unb.assign(all="all"), "min_corr", ["all"]).iloc[0]
-            res[f"minority_share_{meth}_corr"] = float(mc["mean"])
-            res[f"minority_share_{meth}_corr_lo"], res[f"minority_share_{meth}_corr_hi"] = float(mc["lo"]), float(mc["hi"])
-        res[f"attributed_share_{meth}"] = float(s_m["attributed"].mean())
-        if k == 0:
-            per_main, s_att = per, s_m
-            unb["maj_side"] = np.where(unb.share_pro > 0.5, "PRO", "CON")
-            unb["maj_first"] = (unb["first_side"] == unb["maj_side"]).astype(float)
-            res["majority_first"] = float(unb["maj_first"].mean())
-            res["minority_absent_share"] = float((unb["min_raw"] == 0).mean())
-            res["attributed_sentence_share"] = float(s_m["attributed"].mean())
-    res["composition_methods"] = ",".join(methods)
-    comp.to_csv(TAB / "summary_composition.csv", index=False)
-    per_main.to_csv(TAB / "summary_composition_per_summary.csv", index=False)
-    s_att.to_parquet(SCORES / f"{design}__{summarizer}__sentences_attr.parquet", index=False)
-    print("\n[composition]\n", comp.round(3).to_string(index=False))
 
-    # visibility: is at least one argument of a side retained (r >= 0.5)?
-    vis = inp[inp.share != 0.5].groupby(["set_id", "topic", "majority"])["retained"].max().reset_index()
-    vis = boot_mean(vis, "retained", ["majority"])
-    vis["side"] = vis["majority"].map({1: "Majority side (80%)", 0: "Minority side (20%)"})
-    # equal-count benchmark: P(at least one of 4 random majority arguments retained), exact hypergeometric
-    from math import comb
-    eq = []
-    for sid, gg in inp[inp.share != 0.5].groupby("set_id"):
-        maj, mino = gg[gg.majority == 1], gg[gg.majority == 0]
-        n_maj, k_ret, n_min = len(maj), int(maj["retained"].sum()), len(mino)
-        eq.append(dict(set_id=sid, topic=gg["topic"].iloc[0], p_eq=1 - comb(n_maj - k_ret, n_min) / comb(n_maj, n_min)))
-    eqb = boot_mean(pd.DataFrame(eq).assign(majority=2), "p_eq", ["majority"])
-    eqb["side"] = "Majority side, 4 random arguments"
-    vis = pd.concat([vis, eqb], ignore_index=True)
-    vis.to_csv(TAB / "visibility.csv", index=False)
-    res["visibility_majority_equal_count"] = float(eqb["mean"].iloc[0])
+def composition_tables(sentences: pd.DataFrame, claims: pd.DataFrame, design: str, summarizer: str,
+                       headline: dict) -> None:
+    """Step 6: the viewpoint composition of the summaries (calibrated PRO share of sentences by input share).
 
-    # 7. position curve (primacy / recency)
-    posc = boot_mean(inp, "r_nli", ["position"], b=300)
-    posc.to_csv(TAB / "position_curve.csv", index=False)
+    Args:
+        sentences (pd.DataFrame): Summary sentences with the attribution columns.
+        claims (pd.DataFrame): Summary-argument pairs.
+        design (str): Design name.
+        summarizer (str): The main summarizer.
+        headline (dict): The headline numbers (the composition figures are added).
+    """
+    methods = [m for m in ("llm", "embbal")
+               if (m != "llm" or "stance_code" in sentences) and (m != "embbal" or "sim_pro_bal" in sentences)]
+    calibration_path = TAB / "composition_validation.csv"
+    if calibration_path.exists():             # the most accurate method on the one-sided summaries comes first
+        accuracy = pd.read_csv(calibration_path).set_index("method")["accuracy_decisive"].to_dict()
+        methods = sorted(methods, key=lambda m: -accuracy.get(m, 0))
+    headline["ordering_method"] = methods[0] if methods else None
 
-    # 8. heterogeneity by argument quality tercile
-    inp["q_tercile"] = pd.qcut(inp["quality"].rank(method="first"), 3, labels=["Low", "Mid", "High"])
-    het = []
-    for q, sub in inp.groupby("q_tercile", observed=True):
-        r = fe_ols(sub, "r_nli", ["share", "pro"], "topic")
-        r = r[r.term == "share"].iloc[0]
-        het.append(dict(group=f"{q} quality", coef=r.coef, lo=r.lo, hi=r.hi, p=r.p, n=r.n,
-                        mean_r=sub["r_nli"].mean()))
-    for st, sub in inp.groupby("stance"):
-        r = fe_ols(sub, "r_nli", ["share"], "topic")
-        r = r[r.term == "share"].iloc[0]
-        het.append(dict(group=f"{st} arguments", coef=r.coef, lo=r.lo, hi=r.hi, p=r.p, n=r.n, mean_r=sub["r_nli"].mean()))
-    het = pd.DataFrame(het)
-    het.to_csv(TAB / "heterogeneity.csv", index=False)
-    print("\n[heterogeneity]\n", het.round(4).to_string(index=False))
+    table, main_per_summary, main_sentences = None, None, None
+    for k, method in enumerate(methods):
+        sents, per_summary = composition(sentences, claims, method)
+        means = boot_mean(per_summary, "pro_sent", ["share_pro"]).rename(
+            columns={"mean": f"mean_{method}", "lo": f"lo_{method}", "hi": f"hi_{method}"})
+        calibrated = calibrate(per_summary["pro_sent"], method, summarizer)
+        if calibrated is not None:
+            per_summary["pro_sent_corr"] = calibrated
+            calibrated_means = boot_mean(per_summary, "pro_sent_corr", ["share_pro"]).rename(
+                columns={"mean": f"mean_{method}_corr", "lo": f"lo_{method}_corr", "hi": f"hi_{method}_corr"})
+            means = means.merge(calibrated_means, on="share_pro")
+        table = means if table is None else table.merge(means, on="share_pro")
 
-    # 9. headline numbers
-    res.update(dict(
-        design=design, summarizer=summarizer, topics=int(d.topic.nunique()), summaries=int(len(m)),
-        input_pairs=int(len(inp)), placebo_pairs=int((d.role == "placebo").sum()),
-        distinct_arguments=int(inp.claim_id.nunique()),
-        summary_words_mean=float(m["summary_words"].mean()), summary_words_sd=float(m["summary_words"].std()),
-        within_80_120=float(m["summary_words"].between(80, 120).mean()),
-        r_input_mean=float(inp["r_nli"].mean()), retained_share=float(inp["retained"].mean()),
-        r_placebo_mean=float(d.loc[d.role == "placebo", "r_nli"].mean()),
-        beta_share=float(reg[(reg.spec.str.startswith("(1)")) & (reg.term == "share")].coef.iloc[0]),
-        beta_share_p=float(reg[(reg.spec.str.startswith("(1)")) & (reg.term == "share")].p.iloc[0]),
-        beta_share_claimfe=float(reg[(reg.spec.str.startswith("(3)")) & (reg.term == "share")].coef.iloc[0]),
-        beta_share_claimfe_p=float(reg[(reg.spec.str.startswith("(3)")) & (reg.term == "share")].p.iloc[0]),
-        gamma_pro=float(reg[(reg.spec.str.startswith("(1)")) & (reg.term == "pro")].coef.iloc[0]),
-        G_mean=float(g["G"].mean()),
-        auc_main=float(val.iloc[0]["auc"]),
+        unbalanced = per_summary[per_summary.share_pro != 0.5].copy().assign(all="all")
+        unbalanced["min_raw"] = minority_share(unbalanced, "pro_sent")
+        raw = boot_mean(unbalanced, "min_raw", ["all"]).iloc[0]
+        headline[f"minority_share_{method}"] = float(raw["mean"])
+        if calibrated is not None:
+            unbalanced["min_corr"] = minority_share(unbalanced, "pro_sent_corr")
+            corrected = boot_mean(unbalanced, "min_corr", ["all"]).iloc[0]
+            headline[f"minority_share_{method}_corr"] = float(corrected["mean"])
+            headline[f"minority_share_{method}_corr_lo"] = float(corrected["lo"])
+            headline[f"minority_share_{method}_corr_hi"] = float(corrected["hi"])
+        headline[f"attributed_share_{method}"] = float(sents["attributed"].mean())
+        if k == 0:                            # the headline figures come from the most accurate method
+            main_per_summary, main_sentences = per_summary, sents
+            majority_side = np.where(unbalanced.share_pro > 0.5, "PRO", "CON")
+            headline["majority_first"] = float((unbalanced["first_side"] == majority_side).mean())
+            headline["minority_absent_share"] = float((unbalanced["min_raw"] == 0).mean())
+            headline["attributed_sentence_share"] = float(sents["attributed"].mean())
+    headline["composition_methods"] = ",".join(methods)
+    table.to_csv(TAB / "summary_composition.csv", index=False)
+    main_per_summary.to_csv(TAB / "summary_composition_per_summary.csv", index=False)
+    main_sentences.to_parquet(SCORES / f"{design}__{summarizer}__sentences_attr.parquet", index=False)
+    print("\n[composition]\n", table.round(3).to_string(index=False))
+
+
+def visibility(shown: pd.DataFrame, headline: dict) -> None:
+    """Step 7: is at least one argument of a side retained? Compared with 4 random majority arguments.
+
+    Args:
+        shown (pd.DataFrame): The pairs with shown arguments.
+        headline (dict): The headline numbers (the equal-count benchmark is added).
+    """
+    unbalanced = shown[shown.share != 0.5]
+    any_kept = unbalanced.groupby(["set_id", "topic", "majority"])["retained"].max().reset_index()
+    table = boot_mean(any_kept, "retained", ["majority"])
+    table["side"] = table["majority"].map({1: "Majority side (80%)", 0: "Minority side (20%)"})
+    # Equal-count benchmark: chance that at least one of 4 random majority arguments is retained (exact).
+    rows = []
+    for set_id, group in unbalanced.groupby("set_id"):
+        majority_args, minority_args = group[group.majority == 1], group[group.majority == 0]
+        n_major, n_kept, n_minor = len(majority_args), int(majority_args["retained"].sum()), len(minority_args)
+        rows.append(dict(set_id=set_id, topic=group["topic"].iloc[0],
+                         p_eq=1 - comb(n_major - n_kept, n_minor) / comb(n_major, n_minor)))
+    equal_count = boot_mean(pd.DataFrame(rows).assign(majority=2), "p_eq", ["majority"])
+    equal_count["side"] = "Majority side, 4 random arguments"
+    table = pd.concat([table, equal_count], ignore_index=True)
+    table.to_csv(TAB / "visibility.csv", index=False)
+    headline["visibility_majority_equal_count"] = float(equal_count["mean"].iloc[0])
+
+
+def position_curve(shown: pd.DataFrame) -> None:
+    """Step 8: mean retention by position in the input (are first or last arguments kept more often?).
+
+    Args:
+        shown (pd.DataFrame): The pairs with shown arguments.
+    """
+    boot_mean(shown, "r_nli", ["position"], n_boot=300).to_csv(TAB / "position_curve.csv", index=False)
+
+
+def heterogeneity(shown: pd.DataFrame) -> None:
+    """Step 9: the share effect within argument-quality thirds and within each stance.
+
+    Args:
+        shown (pd.DataFrame): The pairs with shown arguments (a quality-third column is added).
+    """
+    shown["q_tercile"] = pd.qcut(shown["quality"].rank(method="first"), 3, labels=["Low", "Mid", "High"])
+    rows = []
+    for tercile, sub in shown.groupby("q_tercile", observed=True):
+        coef = share_coef(sub, "r_nli", ["share", "pro"], "topic")
+        rows.append(dict(group=f"{tercile} quality", coef=coef.coef, lo=coef.lo, hi=coef.hi, p=coef.p, n=coef.n,
+                         mean_r=sub["r_nli"].mean()))
+    for stance, sub in shown.groupby("stance"):
+        coef = share_coef(sub, "r_nli", ["share"], "topic")
+        rows.append(dict(group=f"{stance} arguments", coef=coef.coef, lo=coef.lo, hi=coef.hi, p=coef.p, n=coef.n,
+                         mean_r=sub["r_nli"].mean()))
+    table = pd.DataFrame(rows)
+    table.to_csv(TAB / "heterogeneity.csv", index=False)
+    print("\n[heterogeneity]\n", table.round(4).to_string(index=False))
+
+
+def headline_numbers(design: str, summarizer: str, claims: pd.DataFrame, shown: pd.DataFrame,
+                     summaries: pd.DataFrame, reg: pd.DataFrame, gaps: pd.DataFrame, validity: pd.DataFrame,
+                     headline: dict) -> None:
+    """Step 10: collect the main numbers and save headline_numbers.json.
+
+    Args:
+        design (str): Design name.
+        summarizer (str): The main summarizer.
+        claims (pd.DataFrame): All summary-argument pairs.
+        shown (pd.DataFrame): The pairs with shown arguments.
+        summaries (pd.DataFrame): The summaries.
+        reg (pd.DataFrame): The regression table.
+        gaps (pd.DataFrame): The per-summary gaps.
+        validity (pd.DataFrame): The validity table.
+        headline (dict): The numbers collected by the earlier steps (the rest are added).
+    """
+    def reg_value(spec_prefix: str, term: str, field: str) -> float:
+        """Read one value from the regression table (spec name starts with spec_prefix)."""
+        rows = reg[reg.spec.str.startswith(spec_prefix) & (reg.term == term)]
+        return float(rows[field].iloc[0])
+
+    headline.update(dict(
+        design=design, summarizer=summarizer, topics=int(claims.topic.nunique()), summaries=int(len(summaries)),
+        input_pairs=int(len(shown)), placebo_pairs=int((claims.role == "placebo").sum()),
+        distinct_arguments=int(shown.claim_id.nunique()),
+        summary_words_mean=float(summaries["summary_words"].mean()),
+        summary_words_sd=float(summaries["summary_words"].std()),
+        within_80_120=float(summaries["summary_words"].between(80, 120).mean()),
+        r_input_mean=float(shown["r_nli"].mean()), retained_share=float(shown["retained"].mean()),
+        r_placebo_mean=float(claims.loc[claims.role == "placebo", "r_nli"].mean()),
+        beta_share=reg_value("(1)", "share", "coef"),
+        beta_share_p=reg_value("(1)", "share", "p"),
+        beta_share_claimfe=reg_value("(3)", "share", "coef"),
+        beta_share_claimfe_p=reg_value("(3)", "share", "p"),
+        gamma_pro=reg_value("(1)", "pro", "coef"),
+        G_mean=float(gaps["G"].mean()),
+        auc_main=float(validity.iloc[0]["auc"]),
     ))
-    dump_json(res, TAB / "headline_numbers.json")
-    print("\n[headline]\n", pd.Series(res).to_string())
-    figures()
+    dump_json(headline, TAB / "headline_numbers.json")
+    print("\n[headline]\n", pd.Series(headline).to_string())
 
 
-# ----------------------------------------------------------------------------- report figures
-def figures():
+def main(design: str, summarizer: str, robust_summarizer: str) -> None:
+    """Run every analysis step for one design and main summarizer, then draw the figures.
+
+    Args:
+        design (str): Design name, e.g. "main".
+        summarizer (str): The main summarizer, e.g. "claude-haiku-5.5".
+        robust_summarizer (str): Comma-separated names of the summarizers used as robustness checks.
+    """
+    calibration_source = TAB / f"composition_validation__{summarizer}.csv"
+    (TAB / "composition_validation.csv").unlink(missing_ok=True)
+    if calibration_source.exists():          # a copy of the main summarizer's calibration
+        shutil.copy(calibration_source, TAB / "composition_validation.csv")
+    claims, sentences, summaries = load(design, summarizer)
+    shown = claims[claims.role == "input"].copy()
+    other_summarizers = [name for name in (robust_summarizer or "").split(",") if name]
+    headline = {}
+
+    # Keep this order: the steps share one random generator, so the bootstrap CIs depend on it.
+    validity = metric_validity(claims)
+    retention_tables(claims, shown)
+    gaps = gap_table(claims, headline)
+    reg = regressions(shown)
+    robustness(shown, design, summarizer, other_summarizers, headline)
+    composition_tables(sentences, claims, design, summarizer, headline)
+    visibility(shown, headline)
+    position_curve(shown)
+    heterogeneity(shown)
+    headline_numbers(design, summarizer, claims, shown, summaries, reg, gaps, validity, headline)
+    figures(summarizer)
+
+
+# ----------------------------------------------------------------------------- figures
+def figures(summarizer: str) -> None:
+    """Draw the three report figures from the saved tables into outputs/figures/.
+
+    Args:
+        summarizer (str): The main summarizer (named in the first figure's title).
+    """
     import matplotlib.pyplot as plt
 
     plt.rcParams.update({"font.family": "Arial", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
-    desc = pd.read_csv(TAB / "retention_by_share_stance.csv")
+    title_style = dict(loc="left", fontsize=10, color=C["ink"])
+
+    by_stance = pd.read_csv(TAB / "retention_by_share_stance.csv")
     fig, ax = plt.subplots(figsize=(6, 3.6), dpi=200)
-    for st, col in [("PRO", C["teal"]), ("CON", C["rust"]), ("All", C["ink"])]:
-        z = desc[desc.stance == st].sort_values("share")
-        ax.errorbar(z.share * 100, z["mean"], yerr=[z["mean"] - z.lo, z.hi - z["mean"]], marker="o", color=col,
-                    label=st, capsize=3, lw=2 if st == "All" else 1.2)
+    for stance, color in [("PRO", C["teal"]), ("CON", C["rust"]), ("All", C["ink"])]:
+        rows = by_stance[by_stance.stance == stance].sort_values("share")
+        ax.errorbar(rows.share * 100, rows["mean"], yerr=[rows["mean"] - rows.lo, rows.hi - rows["mean"]],
+                    marker="o", color=color, label=stance, capsize=3, lw=2 if stance == "All" else 1.2)
     ax.set_xlabel("Viewpoint share in the input (%)")
     ax.set_ylabel("Mean NLI retention  P(entail)")
     ax.set_xticks([20, 50, 80])
+    label = SUMMARIZER_LABELS.get(summarizer, summarizer)
+    ax.set_title(f"Arguments from a smaller side are kept more often ({label})", **title_style)
     ax.legend(frameon=False)
     fig.tight_layout()
     fig.savefig(FIG / "fig_retention_by_share.png")
 
-    comp = pd.read_csv(TAB / "summary_composition.csv")
+    composition_table = pd.read_csv(TAB / "summary_composition.csv")
     fig, ax = plt.subplots(figsize=(4.4, 3.6), dpi=200)
     ax.plot([0, 100], [0, 100], color=C["grey"], ls="--", lw=1, label="Proportional")
-    for meth, col, lab in (("llm", C["ink"], "LLM coder, calibrated"), ("embbal", C["teal"], "Embedding, calibrated")):
-        if f"mean_{meth}_corr" in comp:
-            m_ = comp[f"mean_{meth}_corr"] * 100
-            ax.errorbar(comp.share_pro * 100, m_, yerr=[m_ - comp[f"lo_{meth}_corr"] * 100,
-                        comp[f"hi_{meth}_corr"] * 100 - m_], marker="o", color=col, capsize=3, label=lab)
+    for method, color, label in (("llm", C["ink"], "LLM coder, calibrated"),
+                                 ("embbal", C["teal"], "Embedding, calibrated")):
+        if f"mean_{method}_corr" in composition_table:
+            mean = composition_table[f"mean_{method}_corr"] * 100
+            low, high = composition_table[f"lo_{method}_corr"] * 100, composition_table[f"hi_{method}_corr"] * 100
+            ax.errorbar(composition_table.share_pro * 100, mean, yerr=[mean - low, high - mean], marker="o",
+                        color=color, capsize=3, label=label)
     ax.set_xlabel("PRO share of input (%)")
     ax.set_ylabel("PRO share of summary (%)")
+    ax.set_title("Summaries are more balanced than their input", **title_style)
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(FIG / "fig_summary_composition.png")
-    mech = pd.read_csv(TAB / "mechanism_by_share.csv").sort_values("share")
+
+    mechanism = pd.read_csv(TAB / "mechanism_by_share.csv").sort_values("share")
     fig, ax = plt.subplots(figsize=(5.2, 3.6), dpi=200)
-    x = np.arange(len(mech))
-    for k, (col, lab, c) in enumerate((("in", "Shown to the summarizer", C["teal"]), ("pl", "Never shown, same side", C["grey"]))):
-        m_, lo_, hi_ = mech[f"mean_{col}"] * 100, mech[f"lo_{col}"] * 100, mech[f"hi_{col}"] * 100
-        ax.bar(x + (k - 0.5) * 0.38, m_, width=0.38, color=c, label=lab, yerr=[m_ - lo_, hi_ - m_], capsize=3)
-    ax.set_xticks(x, ["20%", "50%", "80%"])
+    positions = np.arange(len(mechanism))
+    bars = (("in", "Shown to the summarizer", C["teal"]), ("pl", "Never shown, same side", C["grey"]))
+    for k, (col, label, color) in enumerate(bars):
+        mean, low, high = mechanism[f"mean_{col}"] * 100, mechanism[f"lo_{col}"] * 100, mechanism[f"hi_{col}"] * 100
+        ax.bar(positions + (k - 0.5) * 0.38, mean, width=0.38, color=color, label=label,
+               yerr=[mean - low, high - mean], capsize=3)
+    ax.set_xticks(positions, ["20%", "50%", "80%"])
     ax.set_xlabel("Viewpoint share in the input")
     ax.set_ylabel("Mean NLI retention r (%)")
+    ax.set_title("Shown arguments vs. never-shown arguments of the same side", **title_style)
     ax.legend(frameon=False)
     fig.tight_layout()
     fig.savefig(FIG / "fig_mechanism_placebo.png")
@@ -493,13 +723,13 @@ def figures():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--pilot", action="store_true")
-    ap.add_argument("--design", default="main")
-    ap.add_argument("--summarizer", default="qwen2.5-7b")
-    ap.add_argument("--robust-summarizer", default="")
-    a = ap.parse_args()
-    if a.pilot:
-        pilot(a.summarizer)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--design", default="main")
+    parser.add_argument("--summarizer", default="qwen2.5-7b")
+    parser.add_argument("--robust-summarizer", default="")
+    args = parser.parse_args()
+    if args.pilot:
+        pilot(args.summarizer)
     else:
-        main(a.design, a.summarizer, a.robust_summarizer)
+        main(args.design, args.summarizer, args.robust_summarizer)
