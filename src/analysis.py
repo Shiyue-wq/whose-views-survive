@@ -792,7 +792,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
             ax.errorbar(composition_table.share_pro * 100, mean, yerr=[mean - low, high - mean], marker="o",
                         color=color, capsize=3, label=label)
     ax.set_xlabel("PRO share of input (%)")
-    ax.set_ylabel("PRO share of summary (%)")
+    ax.set_ylabel("Calibrated PRO share of assigned sentences (%)")
     ax.set_title("Summaries are more balanced than their input", **title_style)
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
