@@ -121,8 +121,8 @@ pairs and 3,834 never-shown pairs.
   does respond to what the model actually saw (Figure 3, left).
 * Sentence share (`composition_calibration.py`): each summary sentence is compared with embeddings of PRO and CON
   arguments from the same topic. To check and calibrate it, Haiku and Qwen each wrote 72 summaries of one-sided
-  inputs, where the side of every sentence is known from the input. Of Haiku's 425 sentences, the embedding method
-  assigned 341 to one side and 311 of them matched the input side (91%). An LLM stance coder (`stance_coding.py`)
+  inputs, and we used the input's side as the reference label for each sentence. Of Haiku's 425 sentences, the
+  embedding method assigned 341 to one side and 311 of them matched the input side (91%). An LLM stance coder (`stance_coding.py`)
   assigned 394 and matched on 305 (77%), so we use the embedding method.
 
 <p align="center">
@@ -161,7 +161,8 @@ topic fixed effects and within the same argument.
   </tr>
 </table>
 
-All intervals in the figures are 95% intervals from a bootstrap over topics.
+Error bars in Figures 1, 4, 5 and 6 are 95% intervals from a bootstrap over topics. Figure 7 resamples the
+audited pairs instead (within sampling strata for the weighted human estimates).
 
 ### Topic by topic
 
@@ -291,7 +292,7 @@ Results with these final labels (`human_audit_adjudicated.csv`, `human_audit_adj
 
 <p align="center">
   <img src="outputs/figures/fig_human_audit.png" alt="Human labels vs. NLI score, and minority vs. majority retention" width="680"><br>
-  <em>Figure 7. Human check, final labels. Left: human coverage against the NLI score bin of each pair. Right: minority vs. majority retention, by NLI over all pairs and by the humans (weighted).</em>
+  <em>Figure 7. Human check, final labels. Left: human coverage against the NLI score bin of each pair. Right: minority vs. majority retention, by NLI over all 8,520 shown pairs in the unbalanced conditions and by the humans on the 48 audited shown pairs (weighted by stratum).</em>
 </p>
 
 ### An example: talking about the same side is not keeping the argument
@@ -305,7 +306,7 @@ offenses or youthful mistakes, and that they ignore mitigating circumstances."*
 | "Three-strikes does not take in to account mitigating circumstances" | yes | 1.00 | not in the audit |
 | "There is no discerning between a serious crime and a minor one" (P057) | no | 0.00 | partly covered (A1 and A2 both gave 1) |
 
-The first argument is in the summary almost word for word, and NLI gives it 1.00. The second was never shown to
+The summary explicitly mentions mitigating circumstances, and NLI gives the first argument 1.00. The second was never shown to
 the model. The summary speaks for its side and comes close to its point ("minor third offenses"), so both
 annotators called it partly covered, while NLI gives it 0.00. This is the difference between talking about the
 same side and keeping one particular argument.

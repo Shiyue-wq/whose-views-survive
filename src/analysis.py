@@ -808,7 +808,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
                yerr=[mean - low, high - mean], capsize=3, edgecolor="white", linewidth=1)
     ax.set_xticks(positions, ["20%", "50%", "80%"])
     ax.set_xlabel("Viewpoint share in the input")
-    ax.set_ylabel("Mean NLI retention r (%)")
+    ax.set_ylabel("Mean NLI score r (×100)")
     ax.set_title("Shown arguments vs. never-shown arguments of the same side", **title_style)
     ax.legend(frameon=False)
     fig.tight_layout()
@@ -882,7 +882,7 @@ def descriptive_figure(summarizer: str, title_style: dict) -> None:
     hist = pd.read_csv(TAB / "r_hist_input_vs_placebo.csv")
     lengths = pd.read_csv(TAB / "summary_lengths.csv")
     order = [summarizer] + [name for name in lengths.summarizer.unique() if name != summarizer]
-    colors = dict(zip(order, [C["blue"], C["orange"], C["slate"]]))
+    colors = dict(zip(order, [C["blue"], C["orange"], C["slate_dark"]]))   # darker grey: it sits on the band
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200)
     positions = np.arange(len(hist))

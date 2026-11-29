@@ -52,6 +52,7 @@ C = {
     "blue": "#2F80ED",        # first series: main summarizer, PRO, shown arguments
     "orange": "#F2994A",      # second series: Qwen, CON
     "slate": "#8C97A1",       # third series: Llama
+    "slate_dark": "#52606D",  # Llama where light grey would be lost (on the shaded band)
     "blue_light": "#A1C6F7",  # never-shown arguments of the same side (a lighter blue)
     "orange_light": "#F9CCA4",  # corpora we did not choose (CreateDebate)
     "grey_light": "#CDD2D6",    # corpora we did not choose (Kialo)
