@@ -805,7 +805,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
     for k, (col, label, color) in enumerate(bars):
         mean, low, high = mechanism[f"mean_{col}"] * 100, mechanism[f"lo_{col}"] * 100, mechanism[f"hi_{col}"] * 100
         ax.bar(positions + (k - 0.5) * 0.38, mean, width=0.38, color=color, label=label,
-               yerr=[mean - low, high - mean], capsize=3)
+               yerr=[mean - low, high - mean], capsize=3, edgecolor="white", linewidth=1)
     ax.set_xticks(positions, ["20%", "50%", "80%"])
     ax.set_xlabel("Viewpoint share in the input")
     ax.set_ylabel("Mean NLI retention r (%)")
@@ -833,7 +833,7 @@ def summarizer_figure(summarizer: str, slopes: pd.DataFrame, title_style: dict) 
     lines = pd.concat([main_rows.assign(summarizer=summarizer).drop(columns="stance"),
                        pd.read_csv(TAB / "retention_by_share_robust_summarizer.csv")], ignore_index=True)
     order = [summarizer] + [name for name in lines.summarizer.unique() if name != summarizer]
-    colors = dict(zip(order, [C["blue"], C["orange"], C["purple"]]))
+    colors = dict(zip(order, [C["blue"], C["orange"], C["slate"]]))
     markers = dict(zip(order, ["o", "s", "^"]))
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200, gridspec_kw=dict(width_ratios=[1.15, 1]))
@@ -882,12 +882,14 @@ def descriptive_figure(summarizer: str, title_style: dict) -> None:
     hist = pd.read_csv(TAB / "r_hist_input_vs_placebo.csv")
     lengths = pd.read_csv(TAB / "summary_lengths.csv")
     order = [summarizer] + [name for name in lengths.summarizer.unique() if name != summarizer]
-    colors = dict(zip(order, [C["blue"], C["orange"], C["purple"]]))
+    colors = dict(zip(order, [C["blue"], C["orange"], C["slate"]]))
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200)
     positions = np.arange(len(hist))
-    left.bar(positions - 0.2, hist["input"] * 100, width=0.4, color=C["blue"], label="Shown to the summarizer")
-    left.bar(positions + 0.2, hist["placebo"] * 100, width=0.4, color=C["blue_light"], label="Never shown (placebo)")
+    left.bar(positions - 0.2, hist["input"] * 100, width=0.4, color=C["blue"], label="Shown to the summarizer",
+             edgecolor="white", linewidth=0.8)
+    left.bar(positions + 0.2, hist["placebo"] * 100, width=0.4, color=C["blue_light"], label="Never shown (placebo)",
+             edgecolor="white", linewidth=0.8)
     left.set_xticks(positions, [label.split("-")[0] for label in hist["bin"]])
     left.set_xlabel("NLI retention score r (lower edge of each 0.1-wide bin)")
     left.set_ylabel("% of argument-summary pairs")
