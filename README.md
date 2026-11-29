@@ -280,6 +280,22 @@ Results with these final labels (`human_audit_adjudicated.csv`, `human_audit_adj
 
 ![Human labels vs. NLI score, and minority vs. majority retention](outputs/figures/fig_human_audit.png)
 
+### An example: talking about the same side is not keeping the argument
+
+Pair P057, topic *We should abolish the three-strikes laws*, balanced input. The PRO side wants the laws abolished.
+Haiku's summary says of this side: *"Critics argue that the laws are unfairly harsh, especially for minor third
+offenses or youthful mistakes, and that they ignore mitigating circumstances."*
+
+| Argument (PRO) | Shown to the model? | NLI r | Human labels |
+|---|---|---|---|
+| "Three-strikes does not take in to account mitigating circumstances" | yes | 1.00 | not in the audit |
+| "There is no discerning between a serious crime and a minor one" (P057) | no | 0.00 | partly covered (A1 and A2 both gave 1) |
+
+The first argument is in the summary almost word for word, and NLI gives it 1.00. The second was never shown to
+the model. The summary speaks for its side and comes close to its point ("minor third offenses"), so both
+annotators called it partly covered, while NLI gives it 0.00. This is the difference between talking about the
+same side and keeping one particular argument.
+
 ### What this does and does not show
 
 * The final human labels point the same way as NLI, with a larger minority advantage. Within the same NLI-score
@@ -289,8 +305,8 @@ Results with these final labels (`human_audit_adjudicated.csv`, `human_audit_adj
 * The check is small. Only the 48 shown pairs enter the minority–majority comparison, and the confidence interval
   only covers which pairs were sampled, not which people labelled them.
 * The final labels are one shared judgment reached after a low initial agreement.
-* Humans also judged most never-shown arguments as partly covered, so "partly" partly reflects how similar
-  same-side arguments are.
+* Humans also judged most never-shown arguments as partly covered (as in the example above), so "partly" partly
+  reflects how similar same-side arguments are.
 
 ## 7. Code
 
