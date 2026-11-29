@@ -7,11 +7,8 @@ from __future__ import annotations
 
 import json
 import os
-import random
 import re
 from pathlib import Path
-
-import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -63,17 +60,20 @@ C = {
 }
 
 
-def set_seed(seed: int = SEED) -> None:
-    random.seed(seed)
-    np.random.seed(seed)
-
-
 _WS = re.compile(r"\s+")
 
 
 def normalize_text(s: str) -> str:
-    """Light cleaning that keeps the author's wording: fix whitespace, strip stray
-    leading punctuation, normalise quotes."""
+    """Clean a text lightly while keeping the author's wording.
+
+    Fixes quotes and whitespace, removes stray punctuation at the start and capitalises the first letter.
+
+    Args:
+        s (str): The text.
+
+    Returns:
+        str: The cleaned text.
+    """
     s = str(s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = _WS.sub(" ", s).strip()
     s = re.sub(r"^[\.\,\;\:\-\s]+", "", s)  # e.g. ".a multi-party system ..."
@@ -83,6 +83,14 @@ def normalize_text(s: str) -> str:
 
 
 def word_count(s: str) -> int:
+    """Count the words in a text (runs of letters, digits and apostrophes).
+
+    Args:
+        s (str): The text.
+
+    Returns:
+        int: The number of words.
+    """
     return len(re.findall(r"[A-Za-z0-9']+", str(s)))
 
 
@@ -90,6 +98,14 @@ _SENT = re.compile(r"(?<=[\.\!\?])\s+(?=[A-Z\"'(])")
 
 
 def split_sentences(text: str) -> list[str]:
+    """Split a text into sentences, at ".", "!" or "?" followed by a capital letter or a quote.
+
+    Args:
+        text (str): The text.
+
+    Returns:
+        list of str: The sentences (the whole text if it cannot be split).
+    """
     parts = [p.strip() for p in _SENT.split(str(text).strip()) if p.strip()]
     return parts if parts else [str(text).strip()]
 
@@ -108,12 +124,23 @@ def build_prompt(texts: list) -> str:
 
 
 def dump_json(obj, path: Path) -> None:
+    """Save an object as an indented JSON file, creating the folder if needed.
+
+    Args:
+        obj: Anything the json module can save, e.g. a dict of numbers.
+        path (Path): Where to save it.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w") as f:
         json.dump(obj, f, indent=2, ensure_ascii=False)
 
 
 def device() -> str:
+    """Pick the fastest device available for the torch models.
+
+    Returns:
+        str: "mps" (Apple silicon), "cuda" (NVIDIA GPU) or "cpu".
+    """
     import torch
 
     if torch.backends.mps.is_available():
