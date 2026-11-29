@@ -14,7 +14,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from .common import EMBEDDER, NLI_PRIMARY, NLI_ROBUST, PROCESSED, SCORES, SUMM, device, split_sentences
+from .config import EMBEDDER, NLI_PRIMARY, NLI_ROBUST, PROCESSED, SCORES, SUMM, device, split_sentences
 
 SET_COLUMNS = ["design", "topic", "rep", "condition", "n_set", "share_pro"]   # copied into the summary table
 

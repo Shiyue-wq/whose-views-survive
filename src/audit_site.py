@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .common import AUDIT
+from .config import AUDIT
 
 OUT = AUDIT / "site" / "retention_audit.html"
 TEMPLATE_FILE = Path(__file__).with_name("audit_site_template.html")   # the page; the pairs are filled in below

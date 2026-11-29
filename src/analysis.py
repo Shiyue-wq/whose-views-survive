@@ -15,7 +15,7 @@ import pandas as pd
 import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score
 
-from .common import ATTRIBUTION_MARGIN, FIG, SCORES, SEED, TAB, C, dump_json
+from .config import ATTRIBUTION_MARGIN, FIG, SCORES, SEED, TAB, C, dump_json
 
 RNG = np.random.default_rng(SEED)   # one generator for every bootstrap, so the order of the steps matters
 N_BOOT = 1000                       # bootstrap draws for confidence intervals

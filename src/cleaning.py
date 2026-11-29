@@ -14,7 +14,7 @@ and outputs/tables/filter_funnel.csv and clean_topic_counts.csv.
 import numpy as np
 import pandas as pd
 
-from .common import EMBEDDER, PROCESSED, RAW, TAB, device, normalize_text, word_count
+from .config import EMBEDDER, PROCESSED, RAW, TAB, device, normalize_text, word_count
 
 STANCE_CONF = 0.8               # minimum annotator confidence in the stance label
 MIN_QUALITY = 0.5               # minimum crowd quality score (WA)

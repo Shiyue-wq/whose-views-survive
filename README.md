@@ -322,7 +322,7 @@ same side and keeping one particular argument.
 
 ```
 main.py                  runs the stages in order
-src/common.py            paths, the fixed prompt, model names, figure colours, small helpers
+src/config.py            paths, the fixed prompt, model names, figure colours, small helpers
 data/processed/          cleaned arguments, designs, prompts
 outputs/summaries/       every generated summary (JSONL)
 outputs/scores/          argument-level and sentence-level scores (parquet)

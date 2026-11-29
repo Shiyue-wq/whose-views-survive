@@ -1,6 +1,6 @@
 """Step 1: download the three candidate datasets and the models from Hugging Face."""
 
-from .common import EMBEDDER, NLI_PRIMARY, NLI_ROBUST, RAW, SUMMARIZERS
+from .config import EMBEDDER, NLI_PRIMARY, NLI_ROBUST, RAW, SUMMARIZERS
 
 CORPORA = {
     # IBM Debater - Argument Quality Ranking 30k (Gretz et al., AAAI 2020)

@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import anthropic
 
-from .common import word_count
+from .config import word_count
 
 MAX_TOKENS = 1024
 

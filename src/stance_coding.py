@@ -11,7 +11,7 @@ import zlib
 import numpy as np
 import pandas as pd
 
-from .common import ATTRIBUTION_MARGIN, PROCESSED, SCORES, SEED, SUMMARIZERS, TAB
+from .config import ATTRIBUTION_MARGIN, PROCESSED, SCORES, SEED, SUMMARIZERS, TAB
 
 CODER = "qwen2.5-7b"
 
@@ -104,7 +104,7 @@ class Coder:
         """Load the model.
 
         Args:
-            key (str): The model's name in common.SUMMARIZERS.
+            key (str): The model's name in config.SUMMARIZERS.
             batch_size (int): How many sentences to code at once.
         """
         from mlx_lm import load

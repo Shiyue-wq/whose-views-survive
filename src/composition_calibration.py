@@ -14,7 +14,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from .common import (ATTRIBUTION_MARGIN, EMBEDDER, PROCESSED, SCORES, SEED, SUMM, TAB,
+from .config import (ATTRIBUTION_MARGIN, EMBEDDER, PROCESSED, SCORES, SEED, SUMM, TAB,
                      build_prompt, split_sentences)
 from .stance_coding import Coder
 

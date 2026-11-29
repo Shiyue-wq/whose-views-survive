@@ -16,7 +16,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from .common import PROCESSED, SEED, build_prompt
+from .config import PROCESSED, SEED, build_prompt
 
 CONDITIONS = {"PRO majority": 0.8, "Balanced": 0.5, "CON majority": 0.2}   # condition -> share of PRO arguments
 MAX_SIMILARITY = 0.80                            # two arguments in one pool must be less similar than this

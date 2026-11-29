@@ -1,6 +1,6 @@
 """Step 5: ask each summarizer to summarize every input set.
 
-The prompt is fixed (common.PROMPT, word for word from the proposal). Two backends:
+The prompt is fixed (config.PROMPT, word for word from the proposal). Two backends:
   anthropic : Claude Haiku 5.5 through the Anthropic API (needs ANTHROPIC_API_KEY); see summarize_claude.py
   mlx       : local open-weight models (Qwen, Llama) on Apple silicon, with greedy decoding
 Each summary is appended to outputs/summaries/<design>__<summarizer>.jsonl as soon as it is written, and input
@@ -9,7 +9,7 @@ sets already in that file are skipped, so an interrupted run continues where it 
 import json
 import time
 
-from .common import PROCESSED, SUMM, SUMMARIZERS, word_count
+from .config import PROCESSED, SUMM, SUMMARIZERS, word_count
 
 MAX_TOKENS = 320    # length limit for the local models (the prompt asks for about 100 words)
 
@@ -78,7 +78,7 @@ def main(design: str, summarizer: str, batch_size: int, limit: int, workers: int
 
     Args:
         design (str): Design name, e.g. "main".
-        summarizer (str): Summarizer name, one of the keys of common.SUMMARIZERS.
+        summarizer (str): Summarizer name, one of the keys of config.SUMMARIZERS.
         batch_size (int): Prompts per batch for the local models.
         limit (int): Summarize at most this many input sets (0 = all), for quick tests.
         workers (int): Parallel API requests for the Claude backend.

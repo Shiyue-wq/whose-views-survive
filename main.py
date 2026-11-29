@@ -11,7 +11,7 @@ import argparse
 
 from src import (analysis, audit, audit_site, cleaning, composition_calibration, dataset_screening, design,
                  download, scoring, stance_coding, summarize)
-from src.common import AUDIT, PROCESSED
+from src.config import AUDIT, PROCESSED
 
 MAIN_SUMMARIZER = "claude-haiku-5.5"
 CHECK_SUMMARIZERS = ["qwen2.5-7b", "llama3.2-3b"]

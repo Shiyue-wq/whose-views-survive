@@ -10,7 +10,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from .common import FIG, RAW, TAB, C, word_count
+from .config import FIG, RAW, TAB, C, word_count
 
 # Settings from the proposal, used when the corpora were screened (before the pilot moved to 20 arguments).
 SET_SIZE = 10          # arguments per input set

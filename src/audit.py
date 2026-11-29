@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .common import AUDIT, FIG, SCORES, SEED, SUMM, TAB, C
+from .config import AUDIT, FIG, SCORES, SEED, SUMM, TAB, C
 
 SHEET = AUDIT / "audit_sheet.csv"                          # what the annotators saw (no scores)
 KEY = AUDIT / "audit_key.csv"                              # the same pairs with their design role and scores
