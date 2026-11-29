@@ -15,7 +15,7 @@ argument, whether the summary still conveys it.
 * Two open models, Qwen2.5-7B and Llama-3.2-3B, get the same inputs and the same prompt, and they keep the larger
   side's arguments more often. So the direction depends on the model.
 * Haiku's summaries are more balanced than their inputs. A side with 20% of the arguments gets about 39% of the
-  summary sentences that clearly belong to one side.
+  summary sentences that we can assign to one side (after calibration).
 * A small human check (60 pairs, two annotators) points the same way as the automatic score. However, the two
   annotators agreed only weakly before they went through their disagreements together.
 
@@ -32,7 +32,7 @@ We use four measures. They answer different questions, so their numbers cannot b
 |---|---|---|
 | Retention score r (main measure) | For each argument, the probability that the summary entails it, from an NLI model (premise = summary, hypothesis = argument). Between 0 and 1. | Mean 0.55 for arguments of a 20% side, 0.46 for an 80% side. In the regression, going from 20% to 80% lowers r by 0.075 (slope −0.124 × 0.6). |
 | Retained, yes or no | r ≥ 0.5 | Going from 20% to 80% lowers the share of retained arguments by 7.4 percentage points (regression 5). |
-| Sentence share | Each summary sentence is assigned to PRO, CON or neither. We count what share of the assigned sentences (76% of all sentences) goes to each side. | A 20% side gets 39% [37%, 41%] of the assigned sentences. |
+| Sentence share | Each summary sentence is assigned to PRO, CON or neither. We count what share of the assigned sentences (76% of all sentences) goes to each side. | After calibration, a 20% side gets 39% [37%, 41%] of the assigned sentences (41% before calibration). |
 | Human coverage | An annotator's answer to "Does the summary convey this argument's main point?" (0 no, 1 partly, 2 yes), divided by 2. | 0.93 for minority-side arguments and 0.65 for majority-side ones (weighted by stratum). This is an average score, not "93% of the content". |
 
 ## 1. Question and hypothesis
@@ -53,8 +53,8 @@ We compared three corpora (`dataset_screening.py`, `dataset_assessment.csv`):
 |---|---|---|---|
 | Size | 30,497 arguments, 71 topics | 84,872 arguments, 578 debates | 1,032 topics, no argument-level texts |
 | Stance labels | PRO/CON for every argument, from 10 annotators (93% with confidence ≥ 0.8) | side chosen by the author; must be mapped to a PRO/CON statement | only thesis-level perspectives; argument trees are not released |
-| Usable topics | 71 of 71 | 249 of 578 (43%) | none |
-| Median length | 17 words | 48 words; 73% are replies to other posts | 10 words |
+| Usable topics (at least 8 arguments per side) | 71 of 71 | 249 of 578 (43%) | none |
+| Median length | 17 words | 48 words (top-level posts); 73% of all posts are replies | 10 words |
 
 Only IBM ArgQ-30K gives a stance for every argument relative to its topic, so we use it. Its arguments are short,
 which is why each input set later has 20 of them.
@@ -117,9 +117,10 @@ pairs and 3,834 never-shown pairs.
   similarity (all-mpnet-base-v2). Shown arguments average 0.47 and never-shown ones 0.25 (AUC 0.67), so the score
   does respond to what the model actually saw.
 * Sentence share (`composition_calibration.py`): each summary sentence is compared with embeddings of PRO and CON
-  arguments from the same topic. To check it, we had each model write 72 summaries of one-sided inputs, where the
-  right answer is known. On Haiku's 425 sentences from these, the method was right 91% of the time. An LLM stance
-  coder (`stance_coding.py`) reached only 77%, so we use the embedding method.
+  arguments from the same topic. To check and calibrate it, Haiku and Qwen each wrote 72 summaries of one-sided
+  inputs, where the side of every sentence is known from the input. Of Haiku's 425 sentences, the embedding method
+  assigned 341 to one side and 311 of them matched the input side (91%). An LLM stance coder (`stance_coding.py`)
+  assigned 394 and matched on 305 (77%), so we use the embedding method.
 
 ## 5. Results
 
@@ -138,8 +139,8 @@ As in the proposal: r = α + β·share + γ·PRO + topic fixed effects, with sta
 For Haiku, the share coefficient is negative in all six specifications: −0.124, −0.121 with controls for
 position, quality and length, −0.093 within the same argument, −0.278 on the placebo-adjusted score, −0.123 for
 retained yes/no, and −0.081 with a share × stance interaction. It is also negative with RoBERTa-NLI (−0.301) and
-with embedding similarity (−0.041). For the two open models the coefficient is positive both across topics and
-within the same argument.
+with embedding similarity (−0.041). For the two open models the coefficient is positive both in the model with
+topic fixed effects and within the same argument.
 
 ![Mean retention by share and stance, Claude Haiku 5.5](outputs/figures/fig_retention_by_share.png)
 
@@ -159,8 +160,8 @@ Haiku's summaries are longer, so we checked (`summary_length_check.csv`):
 * In the 90–120 word range that all three models share, Haiku's slope is −0.08 [−0.21, 0.05], from only 80
   summaries, so this one is not clearly different from zero. Qwen's is +0.13 and Llama's +0.26.
 
-So length does not explain the direction within each model. For Haiku in the common range, though, the data are
-too few to rule it out.
+So the sign stays the same within each model's length groups. But in the common 90–120 word range Haiku's
+interval includes zero, so we cannot rule out that length plays a role.
 
 ### Never-shown arguments
 
@@ -168,18 +169,20 @@ too few to rule it out.
 
 As a side's share grows, even its never-shown arguments score higher (Haiku slope +0.172 [0.141, 0.204],
 `mechanism_regressions.csv`). In other words, the summary covers the larger side's general position more. The shown
-arguments go the other way (−0.124). The difference between the two, which is the part specific to each argument,
-falls by 0.278. Our reading: the larger side gets its general position covered more, but Haiku conveys the
-specific arguments of the smaller side better.
+arguments go the other way (−0.124). If we subtract from each shown argument's score the mean score of the
+never-shown arguments of the same side in the same summary, this adjusted score has a share slope of −0.278, a drop
+of 0.167 from 20% to 80%. Our reading: the larger side gets its general position covered more, but Haiku conveys
+the specific arguments of the smaller side better.
 
 ### Sentence share
 
 ![PRO share of the summary vs. PRO share of the input](outputs/figures/fig_summary_composition.png)
 
-When PRO has 20% of the input, it gets 37% [34%, 41%] of Haiku's assigned sentences. It gets 48% at 50% and 59% at
-80% (`summary_composition.csv`). Pooling both sides, a 20% side gets 39%, about twice its share of the input. The
-larger side is still mentioned first in 66% of unbalanced summaries, and the smaller side has no assigned sentence
-in 5% of them.
+After calibration, PRO gets 37% [34%, 41%] of Haiku's assigned sentences when it has 20% of the input, 48% at 50%
+and 59% at 80% (`summary_composition.csv`). Across the 426 unbalanced Haiku summaries, the minority side averages
+41% of the assigned sentences before calibration and 39% [37%, 41%] after, about twice its share of the input. The
+first assigned sentence belongs to the larger side in 66% of these summaries, and the smaller side has no assigned
+sentence in 5% of them.
 
 ### Why PRO arguments score lower
 
@@ -191,8 +194,9 @@ the summaries (`stance_gap_check.csv`):
 * Both NLI models show the gap, but embedding similarity does not (CON − PRO = −0.01).
 * In balanced summaries, PRO gets 48% of the assigned sentences.
 
-Every topic has both a PRO-majority and a CON-majority condition, and the regressions control for stance, so this
-gap does not bias the share effect.
+Every topic has both a PRO-majority and a CON-majority condition, and the regressions include stance, so a
+constant PRO–CON offset does not bias the share effect. It would matter only if the scorer's bias changed with
+share.
 
 ### Why the gap G depends on the condition
 
@@ -230,7 +234,7 @@ All tables are in `outputs/tables/` and all figures in `outputs/figures/`. A goo
 
 ### Labels
 
-All labels are in `outputs/audit/labels/retention_audit_labels.csv` (details in `labels/SOURCE.md`):
+All labels are in `outputs/audit/labels/retention_audit_labels.csv` (details in `outputs/audit/labels/SOURCE.md`):
 
 * A1's labels come from the website's database.
 * A2's record was not saved, so A2's coverage labels were read from a screenshot of the website's overview grid.
@@ -261,7 +265,7 @@ Their mean label gives a gap of −0.11 [−0.25, 0.03].
 ### Adjudication
 
 The two annotators then went through the 30 disagreements together, without the model scores, and agreed on one
-label for each (`labels/adjudicated_labels.csv`). They took A1's label 11 times, A2's 17 times, and a label in
+label for each (`outputs/audit/labels/adjudicated_labels.csv`). They took A1's label 11 times, A2's 17 times, and a label in
 between twice.
 
 Results with these final labels (`human_audit_adjudicated.csv`, `human_audit_adjudicated_groups.csv`):
@@ -270,19 +274,19 @@ Results with these final labels (`human_audit_adjudicated.csv`, `human_audit_adj
 |---|---|
 | Label use | 0 for 10% of pairs, 1 for 25%, 2 for 65% |
 | NLI vs. final labels | AUC 0.73 for "at least partly covered", Spearman 0.37 (RoBERTa-NLI AUC 0.72, embedding 0.62) |
-| NLI errors | NLI calls 2% of pairs retained that humans call not covered, and misses 28% that humans call clearly covered |
+| NLI errors | Of the 39 pairs rated fully covered, 17 have r < 0.5 (44%, or 28% of all 60 pairs). One of the 6 pairs rated not covered has r ≥ 0.5. |
 | Never-shown arguments | 10 of 12 judged at least partly covered (mean 1.17, against 1.65 for shown arguments) |
 | Minority vs. majority (weighted by stratum) | 0.93 [0.83, 1.00] vs. 0.65 [0.52, 0.80]; gap −0.27 [−0.43, −0.11] (NLI: −0.09) |
-| At a given NLI-score bin | humans rate minority arguments 0.46 points higher (p = 0.005, 48 shown pairs) |
+| Within NLI-score bins | minority arguments get 0.46 more points on the 0–2 human scale (p = 0.005, 48 shown pairs) |
 
 ![Human labels vs. NLI score, and minority vs. majority retention](outputs/figures/fig_human_audit.png)
 
 ### What this does and does not show
 
-* The final human labels point the same way as NLI, with a larger minority advantage. At the same NLI score,
-  humans give minority arguments more credit, so NLI does not flatter the minority side; if anything, it is
+* The final human labels point the same way as NLI, with a larger minority advantage. Within the same NLI-score
+  bin, humans give minority arguments more credit, so NLI does not flatter the minority side; if anything, it is
   conservative.
-* NLI misses many paraphrases: 28% of pairs that humans call clearly covered have r < 0.5.
+* NLI often misses arguments that humans judged fully covered: 17 of those 39 pairs score below 0.5.
 * The check is small. Only the 48 shown pairs enter the minority–majority comparison, and the confidence interval
   only covers which pairs were sampled, not which people labelled them.
 * The final labels are one shared judgment reached after a low initial agreement.
@@ -327,30 +331,35 @@ python main.py
 `pyarrow` must be version 26 or newer. The parquet files were written with it, and older versions (for example the
 one bundled with Anaconda) fail with `Repetition level histogram size mismatch`.
 
-This step reads the included cleaned data, designs, summaries, scores and human labels, and rebuilds every table
-and figure. A few tables come from earlier stages and are only read here, because the raw corpora and the model
-weights are not in the repository:
+This step reads the included cleaned data, designs, summaries, scores and human labels, and rebuilds the analysis
+tables and all seven figures. The screening, cleaning and calibration tables come from earlier stages and are only
+read or copied here, because the raw corpora and the model weights are not in the repository:
 
 * from the data stage: `dataset_assessment.csv`, `dataset_side_depth.csv`, `dataset_length_hist.csv` (the length
   figure is redrawn from it), `filter_funnel.csv`, `clean_topic_counts.csv`;
 * from the score stage: `composition_validation*.csv`, `stance_coder_*.csv`.
 
-**Re-scoring, or everything from scratch** (several GB of packages):
+**Optional: re-score the included summaries** (several GB of packages; about 1.5 h on an Apple M4 in our run):
 
 ```bash
 pip install -r requirements.txt
-python main.py data      # download the corpora and models, compare and clean
-python main.py score     # re-score the included summaries (about 1.5 h on an Apple M4)
-python main.py all       # every stage, including new summaries
+python main.py data
+python main.py score
 ```
 
-* `all` needs `ANTHROPIC_API_KEY` in the environment (about US$0.15 for Haiku), and Apple silicon for the local
-  models (MLX). Never commit the key.
-* Summaries already in `outputs/summaries/` are skipped. Delete a file there to generate it again.
+`data` downloads the corpora and models and repeats the comparison and cleaning; `score` scores the included
+summaries again and then runs the analysis. NLI scores computed on another machine can differ slightly: in our
+rerun of the pilot (36 summaries, 576 pairs) the mean absolute difference was 0.0003.
+
+**Optional: new summaries.** `python main.py all` runs every stage. It needs `ANTHROPIC_API_KEY` in the environment
+(about US$0.15 for Haiku in our run; never commit the key) and Apple silicon for the local models (MLX).
+
+* Summaries already in `outputs/summaries/` are skipped. To make new ones, run in a fresh copy of the repository
+  with those files removed.
 * Claude 5.x models take no temperature setting, so new Haiku summaries will differ slightly. The included
   summaries are the record behind every number above.
-* NLI scores computed on another machine can differ slightly. In our rerun the mean absolute difference was
-  0.0003.
+* The human labels belong to the included summaries. With new summaries, the audit check stops before scoring the
+  old labels, and the human check would have to be done again.
 
 ## 9. Changes from the proposal, and limitations
 
@@ -359,21 +368,26 @@ Changes:
 * The proposal named GPT-4o mini. Our OpenAI account was limited to 50 requests per day, so the main run uses
   Claude Haiku 5.5, a model of the same small class.
 * Input sets have 20 arguments instead of 10, after the pilot (§3).
-* Added beyond the proposal: the nested design, never-shown arguments, the sentence share, a second NLI model, two
-  more summarizers, and the human check with adjudication.
+* Added beyond the proposal: the nested design, never-shown arguments, the sentence share, a second NLI model and
+  two more summarizers.
+* The proposal already planned a limited human check (item 7). We ran it with stratified sampling, independent
+  labels and joint adjudication.
 
 Limitations:
 
 * One corpus of short, crowd-written arguments, and one prompt.
 * Haiku's summaries are longer than asked (134 words) and longer than the open models'.
-* NLI is conservative: it misses many paraphrases.
+* NLI misses some arguments that the annotators judged fully covered.
 * The human check is small, and the first round of labels agreed poorly.
 * We vary the number of arguments per side, not the number of people who hold a view.
 
 ## 10. Data and models
 
 * [IBM Debater Argument Quality Ranking 30k](https://huggingface.co/datasets/ibm-research/argument_quality_ranking_30k):
-  Gretz et al., AAAI 2020, CC BY 3.0. The cleaned subset in `data/processed/` keeps this attribution.
+  Gretz et al., AAAI 2020. (c) Copyright IBM 2014, released under
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (the licensing text of the dataset card; its
+  metadata tag says CC BY 3.0). The cleaned subset in `data/processed/` is derived from it (filtered, text
+  normalised, near-duplicates removed) and is shared under the same license.
 * [CreateDebate Arguments Dataset](https://huggingface.co/datasets/azza1625/createdebate-arguments), curated open
   subset: Charalampous & Djouvas, 2026, CC BY 4.0. Used only for the corpus comparison, not redistributed.
 * [Kialo, open BERDS release](https://huggingface.co/datasets/timchen0618/Kialo) (MIT). Used only for the corpus
@@ -391,6 +405,6 @@ Limitations:
 我们控制输入里正反方论点的占比（80 / 50 / 20%），让三个大模型用同一个提示词写约 100 词的摘要，再用 NLI
 模型逐条判断每个论点有没有被保留。主模型 Claude Haiku 5.5 反而更多保留少数方的论点（β = −0.124），71 个辩题里有
 59 个是这个方向；两个开源模型（Qwen2.5-7B、Llama-3.2-3B）在同样的输入下更多保留多数方。Haiku 的摘要比输入更平衡：
-只占 20% 的一方能得到约 39% 的单边句子。两名组员对 60 对样本做了盲标，起初一致性很低（κ = 0.08），一起裁决
+只占 20% 的一方校准后能得到约 39% 的单边句子。两名组员对 60 对样本做了盲标，起初一致性很低（κ = 0.08），一起裁决
 30 对分歧后，人工标注同样显示少数方保留得更多（差距 −0.27，95% 置信区间 −0.43 到 −0.11）。`python main.py`
-约一分钟可以从仓库里的数据重新生成全部表格和图。
+约一分钟可以从仓库里的数据重新生成主要分析表和全部七张图。
