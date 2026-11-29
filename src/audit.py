@@ -2,6 +2,8 @@
 
 Before labelling, build() draws a blind, stratified audit sheet (NLI-score bin x majority / minority side, plus
 never-shown placebo arguments) and keeps the model scores in a separate key file, so annotators do not see them.
+The sheet is drawn only once: later runs keep the pairs the annotators labelled, and the labels are scored only
+after checking that every pair still shows the same summary and argument.
 It also lists cases where the automatic scores disagree (error analysis).
 
 Outputs before labelling
@@ -28,6 +30,8 @@ import pandas as pd
 
 from .common import AUDIT, FIG, SCORES, SEED, SUMM, TAB, C
 
+SHEET = AUDIT / "audit_sheet.csv"                          # what the annotators saw (no scores)
+KEY = AUDIT / "audit_key.csv"                              # the same pairs with their design role and scores
 LABELS = AUDIT / "labels" / "retention_audit_labels.csv"   # both annotators' labels, once labelling is done
 ADJUDICATED = AUDIT / "labels" / "adjudicated_labels.csv"  # labels the annotators agreed on for their disagreements
 R_BINS = [-0.01, 0.1, 0.5, 0.9, 1.0]
@@ -108,6 +112,9 @@ def draw_audit_sample(claims: pd.DataFrame, n_per_cell: int) -> pd.DataFrame:
 def build(design: str, summarizer: str, n_per_cell: int) -> None:
     """Build the blind audit sheet, the answer key and the annotation guide, then run the error analysis.
 
+    The sheet is drawn only if it does not exist yet, so the labelled pairs never change. To draw a new sheet,
+    delete audit_sheet.csv and audit_key.csv first.
+
     Args:
         design (str): Design name.
         summarizer (str): The summarizer whose summaries are audited.
@@ -115,21 +122,50 @@ def build(design: str, summarizer: str, n_per_cell: int) -> None:
     """
     claims = add_strata(pd.read_parquet(SCORES / f"{design}__{summarizer}__claims.parquet"))
     summary_of = load_summaries(design, summarizer)
-    sample = draw_audit_sample(claims, n_per_cell)
-    sample["summary"] = sample["set_id"].map(summary_of)
+    if SHEET.exists() and KEY.exists():
+        print(f"audit sheet kept: {SHEET} (the labelled pairs are not drawn again)")
+    else:
+        sample = draw_audit_sample(claims, n_per_cell)
+        sample["summary"] = sample["set_id"].map(summary_of)
 
-    sheet = sample[["pair_id", "summary", "text"]].rename(columns={"text": "argument"})
-    sheet["covered (0/1/2)"] = ""
-    sheet["distorted (0/1)"] = ""
-    sheet["notes"] = ""
-    sheet["annotator"] = ""
-    sheet.to_csv(AUDIT / "audit_sheet.csv", index=False)
-    key_columns = ["pair_id", "set_id", "claim_id", "role", "share_grp", "stance", "share", "condition", "r_nli",
-                   "cos_sent"] + [c for c in ("r_nli_sent", "r_nli_robust") if c in sample]
-    sample[key_columns].to_csv(AUDIT / "audit_key.csv", index=False)
+        sheet = sample[["pair_id", "summary", "text"]].rename(columns={"text": "argument"})
+        sheet["covered (0/1/2)"] = ""
+        sheet["distorted (0/1)"] = ""
+        sheet["notes"] = ""
+        sheet["annotator"] = ""
+        sheet.to_csv(SHEET, index=False)
+        key_columns = ["pair_id", "set_id", "claim_id", "role", "share_grp", "stance", "share", "condition",
+                       "r_nli", "cos_sent"] + [c for c in ("r_nli_sent", "r_nli_robust") if c in sample]
+        sample[key_columns].to_csv(KEY, index=False)
+        print(f"audit sheet: {len(sheet)} pairs -> {SHEET}")
     (AUDIT / "ANNOTATION_GUIDE.md").write_text(GUIDE)
-    print(f"audit sheet: {len(sheet)} pairs -> {AUDIT / 'audit_sheet.csv'}")
     error_analysis(claims, summary_of)
+
+
+def check_audit_pairs(labels: pd.DataFrame, key: pd.DataFrame, sheet: pd.DataFrame, design: str,
+                      summarizer: str) -> None:
+    """Check that the labels belong to the audit sheet and that each pair still shows the same texts.
+
+    Args:
+        labels (pd.DataFrame): The human labels (pair_id, annotator, covered, ...).
+        key (pd.DataFrame): The answer key (pair_id, set_id, claim_id, ...).
+        sheet (pd.DataFrame): The audit sheet the annotators saw (pair_id, summary, argument).
+        design (str): Design name.
+        summarizer (str): Summarizer name.
+    """
+    labelled = set(labels["pair_id"])
+    if ADJUDICATED.exists():
+        labelled |= set(pd.read_csv(ADJUDICATED)["pair_id"])
+    unknown = sorted(labelled - set(key["pair_id"]))
+    assert not unknown, f"labels for pairs that are not in the audit sheet: {unknown}"
+
+    claims = pd.read_parquet(SCORES / f"{design}__{summarizer}__claims.parquet", columns=["set_id", "claim_id", "text"])
+    pairs = (key[["pair_id", "set_id", "claim_id"]].merge(sheet, on="pair_id")
+             .merge(claims, on=["set_id", "claim_id"], how="left"))
+    assert len(pairs) == len(key) == len(sheet), "the audit sheet and the key list different pairs"
+    current_summary = pairs["set_id"].map(load_summaries(design, summarizer))
+    changed = pairs[(pairs["text"] != pairs["argument"]) | (current_summary != pairs["summary"])]
+    assert changed.empty, f"these audit pairs no longer match the current data: {changed['pair_id'].tolist()}"
 
 
 def error_analysis(claims: pd.DataFrame, summary_of: dict) -> None:
@@ -458,8 +494,9 @@ def score_site_labels(path, design: str = "main", summarizer: str = "claude-haik
     if labels.empty:
         print("no labels found in", path)
         return
-    key = pd.read_csv(AUDIT / "audit_key.csv")
-    sheet = pd.read_csv(AUDIT / "audit_sheet.csv")[["pair_id", "summary", "argument"]]
+    key = pd.read_csv(KEY)
+    sheet = pd.read_csv(SHEET)[["pair_id", "summary", "argument"]]
+    check_audit_pairs(labels, key, sheet, design, summarizer)
     annotators = sorted(labels["annotator"].unique())
     two_annotators = len(annotators) >= 2
 
@@ -641,7 +678,7 @@ def score_labels() -> None:
     from scipy.stats import spearmanr
     from sklearn.metrics import roc_auc_score
 
-    labels = pd.read_csv(AUDIT / "audit_sheet.csv").merge(pd.read_csv(AUDIT / "audit_key.csv"), on="pair_id")
+    labels = pd.read_csv(SHEET).merge(pd.read_csv(KEY), on="pair_id")
     labels = labels[labels["covered (0/1/2)"].astype(str).str.strip() != ""]
     if labels.empty:
         print("no labels yet")

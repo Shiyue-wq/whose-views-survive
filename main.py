@@ -71,7 +71,7 @@ def run_analyze(labels_path: str = None) -> None:
     dataset_screening.length_figure()          # redrawn from the saved table (the raw corpora are not included)
     analysis.pilot(PILOT_SUMMARIZER)
     analysis.main("main", MAIN_SUMMARIZER, ",".join(CHECK_SUMMARIZERS))
-    audit.main("main", MAIN_SUMMARIZER)        # blind audit sheet (and the answer key)
+    audit.main("main", MAIN_SUMMARIZER)        # blind audit sheet: drawn once, then the labelled pairs are kept
     audit_site.main()                          # annotation website
     if labels_path or LABELS.exists():
         audit.main("main", MAIN_SUMMARIZER, labels_path=str(labels_path or LABELS))
