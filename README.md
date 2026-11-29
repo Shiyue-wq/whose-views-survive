@@ -11,7 +11,7 @@ argument, whether each one survives in the summary, using a natural-language-inf
 > 主摘要模型 Claude Haiku 5.5 反而更多保留**少数**立场的论点（β = −0.124）；同样的数据和提示词下，两个开源模型（Qwen2.5‑7B、Llama‑3.2‑3B）则更多保留**多数**立场的论点。
 > 这一方向在 83% 的辩题里成立，也不是摘要长短造成的。
 > 安慰剂论点显示，所有模型都给多数方更多篇幅；Haiku 的不同在于更忠实地保留少数方的具体论点，整体呈“平衡化”倾向：输入占20%的一方约得到39%的单边句子。
-> 两名组员对60对样本做了盲标：两人一致性很低（κ = 0.08），按设计加权后，人工标注同样显示少数方保留得更多（差距 −0.11，NLI 为 −0.09），但置信区间包含0。
+> 两名组员对60对样本做了盲标：两人一致性很低（κ = 0.08）。两人一起裁决30对分歧后，按设计加权的人工标注同样显示少数方保留得更多（差距 −0.27，置信区间 −0.43 到 −0.11，NLI 为 −0.09）。
 > 本仓库包含全部代码、处理后的数据、模型输出和人工标注，`python main.py` 约一分钟复现全部表格和图。
 
 ---
@@ -33,7 +33,7 @@ argument, whether each one survives in the summary, using a natural-language-inf
 | **6. Scoring** | `scoring.py` | r = P(entailment \| premise = summary, hypothesis = argument) with DeBERTa-v3-large NLI. Checks: RoBERTa-large-MNLI and embedding coverage. Placebo-adjusted r. | Validity: shown 0.47 vs. placebo 0.25 (AUC 0.67) |
 | **7. Viewpoint composition** | `stance_coding.py`, `composition_calibration.py` | Which side each summary sentence conveys: balanced-pool embedding attribution (and an LLM stance coder), **calibrated on 72 one-sided summaries** whose answer is known | Embedding attribution 91% accurate on Haiku's calibration sentences (LLM coder 77%; earlier coder prompts at 66% and 80% dropped) |
 | **8. Analysis** | `analysis.py` | Proposal regression r = α + β·Share + γ·Stance + topic FE (SE clustered by topic). Extensions: argument FE, controls, placebo-adjusted outcome, binary retention, interaction, gap G, visibility, position, heterogeneity, robustness. | see §3 |
-| **9. Human audit** | `audit.py`, `audit_site.py` | Blind, stratified 60-pair audit sheet plus an annotation website. Two annotators label every pair; agreement, NLI validity and a design-weighted minority/majority gap are computed from the labels. | κ = 0.08; NLI AUC 0.82; human gap −0.11 [−0.25, 0.03] (§6) |
+| **9. Human audit** | `audit.py`, `audit_site.py` | Blind, stratified 60-pair audit sheet plus an annotation website. Two annotators label every pair; agreement, NLI validity and a design-weighted minority/majority gap are computed from the labels. | κ = 0.08; after adjudication: NLI AUC 0.72, human gap −0.27 [−0.43, −0.11] (§6) |
 
 ## 3. Key findings
 
@@ -63,10 +63,11 @@ argument, whether each one survives in the summary, using a natural-language-inf
 4. **Viewpoint level:** a 20% side gets **39%** [37–41%] of Haiku's one-sided summary sentences after calibration
    (Qwen 32%). That is strong balancing toward both sides. The majority side still comes first in 66% of
    unbalanced summaries.
-5. **Human audit (60 pairs, two annotators):** the consensus labels point the same way as NLI. After
-   weighting by stratum, minority arguments keep 0.79 of their content and majority arguments 0.68 (gap −0.11,
-   95% CI −0.25 to 0.03; NLI −0.09), and given the NLI score humans rate minority arguments slightly higher. The
-   two annotators agree poorly (κ = 0.08), so this check is weak (§6).
+5. **Human audit (60 pairs, two annotators):** the two annotators agree poorly (κ = 0.08), so they adjudicated
+   their 30 disagreements together. With the final labels, weighted by stratum, minority arguments keep 0.93 of
+   their content and majority arguments 0.65 (gap −0.27, 95% CI −0.43 to −0.11; NLI −0.09): the same direction as
+   NLI, and humans credit minority arguments even more at a given NLI score. The low initial agreement keeps this
+   check modest (§6).
 6. **Sociological reading:** visibility has several yardsticks (proportional room, equal room, fidelity to
    specific arguments) that can disagree. Choosing a summarizer is itself a choice about whose views are amplified,
    and a both-sides default can create false balance.
@@ -202,9 +203,25 @@ How often each pair of labels occurred (rows A1, columns A2; the diagonal is exa
 side; if anything, humans see a larger minority advantage. But the agreement is too low to treat the human labels as
 a gold standard. Six of the 30 disagreements are pairs that A1 scored 0 and flagged *distorted* while A2 scored 1
 or 2. In several of them the summary contains a close paraphrase of the argument (e.g. P002, P051), so the two
-annotators probably applied `covered` and `distorted` differently there. Adjudicating
-`outputs/audit/disagreements_for_adjudication.csv` (no model scores in it) is the next step, as the annotation guide
-planned.
+annotators probably applied `covered` and `distorted` differently there. The two annotators then adjudicated these
+disagreements together (below).
+
+**After adjudication.** The annotators went through the 30 disagreements together, without the model scores, and
+agreed on one label for each (11 times A1's label, 17 times A2's, twice in between; `labels/adjudicated_labels.csv`).
+With these final labels (`human_audit_adjudicated.csv`, `human_audit_adjudicated_groups.csv`):
+
+| | Result (final labels) |
+|---|---|
+| Label use | 0 for 10% of pairs, 1 for 25%, 2 for 65% |
+| NLI vs. final labels | AUC 0.72 for “at least partly covered”, Spearman 0.37 (RoBERTa-NLI AUC 0.72, embedding 0.62) |
+| NLI errors | NLI calls 2% of pairs retained that humans call not covered; it misses 28% that humans call clearly covered |
+| Placebos | 83% of never-shown arguments judged at least partly covered (mean 1.17 vs. 1.65 for shown) |
+| Minority vs. majority (design-weighted) | 0.93 [0.83, 1.00] vs. 0.65 [0.52, 0.80]; gap −0.27 [−0.43, −0.11] (NLI: −0.09) |
+| Measurement bias by side | given the NLI-score bin, humans rate minority arguments +0.46 points higher (p = 0.005) |
+
+So the final human labels point the same way as NLI, with a larger minority advantage that is now clear of zero,
+and at a given NLI score humans credit minority arguments more: NLI is, if anything, conservative for the minority
+side. The low agreement before adjudication remains a limitation.
 
 Files:
 

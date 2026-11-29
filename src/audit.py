@@ -16,6 +16,9 @@ After labelling (python main.py analyze --labels <labels file>)
   outputs/tables/human_audit_by_stratum.csv, human_audit_confusion.csv, human_audit_regression.csv
   outputs/audit/audit_consensus_with_scores.csv, disagreements_for_adjudication.csv
   outputs/figures/fig_human_audit.png
+After adjudication (outputs/audit/labels/adjudicated_labels.csv)
+  outputs/tables/human_audit_adjudicated.csv, human_audit_adjudicated_groups.csv,
+  human_audit_adjudicated_regression.csv     the same checks with the final, agreed labels
 """
 import json
 from pathlib import Path
@@ -26,6 +29,7 @@ import pandas as pd
 from .common import AUDIT, FIG, SCORES, SEED, SUMM, TAB, C
 
 LABELS = AUDIT / "labels" / "retention_audit_labels.csv"   # both annotators' labels, once labelling is done
+ADJUDICATED = AUDIT / "labels" / "adjudicated_labels.csv"  # labels the annotators agreed on for their disagreements
 R_BINS = [-0.01, 0.1, 0.5, 0.9, 1.0]
 R_BIN_LABELS = ["<0.1", "0.1-0.5", "0.5-0.9", ">=0.9"]
 N_PLACEBO_PAIRS = 12      # never-shown arguments added to the audit sheet
@@ -349,7 +353,8 @@ def validity(merged: pd.DataFrame, annotators: list) -> dict:
     return results
 
 
-def gap_estimates(merged: pd.DataFrame, annotators: list, design: str, summarizer: str) -> tuple:
+def gap_estimates(merged: pd.DataFrame, annotators: list, design: str, summarizer: str,
+                  table_name: str = "human_audit_groups.csv") -> tuple:
     """Estimate minority vs. majority retention with NLI and with the human labels (design-weighted, with CIs).
 
     Args:
@@ -357,9 +362,10 @@ def gap_estimates(merged: pd.DataFrame, annotators: list, design: str, summarize
         annotators (list of str): The annotator ids.
         design (str): Design name.
         summarizer (str): Summarizer name.
+        table_name (str): File name for the estimates in outputs/tables/.
 
     Returns:
-        tuple: The estimates (pd.DataFrame, also saved as human_audit_groups.csv), the audited shown pairs
+        tuple: The estimates (pd.DataFrame, also saved as `table_name`), the audited shown pairs
             (pd.DataFrame) and the number of pairs in the population (int).
     """
     population = add_strata(pd.read_parquet(SCORES / f"{design}__{summarizer}__claims.parquet"))
@@ -384,19 +390,20 @@ def gap_estimates(merged: pd.DataFrame, annotators: list, design: str, summarize
                              lo=float(interval[group].iloc[0]) if interval is not None else np.nan,
                              hi=float(interval[group].iloc[1]) if interval is not None else np.nan))
     groups = pd.DataFrame(rows)
-    groups.to_csv(TAB / "human_audit_groups.csv", index=False)
+    groups.to_csv(TAB / table_name, index=False)
     return groups, audited, len(population)
 
 
-def measurement_bias(audited: pd.DataFrame) -> pd.DataFrame:
+def measurement_bias(audited: pd.DataFrame, table_name: str = "human_audit_regression.csv") -> pd.DataFrame:
     """Test whether humans rate minority arguments differently from majority ones at the same NLI score.
 
     Args:
         audited (pd.DataFrame): The audited shown pairs.
+        table_name (str): File name for the result in outputs/tables/.
 
     Returns:
         pd.DataFrame: The minority coefficient with r_nli as a control and with NLI-bin fixed effects
-            (also saved as human_audit_regression.csv).
+            (also saved as `table_name`).
     """
     import statsmodels.formula.api as smf
 
@@ -412,7 +419,7 @@ def measurement_bias(audited: pd.DataFrame) -> pd.DataFrame:
         rows.append(dict(model=name, n=int(fit.nobs), coef_minority=fit.params["minority"],
                          se=fit.bse["minority"], p=fit.pvalues["minority"]))
     table = pd.DataFrame(rows)
-    table.to_csv(TAB / "human_audit_regression.csv", index=False)
+    table.to_csv(TAB / table_name, index=False)
     return table
 
 
@@ -430,6 +437,10 @@ def save_disagreements(merged: pd.DataFrame, sheet: pd.DataFrame, first: str, se
     differing = differing.sort_values(["diff", "pair_id"], ascending=[False, True])
     differing["agreed_label"] = ""
     differing["resolution_note"] = ""
+    if ADJUDICATED.exists():                  # fill in what the annotators agreed on
+        agreed = pd.read_csv(ADJUDICATED).set_index("pair_id")
+        differing["agreed_label"] = differing["pair_id"].map(agreed["agreed_covered"]).astype("Int64")
+        differing["resolution_note"] = differing["pair_id"].map(agreed["note"]).fillna("")
     columns = ["pair_id", f"covered_{first}", f"covered_{second}", "distorted", "summary", "argument",
                "agreed_label", "resolution_note"]
     differing[columns].to_csv(AUDIT / "disagreements_for_adjudication.csv", index=False)
@@ -481,6 +492,62 @@ def score_site_labels(path, design: str = "main", summarizer: str = "claude-haik
     print(summary.round(3).to_string())
     print("\n", groups.round(3).to_string(index=False))
     print("\n", regression.round(3).to_string(index=False))
+    if two_annotators and ADJUDICATED.exists():
+        score_adjudicated(wide, annotators[0], annotators[1], key, design, summarizer)
+
+
+def final_labels(wide: pd.DataFrame, first: str, second: str) -> pd.DataFrame:
+    """Combine the two annotators' labels into one final label per pair, using the adjudicated labels.
+
+    Where the annotators gave the same label, that label is kept; where they differed, the label they later
+    agreed on (ADJUDICATED) is used.
+
+    Args:
+        wide (pd.DataFrame): The covered labels, one column per annotator.
+        first (str): The first annotator.
+        second (str): The second annotator.
+
+    Returns:
+        pd.DataFrame: One row per pair (pair_id, annotator = "agreed", covered, distorted).
+    """
+    agreed = pd.read_csv(ADJUDICATED).set_index("pair_id")
+    both = wide.dropna(subset=[first, second]).astype(int)
+    same = both[first] == both[second]
+    covered = pd.Series(np.where(same, both[first], agreed["agreed_covered"].reindex(both.index)), index=both.index)
+    assert covered.notna().all(), "some disagreements have no agreed label"
+    distorted = agreed["agreed_distorted"].reindex(both.index)              # recorded for adjudicated pairs only
+    return pd.DataFrame({"pair_id": both.index, "annotator": "agreed", "covered": covered.astype(int).values,
+                         "distorted": distorted.values})
+
+
+def score_adjudicated(wide: pd.DataFrame, first: str, second: str, key: pd.DataFrame, design: str,
+                      summarizer: str) -> None:
+    """Repeat the validity, gap and measurement-bias checks with the final, adjudicated labels.
+
+    Args:
+        wide (pd.DataFrame): The covered labels, one column per annotator.
+        first (str): The first annotator.
+        second (str): The second annotator.
+        key (pd.DataFrame): The answer key with the model scores.
+        design (str): Design name.
+        summarizer (str): Summarizer name.
+    """
+    final = final_labels(wide, first, second)
+    merged = consensus_table(final, key, final.pivot_table(index="pair_id", columns="annotator", values="covered"))
+    results = dict(labelled_pairs=len(final), share_0=float((final.covered == 0).mean()),
+                   share_1=float((final.covered == 1).mean()), share_2=float((final.covered == 2).mean()))
+    results.update(validity(merged, []))
+    groups, audited, _ = gap_estimates(merged, [], design, summarizer, "human_audit_adjudicated_groups.csv")
+    estimate = groups.set_index(["measure", "group"])["estimate"]
+    results.update(gap_nli_population=estimate["nli_population", "gap"],
+                   gap_human_adjudicated=estimate["human_consensus", "gap"])
+    regression = measurement_bias(audited, "human_audit_adjudicated_regression.csv")
+    results["minority_coef_given_nli_bin"] = regression.iloc[1]["coef_minority"]
+    results["minority_coef_given_nli_bin_p"] = regression.iloc[1]["p"]
+    summary = pd.Series(results)
+    summary.to_csv(TAB / "human_audit_adjudicated.csv")
+    print("\n[adjudicated labels]\n", summary.round(3).to_string())
+    print("\n", groups.round(3).to_string(index=False))
 
 
 def bootstrap_interval(values: np.ndarray, rng: np.random.Generator) -> tuple:
