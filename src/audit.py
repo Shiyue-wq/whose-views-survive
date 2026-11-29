@@ -488,12 +488,14 @@ def score_site_labels(path, design: str = "main", summarizer: str = "claude-haik
     merged.merge(sheet, on="pair_id").to_csv(AUDIT / "audit_consensus_with_scores.csv", index=False)
     if two_annotators:
         save_disagreements(merged, sheet, annotators[0], annotators[1])
-    audit_figure(merged, groups, n_population)
     print(summary.round(3).to_string())
     print("\n", groups.round(3).to_string(index=False))
     print("\n", regression.round(3).to_string(index=False))
-    if two_annotators and ADJUDICATED.exists():
-        score_adjudicated(wide, annotators[0], annotators[1], key, design, summarizer)
+    if two_annotators and ADJUDICATED.exists():         # the figure shows the final, adjudicated labels
+        final_merged, final_groups = score_adjudicated(wide, annotators[0], annotators[1], key, design, summarizer)
+        audit_figure(final_merged, final_groups, n_population, "final label")
+    else:
+        audit_figure(merged, groups, n_population, "mean of annotators")
 
 
 def final_labels(wide: pd.DataFrame, first: str, second: str) -> pd.DataFrame:
@@ -521,7 +523,7 @@ def final_labels(wide: pd.DataFrame, first: str, second: str) -> pd.DataFrame:
 
 
 def score_adjudicated(wide: pd.DataFrame, first: str, second: str, key: pd.DataFrame, design: str,
-                      summarizer: str) -> None:
+                      summarizer: str) -> tuple:
     """Repeat the validity, gap and measurement-bias checks with the final, adjudicated labels.
 
     Args:
@@ -531,6 +533,9 @@ def score_adjudicated(wide: pd.DataFrame, first: str, second: str, key: pd.DataF
         key (pd.DataFrame): The answer key with the model scores.
         design (str): Design name.
         summarizer (str): Summarizer name.
+
+    Returns:
+        tuple: The final labels joined with the scores (like consensus_table()) and the gap estimates.
     """
     final = final_labels(wide, first, second)
     merged = consensus_table(final, key, final.pivot_table(index="pair_id", columns="annotator", values="covered"))
@@ -548,6 +553,7 @@ def score_adjudicated(wide: pd.DataFrame, first: str, second: str, key: pd.DataF
     summary.to_csv(TAB / "human_audit_adjudicated.csv")
     print("\n[adjudicated labels]\n", summary.round(3).to_string())
     print("\n", groups.round(3).to_string(index=False))
+    return merged, groups
 
 
 def bootstrap_interval(values: np.ndarray, rng: np.random.Generator) -> tuple:
@@ -564,13 +570,14 @@ def bootstrap_interval(values: np.ndarray, rng: np.random.Generator) -> tuple:
     return np.quantile(draws, 0.025), np.quantile(draws, 0.975)
 
 
-def audit_figure(merged: pd.DataFrame, groups: pd.DataFrame, n_population: int) -> None:
+def audit_figure(merged: pd.DataFrame, groups: pd.DataFrame, n_population: int, label_source: str) -> None:
     """Draw the human-audit figure: human labels by NLI-score bin, and minority vs. majority retention.
 
     Args:
-        merged (pd.DataFrame): The output of consensus_table().
+        merged (pd.DataFrame): The output of consensus_table() (or of score_adjudicated()).
         groups (pd.DataFrame): The output of gap_estimates().
         n_population (int): Number of summary-argument pairs in the population.
+        label_source (str): Which human label is shown, for the axis labels ("final label" or "mean of annotators").
     """
     import matplotlib.pyplot as plt
 
@@ -603,13 +610,13 @@ def audit_figure(merged: pd.DataFrame, groups: pd.DataFrame, n_population: int) 
     left.set_ylim(0, 2.1)
     left.set_yticks([0, 1, 2], ["0 no", "1 partly", "2 yes"])
     left.set_xlabel("NLI retention score r of the pair")
-    left.set_ylabel("Human coverage (mean of annotators)")
+    left.set_ylabel(f"Human coverage ({label_source})")
     left.set_title("Human labels vs. NLI score", loc="left", fontsize=10, color=C["ink"])
     left.legend(frameon=False, fontsize=8, loc="lower right")
 
     n_audited = int(merged.share_grp.isin(["majority", "minority"]).sum())
     bars = [("nli_population", f"NLI\n(all {n_population:,} pairs)"),
-            ("human_consensus", f"Human\n({n_audited} audited pairs, weighted)")]
+            ("human_consensus", f"Human, {label_source}\n({n_audited} audited pairs, weighted)")]
     bar_positions = np.arange(len(bars))
     for k, side in enumerate(("minority", "majority")):
         for i, (measure, _) in enumerate(bars):

@@ -99,7 +99,7 @@ All numbers are in `outputs/tables/` (start with `headline_numbers.json`, `regre
 | ![PRO share of the summary vs. PRO share of the input](outputs/figures/fig_summary_composition.png) | ![Argument length in the three candidate corpora](outputs/figures/fig_dataset_lengths.png) |
 | **Composition.** Summaries are more balanced than their input: a 20% side gets about 39% of the one-sided sentences. | **Data screening.** IBM arguments are short (median 17 words), so each input set has 20 arguments. |
 | ![What the data look like: the main score for shown vs. never-shown arguments, and summary length per model](outputs/figures/fig_data_overview.png) | ![Human labels vs. NLI score, and minority vs. majority retention](outputs/figures/fig_human_audit.png) |
-| **The data.** NLI scores are mostly near 0 or near 1; shown arguments score high far more often than never-shown ones. Haiku's summaries run longer (median 133 words) than Qwen's and Llama's (about 105). | **Human audit (§6).** Two annotators on 60 pairs; agreement is low, so this is a weak check. |
+| **The data.** NLI scores are mostly near 0 or near 1; shown arguments score high far more often than never-shown ones. Haiku's summaries run longer (median 133 words) than Qwen's and Llama's (about 105). | **Human audit (§6).** Final (adjudicated) labels of 60 pairs: humans also see minority arguments kept more often. Initial agreement was low. |
 
 ## 4. Repository layout
 
