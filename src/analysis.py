@@ -768,7 +768,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
 
     by_stance = pd.read_csv(TAB / "retention_by_share_stance.csv")
     fig, ax = plt.subplots(figsize=(6, 3.6), dpi=200)
-    for stance, color in [("PRO", C["blue"]), ("CON", C["amber"]), ("All", C["ink"])]:
+    for stance, color in [("PRO", C["blue"]), ("CON", C["coral"]), ("All", C["ink"])]:
         rows = by_stance[by_stance.stance == stance].sort_values("share")
         ax.errorbar(rows.share * 100, rows["mean"], yerr=[rows["mean"] - rows.lo, rows.hi - rows["mean"]],
                     marker="o", color=color, label=stance, capsize=3, lw=2 if stance == "All" else 1.2)
@@ -784,7 +784,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
     composition_table = pd.read_csv(TAB / "summary_composition.csv")
     fig, ax = plt.subplots(figsize=(4.4, 3.6), dpi=200)
     ax.plot([0, 100], [0, 100], color=C["grey"], ls="--", lw=1, label="Proportional")
-    for method, color, label in (("llm", C["amber"], "LLM coder, calibrated"),
+    for method, color, label in (("llm", C["coral"], "LLM coder, calibrated"),
                                  ("embbal", C["blue"], "Embedding, calibrated")):
         if f"mean_{method}_corr" in composition_table:
             mean = composition_table[f"mean_{method}_corr"] * 100
@@ -833,7 +833,7 @@ def summarizer_figure(summarizer: str, slopes: pd.DataFrame, title_style: dict) 
     lines = pd.concat([main_rows.assign(summarizer=summarizer).drop(columns="stance"),
                        pd.read_csv(TAB / "retention_by_share_robust_summarizer.csv")], ignore_index=True)
     order = [summarizer] + [name for name in lines.summarizer.unique() if name != summarizer]
-    colors = dict(zip(order, [C["blue"], C["amber"], C["teal"]]))
+    colors = dict(zip(order, [C["blue"], C["coral"], C["mint"]]))
     markers = dict(zip(order, ["o", "s", "^"]))
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200, gridspec_kw=dict(width_ratios=[1.15, 1]))
@@ -882,7 +882,7 @@ def descriptive_figure(summarizer: str, title_style: dict) -> None:
     hist = pd.read_csv(TAB / "r_hist_input_vs_placebo.csv")
     lengths = pd.read_csv(TAB / "summary_lengths.csv")
     order = [summarizer] + [name for name in lengths.summarizer.unique() if name != summarizer]
-    colors = dict(zip(order, [C["blue"], C["amber"], C["teal"]]))
+    colors = dict(zip(order, [C["blue"], C["coral"], C["mint"]]))
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200)
     positions = np.arange(len(hist))
