@@ -182,11 +182,11 @@ read from a screenshot of the site, since that record was not saved; see `labels
 
 | | A1 | A2 |
 |---|---|---|
-| Source | website database (`covered`, `distorted`, notes) | read from a screenshot of the site (`covered` only) |
+| Source | website database (`covered`, `distorted`, notes) | read from a screenshot of the site (`covered`; `distorted` recorded as 0, see below) |
 | 0 = not covered | 12 (20%) | 4 (7%) |
 | 1 = partly covered | 10 (17%) | 19 (32%) |
 | 2 = covered | 38 (63%) | 37 (62%) |
-| Marked distorted | 7 (12%) | not recorded |
+| Marked distorted | 7 (12%) | 0 (approximate: A2 recalls flagging at most one pair, not which) |
 | Retention, minority side (weighted, 95% CI) | 0.66 [0.47, 0.85] | 0.92 [0.85, 0.99] |
 | Retention, majority side | 0.71 [0.56, 0.86] | 0.65 [0.56, 0.73] |
 | Gap G = majority − minority | +0.05 [−0.20, 0.30] | −0.27 [−0.40, −0.16] |

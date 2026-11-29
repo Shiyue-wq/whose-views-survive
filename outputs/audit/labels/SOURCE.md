@@ -7,7 +7,9 @@ Annotator ids are replaced by `A1` / `A2`.
   and `notes` are complete; `labelled_at` is the save time.
 * **A2**: this annotator's record never reached the shared database, so only `covered` survives. It was read off a
   screenshot of the website's "All pairs" grid, where each cell is coloured by its coverage label. The
-  `distorted`, `notes` and `labelled_at` fields are empty.
+  `notes` and `labelled_at` fields are empty. `distorted` is recorded as 0 for every pair (added 2026-11-28):
+  the site stores 0 unless the flag is pressed, and A2 recalls pressing it at most once, without knowing for
+  which pair. A2's distorted labels, and the distorted agreement computed from them, are therefore approximate.
 
 Both annotators labelled independently and blind to the model scores. The agreement statistics use these
 original labels.
