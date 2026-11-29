@@ -238,15 +238,14 @@ All labels are in `outputs/audit/labels/retention_audit_labels.csv` (details in 
 
 * A1's labels come from the website's database.
 * A2's record was not saved, so A2's coverage labels were read from a screenshot of the website's overview grid.
-  A2 recalls marking at most one pair as distorted, without knowing which one, so A2's distorted marks are
-  recorded as 0. They are approximate.
+  A2 marked no pair as distorted (checked again on 2026-11-28).
 
 | | A1 | A2 |
 |---|---|---|
 | 0 = not covered | 12 (20%) | 4 (7%) |
 | 1 = partly covered | 10 (17%) | 19 (32%) |
 | 2 = covered | 38 (63%) | 37 (62%) |
-| Marked distorted | 7 (12%) | 0 (approximate) |
+| Marked distorted | 7 (12%) | 0 |
 | Retention, minority side (weighted, 95% CI) | 0.66 [0.47, 0.85] | 0.92 [0.85, 0.99] |
 | Retention, majority side | 0.71 [0.56, 0.86] | 0.65 [0.56, 0.73] |
 | Gap G = majority − minority | +0.05 [−0.20, 0.30] | −0.27 [−0.40, −0.16] |
