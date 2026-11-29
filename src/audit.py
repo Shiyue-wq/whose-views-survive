@@ -586,7 +586,7 @@ def audit_figure(merged: pd.DataFrame, groups: pd.DataFrame, n_population: int, 
     rng = np.random.default_rng(SEED)
     positions = np.arange(len(R_BIN_LABELS))
     style = {"majority": (C["blue"], "o", "Majority side (80%)", -0.08),
-             "minority": (C["coral"], "s", "Minority side (20%)", 0.08)}
+             "minority": (C["pink"], "s", "Minority side (20%)", 0.08)}
     for side, (color, marker, label, shift) in style.items():
         side_pairs = merged[merged.share_grp == side]
         means, lows, highs = [], [], []
@@ -604,7 +604,7 @@ def audit_figure(merged: pd.DataFrame, groups: pd.DataFrame, n_population: int, 
         low, high = bootstrap_interval(placebo, rng)
         placebo_x = len(R_BIN_LABELS) + 0.4
         left.errorbar([placebo_x], [placebo.mean()], yerr=[[placebo.mean() - low], [high - placebo.mean()]],
-                      color=C["grey"], marker="D", ms=6, capsize=3, elinewidth=1, label="Never shown (placebo)")
+                      color=C["blue_light"], marker="D", ms=6, capsize=3, elinewidth=1, label="Never shown (placebo)")
         left.axvline(len(R_BIN_LABELS) - 0.3, color=C["line"], lw=1)
         left.set_xticks(list(positions) + [placebo_x], ["< 0.1", "0.1–0.5", "0.5–0.9", "≥ 0.9", "all\nplacebos"])
     left.set_ylim(0, 2.1)

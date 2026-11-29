@@ -768,7 +768,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
 
     by_stance = pd.read_csv(TAB / "retention_by_share_stance.csv")
     fig, ax = plt.subplots(figsize=(6, 3.6), dpi=200)
-    for stance, color in [("PRO", C["blue"]), ("CON", C["coral"]), ("All", C["ink"])]:
+    for stance, color in [("PRO", C["blue"]), ("CON", C["pink"]), ("All", C["ink"])]:
         rows = by_stance[by_stance.stance == stance].sort_values("share")
         ax.errorbar(rows.share * 100, rows["mean"], yerr=[rows["mean"] - rows.lo, rows.hi - rows["mean"]],
                     marker="o", color=color, label=stance, capsize=3, lw=2 if stance == "All" else 1.2)
@@ -784,7 +784,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
     composition_table = pd.read_csv(TAB / "summary_composition.csv")
     fig, ax = plt.subplots(figsize=(4.4, 3.6), dpi=200)
     ax.plot([0, 100], [0, 100], color=C["grey"], ls="--", lw=1, label="Proportional")
-    for method, color, label in (("llm", C["coral"], "LLM coder, calibrated"),
+    for method, color, label in (("llm", C["pink"], "LLM coder, calibrated"),
                                  ("embbal", C["blue"], "Embedding, calibrated")):
         if f"mean_{method}_corr" in composition_table:
             mean = composition_table[f"mean_{method}_corr"] * 100
@@ -801,7 +801,7 @@ def figures(summarizer: str, slopes: pd.DataFrame) -> None:
     mechanism = pd.read_csv(TAB / "mechanism_by_share.csv").sort_values("share")
     fig, ax = plt.subplots(figsize=(5.2, 3.6), dpi=200)
     positions = np.arange(len(mechanism))
-    bars = (("in", "Shown to the summarizer", C["blue"]), ("pl", "Never shown, same side", C["grey"]))
+    bars = (("in", "Shown to the summarizer", C["blue"]), ("pl", "Never shown, same side", C["blue_light"]))
     for k, (col, label, color) in enumerate(bars):
         mean, low, high = mechanism[f"mean_{col}"] * 100, mechanism[f"lo_{col}"] * 100, mechanism[f"hi_{col}"] * 100
         ax.bar(positions + (k - 0.5) * 0.38, mean, width=0.38, color=color, label=label,
@@ -833,7 +833,7 @@ def summarizer_figure(summarizer: str, slopes: pd.DataFrame, title_style: dict) 
     lines = pd.concat([main_rows.assign(summarizer=summarizer).drop(columns="stance"),
                        pd.read_csv(TAB / "retention_by_share_robust_summarizer.csv")], ignore_index=True)
     order = [summarizer] + [name for name in lines.summarizer.unique() if name != summarizer]
-    colors = dict(zip(order, [C["blue"], C["coral"], C["mint"]]))
+    colors = dict(zip(order, [C["blue"], C["pink"], C["green"]]))
     markers = dict(zip(order, ["o", "s", "^"]))
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200, gridspec_kw=dict(width_ratios=[1.15, 1]))
@@ -882,12 +882,12 @@ def descriptive_figure(summarizer: str, title_style: dict) -> None:
     hist = pd.read_csv(TAB / "r_hist_input_vs_placebo.csv")
     lengths = pd.read_csv(TAB / "summary_lengths.csv")
     order = [summarizer] + [name for name in lengths.summarizer.unique() if name != summarizer]
-    colors = dict(zip(order, [C["blue"], C["coral"], C["mint"]]))
+    colors = dict(zip(order, [C["blue"], C["pink"], C["green"]]))
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200)
     positions = np.arange(len(hist))
     left.bar(positions - 0.2, hist["input"] * 100, width=0.4, color=C["blue"], label="Shown to the summarizer")
-    left.bar(positions + 0.2, hist["placebo"] * 100, width=0.4, color=C["grey"], label="Never shown (placebo)")
+    left.bar(positions + 0.2, hist["placebo"] * 100, width=0.4, color=C["blue_light"], label="Never shown (placebo)")
     left.set_xticks(positions, [label.split("-")[0] for label in hist["bin"]])
     left.set_xlabel("NLI retention score r (lower edge of each 0.1-wide bin)")
     left.set_ylabel("% of argument-summary pairs")

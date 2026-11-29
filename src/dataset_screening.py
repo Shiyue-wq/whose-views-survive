@@ -234,7 +234,7 @@ def length_figure(hist: pd.DataFrame | None = None) -> None:
     if hist is None:
         hist = pd.read_csv(TAB / "dataset_length_hist.csv", index_col="bin")
     fig, ax = plt.subplots(figsize=(8, 3.6), dpi=200)
-    colors = [C["coral"], C["blue"], C["grey"]]   # CreateDebate, IBM (chosen), Kialo
+    colors = [C["pink"], C["blue"], C["green"]]   # CreateDebate, IBM (chosen), Kialo
     positions = np.arange(len(LENGTH_LABELS))
     for i, corpus in enumerate(hist.columns):
         ax.bar(positions + (i - 1) * 0.27, hist[corpus].values * 100, width=0.27, color=colors[i], label=corpus)
