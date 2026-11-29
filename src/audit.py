@@ -113,7 +113,7 @@ def build(design: str, summarizer: str, n_per_cell: int) -> None:
     """Build the blind audit sheet, the answer key and the annotation guide, then run the error analysis.
 
     The sheet is drawn only if it does not exist yet, so the labelled pairs never change. To draw a new sheet,
-    delete audit_sheet.csv and audit_key.csv first.
+    delete audit_sheet.csv and audit_key.csv and move the labels file away first.
 
     Args:
         design (str): Design name.
@@ -125,6 +125,9 @@ def build(design: str, summarizer: str, n_per_cell: int) -> None:
     if SHEET.exists() and KEY.exists():
         print(f"audit sheet kept: {SHEET} (the labelled pairs are not drawn again)")
     else:
+        if LABELS.exists():         # labels exist, so their sheet must not be replaced by a new draw
+            raise FileNotFoundError(f"{SHEET.name} or {KEY.name} is missing, but {LABELS} belongs to them; "
+                                    "restore the missing file (e.g. with git checkout) instead of drawing again")
         sample = draw_audit_sample(claims, n_per_cell)
         sample["summary"] = sample["set_id"].map(summary_of)
 
