@@ -586,7 +586,7 @@ def audit_figure(merged: pd.DataFrame, groups: pd.DataFrame, n_population: int, 
     rng = np.random.default_rng(SEED)
     positions = np.arange(len(R_BIN_LABELS))
     style = {"majority": (C["blue"], "o", "Majority side (80%)", -0.08),
-             "minority": (C["pink"], "s", "Minority side (20%)", 0.08)}
+             "minority": (C["amber"], "s", "Minority side (20%)", 0.08)}
     for side, (color, marker, label, shift) in style.items():
         side_pairs = merged[merged.share_grp == side]
         means, lows, highs = [], [], []

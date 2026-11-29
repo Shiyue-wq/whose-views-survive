@@ -50,13 +50,13 @@ NLI_PRIMARY = "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"
 NLI_ROBUST = "FacebookAI/roberta-large-mnli"
 EMBEDDER = "sentence-transformers/all-mpnet-base-v2"
 
-# ---- figure palette (blue / pink / green; passes the colour-blind checks) ---------
+# ---- figure palette (deep blue / amber / teal; passes the colour-blind checks) -----
 C = {
-    "blue": "#5B9BEA",        # first series: main summarizer, PRO, shown arguments
-    "pink": "#F591BC",        # second series: Qwen, CON
-    "green": "#24996A",       # third series: Llama
-    "blue_light": "#B5D0F3",  # never-shown arguments of the same side (a lighter blue)
-    "grey": "#C9CCD0",        # thin reference lines: proportional line, zero line
+    "blue": "#1F5A96",        # first series: main summarizer, PRO, shown arguments
+    "amber": "#D9822B",       # second series: Qwen, CON
+    "teal": "#2A9D8F",        # third series: Llama
+    "blue_light": "#A7C1DE",  # never-shown arguments of the same side (a lighter blue)
+    "grey": "#A3ACB1",        # thin reference lines: proportional line, zero line
     "ink": "#26323A",         # text, titles and the "All" line
     "line": "#D5DCE0",        # light dividers
     "pale": "#EEF2F5",        # shaded bands
