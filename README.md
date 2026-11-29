@@ -19,10 +19,10 @@ argument, whether the summary still conveys it.
 * A small human check (60 pairs, two annotators) points the same way as the automatic score. However, the two
   annotators agreed only weakly before they went through their disagreements together.
 
-![Retention by share for the three summarizers, and the slope of every topic](outputs/figures/fig_retention_by_summarizer.png)
-
-*Left: mean retention score at each share, with 95% intervals from a bootstrap over topics. Right: one dot per topic
-showing how retention changes with share inside that topic; the bar is the median.*
+<p align="center">
+  <img src="outputs/figures/fig_retention_by_summarizer.png" alt="Retention by share for the three summarizers, and the slope of every topic" width="720"><br>
+  <em>Figure 1. The three summarizers. Left: mean retention score at each share (95% intervals from a bootstrap over topics). Right: one dot per topic, showing how retention changes with share inside that topic; the bar is the median.</em>
+</p>
 
 ## How we measure "kept"
 
@@ -56,10 +56,13 @@ We compared three corpora (`dataset_screening.py`, `dataset_assessment.csv`):
 | Usable topics (at least 8 arguments per side) | 71 of 71 | 249 of 578 (43%) | none |
 | Median length | 17 words | 48 words (top-level posts); 73% of all posts are replies | 10 words |
 
-Only IBM ArgQ-30K gives a stance for every argument relative to its topic, so we use it. Its arguments are short,
-which is why each input set later has 20 of them.
+Only IBM ArgQ-30K gives a stance for every argument relative to its topic, so we use it. Its arguments are short
+(Figure 2), which is why each input set later has 20 of them.
 
-![Argument length in the three candidate corpora](outputs/figures/fig_dataset_lengths.png)
+<p align="center">
+  <img src="outputs/figures/fig_dataset_lengths.png" alt="Argument length in the three candidate corpora" width="560"><br>
+  <em>Figure 2. Argument length in the three candidate corpora. IBM ArgQ-30K (blue) is the one we use.</em>
+</p>
 
 ### Cleaning
 
@@ -112,15 +115,20 @@ pairs and 3,834 never-shown pairs.
   * main: Claude Haiku 5.5 through the API, with extended thinking off;
   * checks: Qwen2.5-7B-Instruct and Llama-3.2-3B-Instruct, run locally (MLX, 4-bit, greedy decoding).
 * Haiku writes longer summaries than asked: 134 words on average, and only 13% fall within 80 to 120 words. Qwen
-  and Llama average 106 and 105 words.
+  and Llama average 106 and 105 words (Figure 3, right).
 * Retention score (`scoring.py`): DeBERTa-v3-large NLI. As checks, we also use RoBERTa-large-MNLI and embedding
   similarity (all-mpnet-base-v2). Shown arguments average 0.47 and never-shown ones 0.25 (AUC 0.67), so the score
-  does respond to what the model actually saw.
+  does respond to what the model actually saw (Figure 3, left).
 * Sentence share (`composition_calibration.py`): each summary sentence is compared with embeddings of PRO and CON
   arguments from the same topic. To check and calibrate it, Haiku and Qwen each wrote 72 summaries of one-sided
   inputs, where the side of every sentence is known from the input. Of Haiku's 425 sentences, the embedding method
   assigned 341 to one side and 311 of them matched the input side (91%). An LLM stance coder (`stance_coding.py`)
   assigned 394 and matched on 305 (77%), so we use the embedding method.
+
+<p align="center">
+  <img src="outputs/figures/fig_data_overview.png" alt="The main score for shown vs. never-shown arguments, and summary length per model" width="680"><br>
+  <em>Figure 3. What the data look like. Left: most retention scores are near 0 or near 1, and shown arguments score high far more often than never-shown ones. Right: Haiku's summaries run longer (median 133 words) than Qwen's and Llama's (about 105).</em>
+</p>
 
 ## 5. Results
 
@@ -142,9 +150,18 @@ retained yes/no, and −0.081 with a share × stance interaction. It is also neg
 with embedding similarity (−0.041). For the two open models the coefficient is positive both in the model with
 topic fixed effects and within the same argument.
 
-![Mean retention by share and stance, Claude Haiku 5.5](outputs/figures/fig_retention_by_share.png)
+<table>
+  <tr>
+    <td width="50%"><img src="outputs/figures/fig_retention_by_share.png" alt="Mean retention by share and stance, Claude Haiku 5.5" width="100%"></td>
+    <td width="50%"><img src="outputs/figures/fig_mechanism_placebo.png" alt="Shown arguments vs. never-shown arguments of the same side" width="100%"></td>
+  </tr>
+  <tr>
+    <td><em>Figure 4. Haiku: mean retention by share and stance. Arguments from the smaller side are kept more often, for PRO and CON alike.</em></td>
+    <td><em>Figure 5. Haiku: shown arguments vs. never-shown arguments of the same side. As a side grows, its never-shown arguments score higher.</em></td>
+  </tr>
+</table>
 
-*Haiku: arguments from the smaller side are kept more often, for PRO and CON alike.*
+All intervals in the figures are 95% intervals from a bootstrap over topics.
 
 ### Topic by topic
 
@@ -165,9 +182,7 @@ interval includes zero, so we cannot rule out that length plays a role.
 
 ### Never-shown arguments
 
-![Shown arguments vs. never-shown arguments of the same side](outputs/figures/fig_mechanism_placebo.png)
-
-As a side's share grows, even its never-shown arguments score higher (Haiku slope +0.172 [0.141, 0.204],
+As a side's share grows, even its never-shown arguments score higher (Figure 5; Haiku slope +0.172 [0.141, 0.204],
 `mechanism_regressions.csv`). In other words, the summary covers the larger side's general position more. The shown
 arguments go the other way (−0.124). If we subtract from each shown argument's score the mean score of the
 never-shown arguments of the same side in the same summary, this adjusted score has a share slope of −0.278, a drop
@@ -176,7 +191,10 @@ the specific arguments of the smaller side better.
 
 ### Sentence share
 
-![PRO share of the summary vs. PRO share of the input](outputs/figures/fig_summary_composition.png)
+<p align="center">
+  <img src="outputs/figures/fig_summary_composition.png" alt="PRO share of the summary vs. PRO share of the input" width="440"><br>
+  <em>Figure 6. Haiku: calibrated PRO share of the assigned sentences against the PRO share of the input. The dashed line is a summary that mirrors its input.</em>
+</p>
 
 After calibration, PRO gets 37% [34%, 41%] of Haiku's assigned sentences when it has 20% of the input, 48% at 50%
 and 59% at 80% (`summary_composition.csv`). Across the 426 unbalanced Haiku summaries, the minority side averages
@@ -204,13 +222,6 @@ For Haiku, G is −0.19 when PRO is the majority and +0.01 when CON is the major
 compares the two sides, so it mixes the share effect with the lower PRO scores. When PRO is the majority, the
 minority is CON, and both effects push G down. When CON is the majority, they cancel. Averaged over the two
 conditions, the stance part cancels and G = −0.09.
-
-### What the data look like
-
-![The main score for shown vs. never-shown arguments, and summary length per model](outputs/figures/fig_data_overview.png)
-
-*Left: most retention scores are near 0 or near 1, and shown arguments score high far more often than never-shown
-ones. Right: Haiku's summaries run longer (median 133 words) than Qwen's and Llama's (about 105).*
 
 All tables are in `outputs/tables/` and all figures in `outputs/figures/`. A good place to start is
 `headline_numbers.json` and `regression_main.csv`.
@@ -278,7 +289,10 @@ Results with these final labels (`human_audit_adjudicated.csv`, `human_audit_adj
 | Minority vs. majority (weighted by stratum) | 0.93 [0.83, 1.00] vs. 0.65 [0.52, 0.80]; gap −0.27 [−0.43, −0.11] (NLI: −0.09) |
 | Within NLI-score bins | minority arguments get 0.46 more points on the 0–2 human scale (p = 0.005, 48 shown pairs) |
 
-![Human labels vs. NLI score, and minority vs. majority retention](outputs/figures/fig_human_audit.png)
+<p align="center">
+  <img src="outputs/figures/fig_human_audit.png" alt="Human labels vs. NLI score, and minority vs. majority retention" width="680"><br>
+  <em>Figure 7. Human check, final labels. Left: human coverage against the NLI score bin of each pair. Right: minority vs. majority retention, by NLI over all pairs and by the humans (weighted).</em>
+</p>
 
 ### An example: talking about the same side is not keeping the argument
 
