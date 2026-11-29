@@ -855,7 +855,7 @@ def summarizer_figure(summarizer: str, slopes: pd.DataFrame, title_style: dict) 
     jitter = np.random.default_rng(SEED)      # only spreads the dots; separate from the analysis generator
     for k, name in enumerate(order):
         values = slopes.loc[slopes.summarizer == name, "slope"].to_numpy()
-        right.scatter(values, k + jitter.uniform(-0.18, 0.18, len(values)), s=12, color=colors[name], alpha=0.55,
+        right.scatter(values, k + jitter.uniform(-0.18, 0.18, len(values)), s=12, color=colors[name], alpha=0.8,
                       marker=markers[name], linewidths=0)
         right.plot([np.median(values)] * 2, [k - 0.3, k + 0.3], color=C["ink"], lw=2)
         right.text(1.02, k, f"{(values < 0).mean():.0%} of topics < 0", transform=right.get_yaxis_transform(),
@@ -882,7 +882,7 @@ def descriptive_figure(summarizer: str, title_style: dict) -> None:
     hist = pd.read_csv(TAB / "r_hist_input_vs_placebo.csv")
     lengths = pd.read_csv(TAB / "summary_lengths.csv")
     order = [summarizer] + [name for name in lengths.summarizer.unique() if name != summarizer]
-    colors = dict(zip(order, [C["blue"], C["orange"], C["slate_dark"]]))   # darker grey: it sits on the band
+    colors = dict(zip(order, [C["blue"], C["orange"], C["slate"]]))
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=200)
     positions = np.arange(len(hist))
